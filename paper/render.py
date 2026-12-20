@@ -33,9 +33,9 @@ def rule(x1,y,x2,color=line,sw=.6):
 def math(s):
     # Mark individual scalar variables in italics. Braced exponents and indices.
     s=s.replace('-', '−')
-    parts=re.split(r'([A-Za-z]+|[ℤℕℱ∣∤∏∥⌈⌉≤≥≠∈∩⊂∤⇒⇔∑→−∞≡∤∥∃∀∤↦∪∅])',s)
+    parts=re.split(r'([A-Za-z]+|[ℤℕℱ∣∤∏∥⌈⌉≤≥≠∈∩⊂∤⇒⇔∑→−∞≡∤∥∃∀∤↦∪∅⌊⌋∉ℓ])',s)
     s=''.join('<i>'+w+'</i>' if w in ('qp','rs','hp','cd','hM') or (len(w)==1 and w.isascii() and w.isalpha())
-              else '<font name="Math">'+w+'</font>' if len(w)==1 and w and w in 'ℤℕℱ∣∤∏∥⌈⌉≤≥≠∈∩⊂∤⇒⇔∑→−∞≡∤∥∃∀∤↦∪∅'
+              else '<font name="Math">'+w+'</font>' if len(w)==1 and w and w in 'ℤℕℱ∣∤∏∥⌈⌉≤≥≠∈∩⊂∤⇒⇔∑→−∞≡∤∥∃∀∤↦∪∅⌊⌋∉ℓ'
               else html.escape(w) for w in parts)
     while re.search(r'[\^_]\{[^{}]*\}',s):
         s=re.sub(r'\^\{([^{}]*)\}',r'<super>\1</super>',s)
@@ -69,11 +69,11 @@ def page(num,head,name=None):
     text(W-X,797,head.upper(),'SansB',9.4,gray,'right')
     rule(X,787,W-X)
     rule(X,51,W-X)
-    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.0.2','Sans',9.5,gray)
-    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.0.2',(X,30,X+342,44),relative=0)
+    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.1.0','Sans',9.5,gray)
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.1.0',(X,30,X+342,44),relative=0)
     text(W-X-64,34,'CC BY 4.0','SansB',9.5,sea,'right')
     c.linkURL('https://creativecommons.org/licenses/by/4.0/',(W-X-112,30,W-X-64,44),relative=0)
-    text(W-X,34,f'{num}   /   13','SansB',10,sea,'right')
+    text(W-X,34,f'{num}   /   18','SansB',10,sea,'right')
     y=765
     if name:
         text(X,y-13,name,'Bold',22)
@@ -118,7 +118,7 @@ for i in range(4):
 y=base+10
 para('At width $4$, the formula gives $P(4)=8$. The construction places two points in each row. Even rows use columns 0 and 1, odd rows use 6 and 7. A third point in any row would already form a line.',11.1,15.4,offset=221)
 y=min(y,base-78)
-para('**Main results.** Pages 2 to 4 establish the upper period. Pages 5 to 8 give a short exact formula for separated primes. Pages 9 to 13 give the general answer. In particular the least period at width $2^{a}$ is exactly $2^{2a-1}$, so the example above is sharp.',10.9,15.2,color=soft)
+para('**Main results.** Pages 2 to 4 establish the upper period. Pages 5 to 8 treat separated primes. Pages 9 to 13 give the general finite characterization and prove binary minimality. Pages 14 to 18 strengthen the lower divisor and give $L(p^{2})=p^{5}$ for odd primes and $L(343)=823543$.',10.9,15.2,color=soft)
 para('**Examples.** For width 58, Theorem 1 gives a period of 53,824 and a cap of 116 points at that height. Theorem 2 gives the least period $2^{5} × 29^{2} = 26,912$. For width $669=3 × 223$, the least period is $3^{6} × 223^{2} = 36,252,441$. Lean checks both examples.',10.9,15.2,color=soft)
 done()
 
@@ -336,5 +336,94 @@ for i,(ref,url) in enumerate([
     yy=101-i*13
     text(X,yy,ref,'Sans',9.4,soft)
     c.linkURL(url,(X,yy-2,W-X,yy+9),relative=0)
+done()
+page(14,'Theorem 4    /    Repeated odd primes','11   A stronger restriction on every period')
+para('For an odd prime $p$, the least period at width $p$ follows from Misiak et al. [7], as explained on page 13. At higher powers, the geometry of the low digits forces an extra factor of $p$.')
+block('THEOREM 4     /     VERIFIED IN LEAN 4     /     ODD PRIMES p',[
+    'If   p^{a} ∥ m   and   a ≥ 2,    then   p^{2a+1} ∣ M   for every period M.',
+    'In particular,    L(p^{2}) = p^{5}.'])
+para('Together with page 12 this multiplies the lower divisor by every odd prime whose square divides $m$, each such prime just once. At width $225=3^{2} × 5^{2}$ it raises the divisor from 50,625 to 759,375. The upper bound on page 1 already gives $p^{5}$ at width $p^{2}$.')
+sub('A graph selected from a full cap')
+para('The first paragraph on page 12 implies that a period with $v_{p}(M) ≤ 2a$ would give a full cap of $2p^{a}$ points at height $p^{2a}$ by monotonicity. We rule this out. First we select one point for each horizontal coordinate, starting with a fixed vertical residue modulo $p$.')
+para('Use the matching lemma on page 12 to choose one representative for each next horizontal digit, preserving one more vertical digit. Iterate until the entire horizontal coordinate is prescribed. Translate the initial vertical residue to zero. This leaves a graph of points $(x,pz_{x})$, with $x$ running through the residues modulo $p^{a}$, satisfying')
+eq('p^{j} ∣ x-y    ⇒    p^{j} ∣ z_{x}-z_{y},        0 ≤ j ≤ a.')
+para('We prove that no such graph can be a cap. This stronger formulation will let us reduce the exponent without first reconstructing a full cap.')
+sub('The first case, a = 2')
+para('Fix a point $A$ of the graph. Consider its column, its group and its cell. These are nested sets. The column contains $p$ points and the group is a union of whole columns.')
+rows=[('Set','Values shared with A','Size'),('Group','z modulo p','g'),('Column','x modulo p','p'),('Cell','x modulo p and z modulo p²','n')]
+for idx,row in enumerate(rows):
+    if idx%2==0:
+        c.setFillColor(pale)
+        c.rect(X,y-22,wide,22,fill=1,stroke=0)
+    for dx,s in zip([12,122,429],row):
+        text(X+dx,y-15,s,'SansB' if idx==0 else 'Sans',10.7,sea if idx==0 else ink)
+    y-=22
+y-=8
+para('In particular $p ∣ g$. To finish the square case we count partners of $A$ in two families of directions.',11,15.4,color=soft)
+done()
+
+page(15,'Theorem 4    /    Base case','12   A parity obstruction on a prime square')
+para('In each family, a partner is another graph point with the same displayed residue as $A$. Take $t$ modulo $p^{2}$. The first family uses units only, the second all parameters.')
+eq('U_{t} = x-tz   mod p^{2},                  V_{t} = z-ptx   mod p^{3}.')
+para('Equality of residues puts the two points on a common line of direction $(t,p)$ or $(1,p^{2}t)$ respectively. Each parameter therefore admits at most one partner. Count contributions from the sets on page 14 by solving the corresponding linear congruences in $t$.')
+para('Each point outside the group uses one unit parameter in the first family. Each point in the column outside the cell uses $p$ unit parameters. In the second family, each point in the group outside the column uses one parameter, and each other point of the cell uses $p$. Thus')
+eq('p^{2}-g+p(p-n) ≤ p^{2}-p,                  g-p+p(n-1) ≤ p^{2}.')
+para('It follows that $p^{2}+p ≤ g+pn ≤ p^{2}+2p$. Since $p ∣ g$, only the endpoints are possible. Call a point saturated at the upper endpoint. All its second-family parameters have partners. At the lower endpoint all unit parameters of the first family have partners. If there were no saturated point, the classes of $U_{1}$ would partition $p^{2}$ points into pairs, impossible for odd $p$.')
+sub('Project a line one digit down')
+para('Fix $t$ and take the class of $A$ under $z-ptx$ modulo $p^{2}$. Inside the column this class is the cell. Each outsider in the class is a partner for precisely one $V_{s}$ with $s ≡ t$ modulo $p$, since its horizontal difference is a unit. An internal partner for one such $s$ works for all $p$ of them. The class thus has size at most $n+p$, and an internal partner excludes all outsiders.')
+para('If $A$ is saturated and there is an outsider, all $p$ partners must be outsiders. So the projected class has size $n+p$. Connect $A$ to any point $D$ of its group outside its column by a second-family line. The projected class is the same at both ends, so $n_{A}+p ≤ n_{D}+p$. The common value of $g$ forces $n_{D}=n_{A}$ and $D$ is saturated.')
+sub('An odd column cannot be paired')
+para('At a saturated point, $g ≤ p^{2}$ and $n ≤ p$ imply $n ≥ 2$ and $g ≥ 2p$. Join two points of its cell by a second-family line. The projection is the cell alone. All its points are saturated, so this direction pairs them within the cell. Thus every saturated cell is even. A second column in the group consists entirely of saturated cells, contradicting its odd size $p$.')
+done()
+
+page(16,'Theorem 4    /    Digit structure','13   Counting the nonzero slopes')
+para('Return to the graph on page 14 with $a ≥ 2$. Put $H=p^{a-1}$. From a fixed point, charge a partner of horizontal difference $X$ of order $j$ the weight $p^{j}$. At each order $0 ≤ j < a$ the total is $(p-1)H$. Write $Z$ for the difference in the divided vertical coordinate $z$.')
+sub('A capacity of H per class')
+para('Use classes $(d,r)$ with $0 ≤ d < a$ and $r$ a nonzero residue modulo $p$. Also allow $r=0$ at $d=a-1$. Charge the partner to the class when')
+eq('Z ≡ p^{d} r X    mod p^{j+1+d}.')
+para('Every partner has such a class. Remove up to $a-1$ factors of $p$ from $Z/p^{j}$ and divide the residue by the unit $X/p^{j}$. For a partner in the class, $Z ≡ p^{d} t X$ modulo $p^{a+d}$ has $p^{j}$ solutions $t$ modulo $p^{a}$, all reducing to $r$. Each solution admits at most one partner. For a unit $t$ the direction is $(t^{-1},p^{d+1})$, using the inverse modulo $p^{a}$. Otherwise $d=a-1$ and the direction is $(1,p^{a}t)$.')
+para('The $a(p-1)+1$ classes have capacity just $H$ above the total required. Reserve the $p-1$ classes with $d=0$ and the class $V=(1,1)$. Their combined charge is at least $(p-1)H$.')
+sub('At most one active vertex on each path')
+para('The tree groups inputs by their low digits. At depth $j$, the next input digit $i$ fixes the next output digit $f(i)$ by page 14. Call a vertex active if $f$ is nonconstant. Each child with a different output uses a whole class $(0,r)$ through a point in child $i$, with $r$ the slope between the two digit pairs. There are $p^{a-j-1}$ partners of weight $p^{j}$. All these partners share the slope $r$ and together use its full capacity $H$. Distinct partner branches must therefore use distinct slopes, even across depths. Since $V$ contributes at most $H$, each path uses either $p-2$ or $p-1$ nonzero slopes.')
+para('Take an active vertex with no active descendants. The slopes still available from above form a set $S$ common to its children. The fiber sizes of $f$ are $p-|S|$ or $p-|S|+1$. The smaller size occurs, since a common larger size would be a proper divisor of the prime $p$ greater than one.')
+para('Let $G$ be a smaller fiber. At each $x$ in $G$ all slopes in $S$ occur. Their product has constant nonzero numerator, so $∏_{y ∉ G}(x-y)$ is constant nonzero on $G$. This polynomial vanishes elsewhere. If $|G| ≥ 2$ its degree is below $p-1$, so its sum over the field is zero, a contradiction. Thus $|S|=p-1$. No ancestor is active, and the fiber sizes are one or two.')
+done()
+
+page(17,'Theorem 4    /    Descent','14   Forcing the first digit to vary')
+para('Every path has an active vertex because $p-2>0$. At an active vertex, the $p$ pairs $(i,f(i))$ have no collinear triple. For nonzero slopes this follows from the capacity argument, and for slope zero from the fiber sizes. In each of the $p$ finite directions, at most $p-1$ points have a partner by parity. Counting all $p(p-1)$ ordered pairs gives equality in every direction. Thus $p-1$ inputs lie in double fibers and exactly one in a singleton.')
+sub('The parent of a deepest active vertex')
+para('Suppose this parent exists, at depth $h$. It and all its ancestors are inactive. Every one of its children must be active since no deeper activity is possible. Group points inside the parent into $p^{2}$ blocks according to their two next digits $(i,j)$. The output digit at $h$ is constant, and that at $h+1$ is $f_{i}(j)$. Project the blocks onto lines of fixed $f_{i}(j)-i$.')
+para('Write $ℓ$ for the number of blocks on a projected line and $k$ for the number with the same $i$ on that line. Thus $k$ is one or two. Count class $V$ of page 16 in units of $p^{a-2}$. The contribution from outside the parent is a fixed integer $e$. For a split at depth $u<h$, the test uses only the first $u+1$ horizontal and $u+2$ output digits. Each partner block with fixed first $u+2$ input digits has $p^{a-u-2}$ points of weight $p^{u}$, one unit.')
+para('Other children of the parent contribute $ℓ-k$. Inside the same child, a split at depth $u$ contributes either zero or $p$ units per partner branch. Inactivity below the split fixes the output through digit $u+1$, so all $p^{a-u-1}$ points in that branch agree on the test. When $k=2$ only $p-2$ nonzero slopes were used, forcing $V$ to be full. We obtain')
+eq('ℓ+e ≤ p+k,                k=2   ⇒   ℓ+e ∈ {2,p+2}.')
+para('The average line size is $p$. Since some block is a singleton, $e ≤ 1$. For $e=0$, a line of size $p+2$ would consist entirely of doubles, violating parity. Every double then occupies a line of size two. There are $p(p-1)/2 ≥ p$ doubles, with no line left for singletons. For $e=1$, every double lies on a line of size $p+1$ made entirely of doubles, forcing $p+1 ∣ p(p-1)$, also impossible.')
+sub('Reduce the exponent')
+para('Only the root can be active. Within one child all pairs have vertical order in $z$ strictly above their horizontal order. Restrict to that child, translate and divide the horizontal coordinate by $p$ and the original vertical coordinate by $p^{2}$. A line would lift to a line. The resulting graph satisfies the same hypotheses at exponent $a-1$. For $a>2$, repeated descent contradicts page 15 and proves Theorem 4.')
+done()
+
+page(18,'Theorem 5    /    Base seven','15   A shorter period at powers of seven')
+block('THEOREM 5     /     VERIFIED IN LEAN 4     /     a ≥ 1',[
+    '7^{⌊5a/2⌋}    is a period at width    7^{a}.',
+    'L(343) = 7^{7} = 823543.'])
+para('Encode two horizontal digits at a time. For $x=i+7j$ with $0 ≤ i,j < 7$, the following table gives $E(x)$, with rows indexed by $j$ and columns by $i$.')
+grid=[[49,50,53,51,247,249,246],[343,1030,1719,345,639,2013,1324],
+      [1372,1716,2062,1374,1668,2356,2010],[1078,736,396,1080,1276,592,932],
+      [1764,393,1425,1766,1962,1621,589],[1029,687,347,1031,1325,641,981],
+      [2058,1373,690,2060,2354,984,1667]]
+for j in range(-1,7):
+    if j%2:
+        c.setFillColor(pale)
+        c.rect(X,y-17,wide,17,fill=1,stroke=0)
+    for i in range(-1,7):
+        val='j  /  i' if i==j==-1 else str(max(i,j)) if min(i,j)<0 else str(grid[j][i])
+        text(X+30+(i+1)*61,y-12,val,'SansB' if min(i,j)<0 else 'Sans',10,sea if min(i,j)<0 else ink,'center')
+    y-=17
+y-=10
+para('The kernel checks all 1,176 pairs and 18,424 triples. The order of an output difference is at least the input order and at most two more. For distinct $x,y,z$ put $u=y-x$, $v=z-x$, $s=E(y)-E(x)$, $t=E(z)-E(x)$ and $d=gcd(2401,s,t)$. The table satisfies')
+eq('49d ∣ 2401u,       49d ∣ 2401v,       49d ∤ ut-vs.')
+para('Lifting the inputs modulo 49 and the outputs modulo 2401 therefore preserves a nonzero determinant modulo $49d$. Put $F_{0}=0$, use the square digit modulo 7 for $F_{1}$ and define')
+eq('F_{a}(x) = E(x mod 49) + 7^{5} F_{a-2}(⌊x/49⌋).')
+para('Use $N=⌊5a/2⌋-1$ output digits. For $a=1$ the square digit excludes triples by page 3. For $a ≥ 2$ three distinct initial blocks are handled by the table. If just two blocks agree, that pair has output order at least three above input order, while the other pair has excess at most two. If all agree, divide out 49 horizontally and $7^{5}$ vertically and repeat. Adding the label below these digits as on page 2 gives the product lemma with $N$ in place of $c(7,a)$.')
+para('For width $7^{a}$ one label digit suffices. Theorem 4 forces $7^{7}$ at width 343, proving minimality. The files TorusSeven.lean and TorusOddPowers.lean give the formal statements.',11,15.3,color=soft)
 done()
 c.save()

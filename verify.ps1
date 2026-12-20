@@ -55,12 +55,18 @@ try {
         'TorusRows','TorusLabels','TorusTransition','TorusExact',
         'TorusAmplify','TorusRelations','TorusPivot','TorusKernel','TorusSpan',
         'TorusMinors','TorusSieve','TorusCount','TorusShear','TorusLayers',
-        'TorusDirections','TorusFloor','TorusFormula','TorusClosed','TorusAll'
+        'TorusDirections','TorusFloor','TorusFormula','TorusClosed','TorusAll',
+        'TorusSqGraph', 'TorusSqCount', 'TorusSqLines', 'TorusSquares',
+        'TorusSqFactors', 'TorusSevenBlock', 'TorusSevenLift', 'TorusSevenGraph',
+        'TorusSeven', 'TorusTreeField', 'TorusTreePlane', 'TorusTreeDigits',
+        'TorusTreeWeight', 'TorusTreeUnit', 'TorusTreeParent', 'TorusTreeRays',
+        'TorusTreeBudget', 'TorusTreeDescent', 'TorusTreeSelect', 'TorusOddPowers',
+        'TorusSupplement'
     )
     lean --version
     Assert-ProcessSuccess 'Lean version check'
     if ($Examples) {
-        if (!(Test-Path "$build\TorusAll.olean")) {
+        if (!(Test-Path "$build\TorusSupplement.olean")) {
             throw 'Run verify.ps1 without -Examples to compile the proofs first. Use the same -Fresh setting.'
         }
         lean -DwarningAsError=true 'graph-work/evaluate.lean'
@@ -75,7 +81,7 @@ try {
     $prefix = lean --print-prefix
     Assert-ProcessSuccess 'Locating kernel checker'
     if ($Fresh) {
-        & "$prefix\bin\leanchecker.exe" --fresh -v TorusAll
+        & "$prefix\bin\leanchecker.exe" --fresh -v TorusSupplement
     } else {
         # Bound the number of copies of mathlib loaded concurrently.
         for ($i = 0; $i -lt $modules.Count; $i += 4) {

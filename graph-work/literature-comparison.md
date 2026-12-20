@@ -4,6 +4,12 @@ The general period construction has a close public predecessor. This comparison 
 
 The [all-width proof](all-widths.md) now gives a direction-counting obstruction $m^2\mid 2M$ for **every** period $M$. In particular the binary bound $2^{2a-1}$ is minimal at width $2^a$. It also characterizes each least-period exponent by multiplication of attainable sizes at a complementary width and expresses that criterion using gcds of maximal minors. This provides a formula without cap-number inputs. The earlier finite-table and polynomial methods already gave ways to determine least periods. A speed advantage or publication priority does not follow from the formalization.
 
+## Repeated prime factors
+
+The [odd-square formula](odd-prime-squares.md) distinguishes two assertions. Substitution in the general period gives $p^5$ at width $p^2$ for an odd prime. The strict inequality $\tau(p^2,p^4)<2p^2$ proves minimality. The [higher-power argument](higher-odd-powers.md) similarly excludes $2p^a$ points at height $p^{2a}$ whenever $a\ge2$.
+
+At width $343$, both $P(m)$ below and Henriksson's displayed period give $7^8=5764801$. The [two-digit construction](seven-powers.md) supplies $7^7=823543$ as a period and [the lower divisor](../TorusOddPowers.lean) forces minimality. This comparison concerns the stated upper bounds in those works. We have not established priority for the new arguments.
+
 ## What was already public
 
 - [Misiak et al., Discrete Mathematics 339 (2016), 217–221](https://doi.org/10.1016/j.disc.2015.08.006) proved $\tau(m,n)\le 2\gcd(m,n)$ and determined the answer when the gcd is prime. For odd prime width $p$, [Theorem 1.2(1) and (3)](https://arxiv.org/pdf/1406.6713#page=2) immediately imply $L(p)=p^2$. The values $2,p+1,2p$ depend only on $\gcd(n,p^2)$, and only multiples of $p^2$ give $2p$.

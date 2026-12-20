@@ -41,9 +41,17 @@ const P = parts.reduce((prod, part) => prod * part.height, 1n);
 function report() {
   console.log(`P(${m}) = ${P} = ${parts.map(({ p, b }) => `${p}^${b}`).join(" * ")}`);
   console.log(`--csv produces ${2n * m} points on the ${m} x ${P} torus.`);
-  const floor = m * m / (m % 2n === 0n ? 2n : 1n);
-  if (P === floor) {
-    console.log(`Least period = ${P} (the proved lower divisor equals P).`);
+  const repeated = parts.reduce((prod, { p, a }) => p > 2n && a >= 2n ? prod * p : prod, 1n);
+  const floor = m * m * repeated / (m % 2n === 0n ? 2n : 1n);
+  const seven = parts.find(({ p }) => p === 7n);
+  let upper = P;
+  if (seven && seven.a >= 3n) {
+    const exponent = ceilLog(7n, 2n * m / seven.width) + 5n * seven.a / 2n - 1n;
+    upper = P / seven.height * 7n ** exponent;
+    console.log(`Shorter period from the base-7 construction = ${upper}.`);
+  }
+  if (upper === floor) {
+    console.log(`Least period = ${upper} (the proved bounds coincide).`);
     return;
   }
   if (parts.length === 2 && parts.every(({ a }) => a === 1n)) {
@@ -54,7 +62,7 @@ function report() {
       return;
     }
   }
-  console.log(`Proved divisibilities: ${floor} | least period | ${P}`);
+  console.log(`Proved divisibilities: ${floor} | least period | ${upper}`);
   console.log("The general determinant sum is omitted here due to cost. See graph-work/all-widths.md.");
 }
 

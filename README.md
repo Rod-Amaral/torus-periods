@@ -4,15 +4,19 @@
 
 The publisher chose “GPT 6.3 Astra” as a pen name for OpenAI Codex, which developed the arguments, Lean proofs, tests and manuscript. The pen name does not certify a model version.
 
-[Research note (PDF)](output/pdf/Torus-periods.pdf) · [Lean theorems](TorusAll.lean) · [Full formula](graph-work/all-widths.md) · [Verification](#verify-the-proof) · [Related work](graph-work/literature-comparison.md)
+[Research note (PDF)](output/pdf/Torus-periods.pdf) · [Prime powers](TorusOddPowers.lean) · [All widths](TorusAll.lean) · [Full formula](graph-work/all-widths.md) · [Verification](#verify-the-proof) · [Related work](graph-work/literature-comparison.md)
 
 Take a grid with wraparound edges. Place as many distinct points as possible without putting three on the image of one integer lattice line. With the width fixed, the maximum repeats as the height grows. **How short can the repeat interval be?**
+
+At width **343** the maximum repeats every **823,543** heights. No smaller shift works. At the square of any odd prime $p$, the least period is $p^5$. Both results follow from line counts and constructions that avoid exhaustive search.
 
 For every width $m>1$, every positive period $M$ satisfies
 
 $$
-m^2 \mid 2M.
+m^2 \prod_{\substack{p^2\mid m\\p\text{ odd prime}}}p\ \mid\ 2M.
 $$
+
+Each repeated odd prime contributes **one** extra factor. At width $225=3^2\cdot 5^2$ this raises the lower divisor for $M$ from 50,625 to 759,375. The [digit argument](graph-work/higher-odd-powers.md) and [Lean proof](TorusOddPowers.lean) establish this simultaneously for all widths.
 
 At width $2^a$ this bound is sharp. For example, the maximum at width 1,024 repeats every 524,288 heights, and no smaller shift works. The [geometric proof](graph-work/all-widths.md#4-a-geometric-lower-bound-on-every-period) counts the line directions a full configuration must occupy.
 
@@ -39,10 +43,18 @@ The geometric lower divisor follows by counting how many line directions are req
 | --- | --- | --- |
 | $2^a$, $a\ge1$ | $2^{2a-1}$ | $L(1024)=524288$ |
 | Odd prime $p$ · [Misiak et al., Theorem 1.2](https://arxiv.org/pdf/1406.6713#page=2) | $p^2$ | $L(13)=169$ |
+| [Odd prime square](graph-work/odd-prime-squares.md) $p^2$ | $p^5$ | $L(9)=243$, $L(25)=3125$, $L(49)=16807$ |
+| [Width 343](graph-work/seven-powers.md) | $7^7$ | $L(343)=823543$ |
 
 The odd-prime case follows directly from [Misiak et al. (2016), Theorem 1.2(1) and (3)](https://arxiv.org/pdf/1406.6713#page=2). At width $p$ the maximum is $2$ when $p\nmid n$, $p+1$ when $p\mid n$ but $p^2\nmid n$, and $2p$ when $p^2\mid n$. Thus $p^2$ is a period. Any period must take height $p^2$ to another height with maximum $2p$, so it must be divisible by $p^2$.
 
 More generally, an odd prime dividing $m$ exactly once, with $p\ge 2m/p$, contributes exactly $p^2$.
+
+### Why width 343 is exact
+
+At every width $7^a$ with $a\ge1$, the [base-7 construction](graph-work/seven-powers.md) proves that $7^{\lfloor5a/2\rfloor}$ is a period. It improves $P(7^a)=7^{3a-1}$ for every $a\ge3$. At $a=3$, this gives $7^7$. The new lower divisor forces every period at $343=7^3$ to be divisible by $7^7$. [Torus.width343_iff](TorusOddPowers.lean) gives both directions for every positive height. At larger powers of seven the two bounds can still differ.
+
+The construction uses a [49-entry table](TorusSevenBlock.lean) for two input digits. Lean checks the finite table with the kernel and proves that the construction works for arbitrarily many blocks. The [odd-square proof](graph-work/odd-prime-squares.md) and the [higher-power proof](graph-work/higher-odd-powers.md) explain the complementary lower bound.
 
 ### Exact least periods for two-prime widths
 
@@ -90,13 +102,13 @@ Install [Elan](https://lean-lang.org/install/) and Git. The toolchain file pins 
 ```sh
 git clone https://github.com/Rod-Amaral/torus-periods.git
 cd torus-periods
-lake exe cache get TorusAll
+lake exe cache get TorusSupplement
 lake build
-lake env leanchecker --fresh -v TorusAll
+lake env leanchecker --fresh -v TorusSupplement
 lake env lean -DwarningAsError=true graph-work/evaluate.lean
 ```
 
-The proof files use Lean's traditional import conventions. The build treats Lean warnings as errors. The fresh checker replays the dependency closure of `TorusAll` with Lean's kernel. The last command prints the theorem statements and [small examples](output/lean-examples.txt). The [recorded verification](verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for the main results.
+The proof files use Lean's traditional import conventions. The build treats Lean warnings as errors. The fresh checker replays the dependency closure of [TorusSupplement](TorusSupplement.lean) with Lean's kernel. The last command prints the theorem statements and [small examples](output/lean-examples.txt). The [recorded verification](verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for the main results.
 
 <details>
 <summary>Alternative Windows setup and script</summary>
@@ -115,7 +127,7 @@ In the cloned repository run
 .\verify.ps1 -Fresh -Examples
 ```
 
-This separate build path uses `.mathlib` and `.proof`. The setup can initialize WinGet's Elan installer locally. After setup, `.\verify.ps1` recompiles and [replays each of the 39 modules](output/module-checks.txt) against its imports. The `-Fresh` option builds separately and checks the full dependency closure.
+This separate build path uses `.mathlib` and `.proof`. The setup can initialize WinGet's Elan installer locally. After setup, `.\verify.ps1` recompiles and [replays each of the 60 modules](output/module-checks.txt) against its imports. The `-Fresh` option builds separately and checks the full dependency closure.
 
 </details>
 
@@ -124,6 +136,9 @@ This separate build path uses `.mathlib` and `.proof`. The setup can initialize 
 
 | Start here | Content |
 | --- | --- |
+| [TorusOddPowers.lean](TorusOddPowers.lean), [TorusTreeSelect.lean](TorusTreeSelect.lean) | Extra odd-prime factors, descent and exact width 343 |
+| [TorusSquares.lean](TorusSquares.lean), [TorusSqFactors.lean](TorusSqFactors.lean) | Least periods for odd prime squares and consequences for mixed widths |
+| [TorusSeven.lean](TorusSeven.lean), [TorusSevenGraph.lean](TorusSevenGraph.lean) | Shorter periods using pairs of base-7 digits |
 | [TorusAll.lean](TorusAll.lean), [TorusClosed.lean](TorusClosed.lean) | Final statements for every width and the determinant expression |
 | [TorusAmplify.lean](TorusAmplify.lean), [TorusFormula.lean](TorusFormula.lean) | Exact prime exponent via the complementary width |
 | [TorusShear.lean](TorusShear.lean), [TorusLayers.lean](TorusLayers.lean), [TorusDirections.lean](TorusDirections.lean), [TorusFloor.lean](TorusFloor.lean) | Lower divisor for every period |
@@ -154,7 +169,11 @@ node cap.mjs 58
 node cap.mjs 58 --csv | Set-Content -Encoding ascii sample.csv
 node graph-work/check.mjs
 node graph-work/check-minors.mjs
+node cap.mjs 343
+node graph-work/check-343.mjs
 ```
+
+The [width-343 sample](output/width343.csv) uses the **least** period 823,543. The [independent checker](graph-work/check-343.mjs) regenerates the 49 table entries and checks all 686 points against 1,568 directions. To reproduce this CSV run `node graph-work/check-343.mjs --csv`. The general `cap.mjs --csv` construction continues to use $P(m)$.
 
 The calculator uses integer arithmetic and trial division. It constructs $2m$ points at height $P(m)$. The [sample](output/width58.csv) contains 116 points on the 58 by 53,824 torus. The [checker](graph-work/check.mjs) compares the CSV with a second implementation, tests its collinearity predicate against subgroup enumeration on all tori up to 10 by 10, and checks [41 examples](output/examples.txt) covering 6,428,732 triples. These programs are outside the Lean formalization.
 
