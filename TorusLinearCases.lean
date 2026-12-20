@@ -5,15 +5,15 @@ import TorusShortCubes
 namespace Torus.Linear
 variable {q a p : ℕ}
 
-theorem binary (ha : 0 < a) (hp : p.Prime) (minp : 29 ≤ p) (large : 2*2^a < p) :
+theorem binary (ha : 0 < a) (hp : p.Prime) (minp : 17 ≤ p) (large : 2*2^a < p) :
     exactFormula (2^a*p) = 2^(2*a-1) * 2^(Nat.clog 2 (p+1)-1) * p^2 := by
   rw [formula Nat.prime_two ha hp (.inl ⟨rfl,minp⟩) large,formula_binary a ha]
 
-theorem square (hq : q.Prime) (odd : 2 < q) (hp : p.Prime) (big : 20*q-4 ≤ p) (large : 2*q^2 < p) :
+theorem square (hq : q.Prime) (odd : 2 < q) (hp : p.Prime) (big : 12*q+4 ≤ p) (large : 2*q^2 < p) :
     exactFormula (q^2*p) = q^5 * q^(Nat.clog q (p+1)-1) * p^2 := by
   rw [formula hq (by decide : 0 < 2) hp (.inr big) large,formula_odd_square q hq odd]
 
-theorem cube (hq : q.Prime) (odd : 2 < q) (ne : q ≠ 5) (hp : p.Prime) (big : 20*q-4 ≤ p) (large : 2*q^3 < p) :
+theorem cube (hq : q.Prime) (odd : 2 < q) (ne : q ≠ 5) (hp : p.Prime) (big : 12*q+4 ≤ p) (large : 2*q^3 < p) :
     exactFormula (q^3*p) = q^7 * q^(Nat.clog q (p+1)-1) * p^2 := by
   rw [formula hq (by decide : 0 < 3) hp (.inr big) large]
   have e : exactFormula (q^3) = q^7 := by

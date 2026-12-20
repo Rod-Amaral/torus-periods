@@ -1,4 +1,4 @@
-Source audit of all 345 Lean modules, in dependency order.
+Source audit of all 419 Lean modules, in dependency order.
 Hashes are SHA-256 over UTF-8 sources with LF line endings.
 All are reachable from TorusResults, whose full kernel replay is recorded in verification.txt.
 
@@ -23,7 +23,7 @@ cb5ba9fadd3fa5c43b8bae0678b69d1fb16116723788215e3b7ac3f4670fdb17  TorusSlice.lea
 e49006a4683017c0defa949b94cf1a4e8266c325dfd799ea0c1e20f7be52ea53  TorusResidual.lean
 f8814c83443edac8e8168ddc67c0412c32a9afbe385f00e075c495269ba2b6d5  TorusExternal.lean
 0e98e7b3fdc4051adaa72521f38136966e5f415e491ca82a764623a9170fb995  TorusTangents.lean
-76e539d1a0aa942578f8f1b78c73b0b8f26e40cf70df539bb5e2b91f990216ae  TorusChart.lean
+8dcd0e79903e185b9f80565507ff8dabbb0a9ab80ad4ce4fcc28c415d1421d51  TorusChart.lean
 7ab4e0d3147f0cf15a8d4431761334702524df3f30367130d21acd2bce14329a  TorusOverlap.lean
 472f86fa1635899c76ddfd9be452cd18f98ec4b06158be929d386021a13a0f04  TorusExact.lean
 dceb705d68e88a4ec53902d0bd54f6cdb4d7cc3a62e378093460c5be481a66d7  TorusRelations.lean
@@ -110,12 +110,77 @@ c41c543d0f7fdea0525e628ba5b0e2006a52582052045162d61423764c7e4155  TorusWideRows.
 9108b59b932f5f273eaf5189e3e5f3b560b51fb4ee236c54763d8fd6d299a45c  TorusWidePrime.lean
 ca8814241e980675dbd7e444fc7007fd28b913da436cc2ef8a0d1f270f3beb88  TorusWideCases.lean
 0576c4a74d772e03cbf7a0f9dc38b00d644898f8616da6d854f4b3d18c290a03  TorusWideAll.lean
+8f8a6644065a90c6efee1e764902c99044241489c7b7bf4676de5fc04bb521c2  TorusFiveConcentration.lean
+d0abcfbe74a03b2310c944c2d2e7a4cc65912df436acc9c52fa64a1e6bef9fdc  TorusFiveBeams.lean
+5a3c92f6326c4d5ef5edce49a80a1bd5647c15c770e0c42deffacc301cf8811e  TorusFiveMajor.lean
+0dbff5ce5d3848de2b1bb036c8f170f01af1b75bc4bbc032ce4bc9c56376a7a1  TorusFivePeakDigit.lean
+5bf4c376680393093ba745af973b92a3dac43cebbb03ed770aee8528b320e359  TorusFiveBinaryCert.lean
+e286adf2d7782e69ae934b8a708f54f939ec842735f5b6f6df93ea5307f7b4ec  TorusFiveBinary10.lean
+12318bb9b2e8fec2295242b8ec339c7f44d744dc03e415b17613e125e292dcb1  TorusFiveBinary14.lean
+cb2ecea3368d9b0a23c8a3ba0e586fcfb1be5853654530c04726dd7455c4537f  TorusFiveBinary22.lean
+db6b6485273be7e424957ebb1634f52e08dd4e864147ba1e05b9f370c474097a  TorusFiveBinary26.lean
 f4a0f62299086a4f35d7a0f1bad7d99ddd7d11367087c7803c9af56dbe49dd92  TorusLinearDigit.lean
-7ea81fa00bbfe92de65c327148a93ad507b99fde566b8ea2fda8282395d76279  TorusLinearRows.lean
+834aba1e55bb361b2bed889232d2ee7f236e425fac63dddf86e698545cd9c5da  TorusFiveBinaryBound.lean
+8839b30aae9394f2369fa2ad1fb1f49503ed3440687785f5c10205b7324c5437  TorusFiveBinaryFour.lean
+fb1112a04e713d2bc535d71d91090731339e731597b658be939f2eb08901a111  TorusFiveBinaryBridge.lean
+68e7026c79c042c9d9e5d0707280b7f915a21a72a828c2d91e91f9ab79ebbd6e  TorusFiveBinaryScan.lean
+84c2a64d2afd19c1d5c36a0d8f520789034b13b943d25183c23c22560cfb34ff  TorusFiveBinaryGroups.lean
+2d721be70450f8fdd9d36d929cc0f98a463c78e5433449b8116c1421a40a34be  TorusFiveBinaryCover.lean
+5fe85262875cd03c6709a1c02fc1f6bb9856805edc8d6bf96c8947ca33084d45  TorusFiveBinaryHom.lean
+4c1e769864c0c855c46f90c025c8b5d774ee26ede60ebbf346cdccbeb658d6d4  TorusFiveBinaryNorm.lean
+8beb36a1b1bb8bcf2806c25a2ba3ce58db2995e7d6eb194ed6303474c500c048  TorusFiveBinaryBasis.lean
+bb15bf6637ea5faa0686d081c89d9ff1abc73108fd317d9d58d7c49e16fd2d01  TorusFiveBinaryShapes.lean
+04b9e1e3790331497e28408f385f57876b332ea5f3407e7bae8cd2ae90223bdd  TorusFiveBinarySquare.lean
+1de7f9306a4abf7b303f5cab145043a434d2982d4ba06e60a08aa609154c5e48  TorusFiveBinaryLeast.lean
+fe26b102f83457359e23d7a5da6b7ce8791367e3ebffbba9056c800f7c1dba1b  TorusFiveBinaryPartition.lean
+75a155c8e995e413bc0fb68c0738049c22dcd967e2f58fdd04eef0358bc7064b  TorusFiveBinaryLock.lean
+dca1531bdbb01c5d0475afb33aee9b4de3f035fc7fe5772c2e30f296f97fb877  TorusFiveBinaryLabels.lean
+61c9b293a38860805bfea8d91ad2f51bd5183bff76765aa4f61d3c1ea46c22f2  TorusFiveBinaryShared.lean
+79b8ead5ffb155d47e99634a8ea3b512e4b11d9deb854355d963337ccf90fea6  TorusFiveBinaryCouple.lean
+c68b3da1240a8190c6f1cc33b1663ff2b077c1c1e9cac36bf051eb1432cd0a91  TorusFiveBinaryVectors.lean
+5d673d28b0e03adbac717a26cd6481f4d751f5802115dd462f53465dd5891d2d  TorusFiveBinaryParam.lean
+be9bdb68b635a24cafb5c479e3b2c24d2da10b6afecff17df9c2c30cea585ac6  TorusFiveBinaryCompare.lean
+c323166b9a46f47b4742a742fa7bcfd1457833983d70b85562e84d16782a8a27  TorusFiveBinaryShift.lean
+3a1858b26092e79812d8ae518d2a7891ac21b5d003171243ef61b659e1380abc  TorusFiveBinaryRebase.lean
+5a54f574fdd389e22d5afbec0058586cbe716fa28e68de5087244410d50174bc  TorusFiveBinaryTest.lean
+58794814bc3f22f417c163fc6dfa00137c6de924275bebb3f40c950d8a280141  TorusFiveBinarySound.lean
+6e06328f6da8f7a4e13e241c6595391e9ad81a6aa5e1c98f826b73237197d281  TorusFiveBinaryModel.lean
+0420e58cbe83336c9506c6ef4b3e6a2222a2de681cbfddbb0b1f2320387f5ab6  TorusFiveBinaryIncidence.lean
+2d4077416bdf264b65658003c7c6a80490acbeb03c566771a122ccb36d059fff  TorusFiveDigitFacts.lean
+203eb30c2ae27b5b4e960c162059eee34ece2751e33fb9c390f0d3993bc8c25b  TorusFiveDigitWalk.lean
+77e7e3c7c19cac9dfa125bbf889f325d0a0cac1796b1b838e61678a7608fc7b6  TorusFiveDigitRules.lean
+122d596ff9a49fb3ab75d028f1a4c82e8557b9c8efde6130f844d80669882f8a  TorusFiveDigitBack.lean
+41d7ffbe613ced89b060c51e67624cff1292adb8850d901a4674f7ff87df289e  TorusFiveDigitScale.lean
+1b3a9ec70ceb01cc463138c309bead6f0789d4436bb13efc1aa5e562e54cb7ae  TorusFiveDigitTogether.lean
+12b75a7c8a476682f05e33ddb4d34fe1056c619982a3158ff7fa09d7c2799f07  TorusFiveDigitPrivate.lean
+2ac57716f57ea9d578f1d182d5d6fe3bd0a910b532db5703891a32839f139bb1  TorusFiveDigitTurn.lean
+b8c2b3c9bd00bb7eabf66f814ded1d9d75a1ad9f1491f14e64034ef569caaa7a  TorusFiveDigitEnd.lean
+4a5db81ffa4414127a6de9834d5eed7ba84bdd124d55edb82a9ee2864f2f3207  TorusFiveBinaryP11.lean
+661027993e280952ce8f88d4c8962630c2efcc5dba32e724f1d635ec4a19a006  TorusFiveBinaryH11.lean
+97d4b72cf8a0e6e568c1a576fbfb16144e95b925fdef55205accaddfb7b26538  TorusFiveBinaryP13.lean
+970095f3ebc3f901e562a61140170e0a14907b8eaa54197803b565042bcacd9b  TorusFiveBinaryH13.lean
+9771da6e3619e237d00dbe266fef8912bd80459a6428cda0ef932429c586fe89  TorusFiveBinaryExact.lean
+b27a35ae162110502502ff63e22da04eef7978e4a63763f236cc00632289a888  TorusFiveSixLift.lean
+dbf1299838b576657df226b9f684204308b391b0b90a845d90ae06366e0b593c  TorusFiveSixNo.lean
+cfa5df43b7360b2122d400b9670d7b29c986544d0ae90474e94e99ccc7d405c2  TorusFiveSixUpper.lean
+13c0fa64a3f91e15430dbcd1bcc3fc42051dc9cf5270f400bf9c9b0bc3bee29d  TorusFiveSixFinal.lean
+aaafc390956e09f10f69389fe883e35612f8df39cd9d1f6b31bd046edd83f264  TorusFiveDigitWidth.lean
+05030e482ab418a009b9099dc68f24014a95f21ef3ee5a91d792c52f6c68d6fa  TorusFiveDigitP17.lean
+0897f3592cced272adeeb31c1558c43d46f65aaa4d3e6ca5bd1b010578ae63d9  TorusFiveDigitH17.lean
+13919e7ef8dde0b97f9eef4fef4831e0acf30d5c73b1575fb4edc66952badf74  TorusFiveDigitP19.lean
+c5be49617a03950299c34f63a464acdfed5e602605e8232c141318278c1fed12  TorusFiveDigitH19.lean
+bac0687de796e4dbfa8b1d4ae3233ffe1822c9e4d992c819223d1d2d202fcbd4  TorusFiveTwiceSmall.lean
+d2b8f58e0ab48e4c7cf4b4af2d10e378f93f0b180cb1e44de96d7c0c402f86db  TorusFiveDigitP23.lean
+38d4ab30a4d99a4bcda76648766a7d6d38415234787a1b1c58a40b00ca63a4c7  TorusFiveDigitH23.lean
+00a05fd6d471d5be4edca2456bd877202f454283fbf3b45eb56f41de3187f8c0  TorusFiveTwice.lean
+386ee4157a7a1f23ebde61eeb4bf50a1cff19869585f9f6c4b9a90c4e45be57d  TorusFiveRepeatRows.lean
+a99e7975569dfd2311af7831037e9f5ea0b0fe14c29bd9f2cc62143afcc6dd59  TorusFiveRepeatFixed.lean
+d8f704a8648e44cd535cd15bf7058911ec7acc8598488d42995c46e4a48ad66c  TorusFiveRepeatMerge.lean
+7a56a260330655814962edaad3d7041794c772d457d5a9d223f1338f77e22614  TorusLinearRows.lean
 776fbf2c16a146e50f0ff528cd15add851818826be3ece14b9ba507a7a49bb11  TorusLinearInduct.lean
 7df23505e906ffdc48bca69c0d6ad1bbdcb89541f07d6970c2393e745b0667d1  TorusLinearThreshold.lean
 099fa3a9b7793bf26cce6cf55aa497263f2d686be88c4df6273edf974bbe423d  TorusLinearPrime.lean
-b6a851b0d7992a655449899bc3f48828135afe456fb3edc52f89b65f526e99f3  TorusLinearCases.lean
+45c6299d39a6112414cf6e67b168e1db6354576f1fb2413203ba839d2fb842d0  TorusLinearCases.lean
 83d681b67286a070bf9acaccbcb6900be4e6e5b0818b9454af5890c604a3987f  TorusLinearAll.lean
 b57f27f12218404fa67ce26324f9ac0e599adc301a762a1fa8e7a50555a89fd2  TorusPencilSeries.lean
 67325b2f7c2a3087e9ddf206cf32c132e801ae66da16f0bcc1b74c99c11c6b34  TorusPencilMissing.lean
@@ -345,12 +410,119 @@ a571630604979a28446bbe1612e6f1488589b7b2fc6431c94b8f5a213c579a82  TorusFiveScan4
 f0704b78bb5408f983fad9d6f73d99425fda59b7cd614b3cc815c604697dab7c  TorusFiveExact.lean
 380608b12c89d5d0419052f22b2318c54727021165285f50a1ec9fb5c90509fc  TorusFivePrimeCubes.lean
 ca080e3e7f3e4969a30796958922a3eee03aeb7d263c4c7304d8079212c075b4  TorusFiveCubeAll.lean
-f6df3986ae8af68ff8e75d590bbae6dfbd8bb3237107885ce0c4c1023907b475  TorusFiveCubeProduct.lean
-9db4dd13da3ef46cf3893c6902104e74fcd239e37d5c17f027aa10d9f9762f33  TorusResults.lean
+672d9c8bba2c3df2d8af55e10d9d8a237e28bf7f11ca2c98dd4ba888a3cbef3e  TorusFiveCubeProduct.lean
+e99d439d9f3098202c0c938a798f219679a539095099ee3a77b7282fe615c90f  TorusFiveHeights.lean
+72d6b8ef95dbc07b328490f16fb99c4a81f98995e975e0093217129a21844b48  TorusFiveRestrictions.lean
+00434e2a26f5694b789d033bcd05726a2aa1811f0c0ff56b48f3c25dee21c779  TorusFiveMinimum.lean
+55fcd3d52801c1b3403bb69c4b9dbba1c32b855973c3bc5e9494241db69ae7c7  TorusFivePrefixing.lean
+3073a0fb2ae3af0241f53d4026f1a6c75e2460b2ced251f38fc4af2c4181ae03  TorusFiveGrowth.lean
+e48424e1d689bc6d0a641fbdf44b47a73f20353643a898ec3aec6008bce0f1c0  TorusFivePowerStep.lean
+a9f10ac204c01c7bb62eed959976eea77699df6e8194025af1967f25d62ff245  TorusFiveTwiceAll.lean
+74b074cf53c9cccd4736c575faac6130729187cfc5cbe5b4264ee1fa132b1ae3  TorusFiveRepeatRange.lean
+0608771483e6dfebc204a54dc045cda0468a8e5caac4e15c6f08c59ec2cc6183  TorusFivePeakWidths.lean
+b3678564352a57f16382ca72ea9cdd29fe83661af383e2d768fd459f8615a4ac  TorusResults.lean
 
 Axiom reports from the Lean compiler, one per distinct declaration.
 
 'Torus.Average.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.couple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.forced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.low_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.next_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.one_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.private_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.private_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Board.turn_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.Display.hyper_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.Display.para_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.Model.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.Model.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.Spans.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.Spans.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.Trace.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.back_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.compare_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.no_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.rejectH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.rejectP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.rev_hyp_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.two_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.verifiedH11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.verifiedH13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.verifiedP11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Geo.verifiedP13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Repeated.Rows.fixed_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Repeated.Rows.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Repeated.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.Sound.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.diff_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.done' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.doneH17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.doneH19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.doneH23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.doneP17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.doneP19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.doneP23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.same_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Rigid.validate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.Basis.allowable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.Basis.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.Basis.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.Frame.arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.Frame.edge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.Frame.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.Frame.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.grid_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.no_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Seven.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Six.amp2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Six.amp3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Six.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Six.no18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.Six.width6_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.cap10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.cap14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.cap22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.cap26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.choices22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.choices26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.first_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.groups_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.need_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.width10_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.width14_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.width22_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.width26_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.width32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.width34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.width38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.BinaryCases.width46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Concentration.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Concentration.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Concentration.direction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Concentration.major' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Cube.Design.block' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Cube.design' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Cube.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -642,6 +814,7 @@ Axiom reports from the Lean compiler, one per distinct declaration.
 'Torus.Linear.width6713' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Linear.width78875' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Minors.delta_eq_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Feasible.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.all_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -650,10 +823,14 @@ Axiom reports from the Lean compiler, one per distinct declaration.
 'Torus.Pencil.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.direction_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.double_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.finite125' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.first_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.index_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.index_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.minimum_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.no_second' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -663,6 +840,9 @@ Axiom reports from the Lean compiler, one per distinct declaration.
 'Torus.Pencil.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.spread_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.three_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.tight_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.varies_global' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pencil.width125_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Pivot.kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -732,6 +912,9 @@ Axiom reports from the Lean compiler, one per distinct declaration.
 'Torus.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.amplification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.binary_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.binary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.binary_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.binary_prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.block_amplifies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.block_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.block_period' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -748,11 +931,18 @@ Axiom reports from the Lean compiler, one per distinct declaration.
 'Torus.formula58' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.formula669' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.formula_all_prime_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula_binary_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.formula_odd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.formula_period' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.formula_prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula_twice_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.formula_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_cubes_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_primes_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_squares_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_squares_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.odd_power_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.odd_power_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.odd_prime_least' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -764,7 +954,9 @@ Axiom reports from the Lean compiler, one per distinct declaration.
 'Torus.period_iff_formula_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.period_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.period_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.power_four_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.power_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.power_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.prime_cube_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.prime_cube_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.prime_cube_least' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -779,15 +971,31 @@ Axiom reports from the Lean compiler, one per distinct declaration.
 'Torus.stronger_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.transfer_log' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.transfer_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.twice_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.twice_of_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.twice_prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.twice_prime_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width123' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.width1331' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width1507' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width1675' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width184' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.width25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width335' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.width343' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.width343_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.width343_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width369' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.width49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width4949' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.width58' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.width669' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width76' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.width9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width92' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Lake build of the release tree.
-Build completed successfully (4787 jobs).
+Build completed successfully (4935 jobs).

@@ -1,5 +1,5 @@
 name = "torus-periods"
-version = "1.3.0"
+version = "1.4.0"
 defaultTargets = ["TorusPeriods"]
 
 [[require]]
@@ -99,5 +99,24 @@ roots = [
   "TorusFiveUnused", "TorusFiveFew", "TorusFiveSharedFew", "TorusFiveDouble",
   "TorusFiveDecode", "TorusFiveDecodePattern", "TorusFiveRecount", "TorusFiveSucceeds",
   "TorusFiveExact", "TorusFivePrimeCubes", "TorusFiveCubeAll", "TorusFiveCubeProduct",
+  "TorusFiveConcentration", "TorusFiveBeams", "TorusFiveMajor", "TorusFivePeakDigit",
+  "TorusFiveBinaryCert", "TorusFiveBinary10", "TorusFiveBinary14", "TorusFiveBinary22",
+  "TorusFiveBinary26", "TorusFiveBinaryBound", "TorusFiveBinaryFour", "TorusFiveBinaryBridge",
+  "TorusFiveBinaryScan", "TorusFiveBinaryGroups", "TorusFiveBinaryCover", "TorusFiveBinaryHom",
+  "TorusFiveBinaryNorm", "TorusFiveBinaryBasis", "TorusFiveBinaryShapes", "TorusFiveBinarySquare",
+  "TorusFiveBinaryLeast", "TorusFiveBinaryPartition", "TorusFiveBinaryLock", "TorusFiveBinaryLabels",
+  "TorusFiveBinaryShared", "TorusFiveBinaryCouple", "TorusFiveBinaryVectors", "TorusFiveBinaryParam",
+  "TorusFiveBinaryCompare", "TorusFiveBinaryShift", "TorusFiveBinaryRebase", "TorusFiveBinaryTest",
+  "TorusFiveBinarySound", "TorusFiveBinaryModel", "TorusFiveBinaryIncidence", "TorusFiveDigitFacts",
+  "TorusFiveDigitWalk", "TorusFiveDigitRules", "TorusFiveDigitBack", "TorusFiveDigitScale",
+  "TorusFiveDigitTogether", "TorusFiveDigitPrivate", "TorusFiveDigitTurn", "TorusFiveDigitEnd",
+  "TorusFiveBinaryP11", "TorusFiveBinaryH11", "TorusFiveBinaryP13", "TorusFiveBinaryH13",
+  "TorusFiveBinaryExact", "TorusFiveSixLift", "TorusFiveSixNo", "TorusFiveSixUpper",
+  "TorusFiveSixFinal", "TorusFiveDigitWidth", "TorusFiveDigitP17", "TorusFiveDigitH17",
+  "TorusFiveDigitP19", "TorusFiveDigitH19", "TorusFiveTwiceSmall", "TorusFiveDigitP23",
+  "TorusFiveDigitH23", "TorusFiveTwice", "TorusFiveRepeatRows", "TorusFiveRepeatFixed",
+  "TorusFiveRepeatMerge", "TorusFiveHeights", "TorusFiveRestrictions", "TorusFiveMinimum",
+  "TorusFivePrefixing", "TorusFiveGrowth", "TorusFivePowerStep", "TorusFiveTwiceAll",
+  "TorusFiveRepeatRange", "TorusFivePeakWidths",
   "TorusResults"
 ]

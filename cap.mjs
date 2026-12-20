@@ -48,10 +48,17 @@ function primary(p, a) {
 }
 
 function bounds() {
+  // Torus.twice_prime_iff includes the smaller exceptions.
+  if (parts.length === 2 && parts[0].p === 2n && parts[0].a === 1n && parts[1].a === 1n) {
+    const { p } = parts[1];
+    const power = p <= 5n ? 2n : p === 7n ? 4n : p <= 13n ? 8n : 2n ** ceilLog(2n, p + 1n);
+    const least = p === 3n ? 108n : power * p ** 2n;
+    return [least, least];
+  }
   // Torus.Linear.formula gives the exact multiplier in this range.
   if (parts.length === 2 && parts[1].a === 1n) {
     const [{ p: q, a, width }, { p }] = parts;
-    if (p > 2n * width && ((q === 2n && p >= 29n) || p >= 20n * q - 4n)) {
+    if (p > 2n * width && ((q === 2n && p >= 17n) || p >= 12n * q + 4n)) {
       const multiplier = q ** (ceilLog(q, p + 1n) - 1n) * p ** 2n;
       return primary(q, a).map(e => q ** e * multiplier);
     }
@@ -71,7 +78,7 @@ function report() {
   console.log(`--csv produces ${2n * m} points on the ${m} x ${P} torus.`);
   const [lower, upper] = bounds();
   if (lower === upper) {
-    console.log(`Least period = ${upper} (the proved bounds coincide).`);
+    console.log(`Least period = ${upper}.`);
     return;
   }
   console.log(`Proved divisibilities: ${lower} | least period | ${upper}`);

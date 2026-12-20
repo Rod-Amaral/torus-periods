@@ -194,9 +194,10 @@ private theorem chart_last {s : Finset (XY p)} (hc : s.card = p+1)
 
 /-- The projective parametrization of an oval, with an arbitrary member
 of the oval as the exceptional point. -/
-theorem chart {p : ℕ} (hp : p.Prime) (ho : 2 < p)
+theorem chart_forms {p : ℕ} (hp : p.Prime) (ho : 2 < p)
     {s : Finset (XY p)} (hs : Arc s) (hc : s.card = p+1)
-    (T : Tangents s 1) (O : XY p) (hO : O ∈ s) : ∃ C : Chart s, C.O = O := by
+    (T : Tangents s 1) (O : XY p) (hO : O ∈ s) : ∃ C : Chart s, C.O = O ∧ C.W O = 0 ∧ C.X O = 0 ∧
+      C.Y O ≠ 0 ∧ Form C.W ∧ Form C.X ∧ Form C.Y := by
   let _ : Fact p.Prime := ⟨hp⟩
   have two : (2 : ZMod p) ≠ 0 := by
     have nd : ¬p ∣ 2 := fun d => Nat.not_le_of_lt ho (Nat.le_of_dvd (by decide) d)
@@ -249,13 +250,28 @@ theorem chart {p : ℕ} (hp : p.Prime) (ho : 2 < p)
     unfold Y
     field_simp
     ring
+  have yo : Y O ≠ 0 := by simp [Y,wO,xO,two,dn]
+  have fY : Form Y := by
+    obtain ⟨a,b,c,h⟩ := comb_form fW fX A B 2
+    refine ⟨-a/D,-b/D,-c/D,fun x => ?_⟩
+    change ∀ x, A*W x+B*X x+2 = _ at h
+    unfold Y
+    rw [h]
+    ring
   have inj := chart_injective hs hO W X nz span
   refine ⟨⟨O,hO,W,X,Y,fun x => X x / W x,nz,?_,?_,inj,sp,
-    chart_last hc hO W X Y nz span sp inj quad⟩,rfl⟩
+    chart_last hc hO W X Y nz span sp inj quad⟩,rfl,wO,xO,yo,fW,fX,fY⟩
   · intro x hx xo
     exact (mul_div_cancel₀ _ (nz x hx xo)).symm
   · intro x hx xo
     have hn := nz x hx xo
     field_simp
     linear_combination -(quad _ hx)
+
+theorem chart {p : ℕ} (hp : p.Prime) (ho : 2 < p)
+    {s : Finset (XY p)} (hs : Arc s) (hc : s.card = p+1)
+    (T : Tangents s 1) (O : XY p) (hO : O ∈ s) : ∃ C : Chart s, C.O = O := by
+  obtain ⟨C,h,_⟩ := chart_forms hp ho hs hc T O hO
+  exact ⟨C,h⟩
+
 end Torus

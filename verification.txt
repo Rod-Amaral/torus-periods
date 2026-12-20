@@ -1,20 +1,20 @@
 Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 
-Torus periods v1.3.0
+Torus periods v1.4.0
 
-Lean elaboration passed for all 345 modules in the import closure of TorusResults.
-The project was compiled in batches using -DwarningAsError=true.
-The source files match the compiled inputs. See output/module-checks.txt for the per-module record.
+Lean elaboration passed for all 419 modules in the import closure of TorusResults.
+Lake was run with warningAsError enabled for the project. Its compatibility notices concern traditional imports.
+The separately compiled kernel replay uses the same sources. See output/module-checks.txt for the per-module record.
 
-Axiom audit: 438 distinct declarations with reported dependencies.
+Axiom audit of 572 distinct declarations with reported dependencies.
 Only propext, Classical.choice and Quot.sound appeared.
 
-Entry point: TorusResults.lean
+Entry point in TorusResults.lean
 
 def Torus.cubeExponent : ℕ → ℕ :=
 fun p => if p = 2 then 5 else if p = 5 then 8 else 7
 def Torus.Linear.Range : ℕ → ℕ → Prop :=
-fun q p => q = 2 ∧ 29 ≤ p ∨ 20 * q - 4 ≤ p
+fun q p => q = 2 ∧ 17 ≤ p ∨ 12 * q + 4 ≤ p
 Torus.closed_all_widths (m : ℕ) (hm : 1 < m) :
   IsLeast {M | Torus.SetPeriod m M} (Torus.detFormula m) ∧ ∀ (M : ℕ), Torus.SetPeriod m M → Torus.detFormula m ∣ M
 Torus.all_prime_cubes_iff {p M : ℕ} (hp : Nat.Prime p) :
@@ -34,8 +34,7 @@ Torus.Tall.label_capacity {q a k t : ℕ} (hq : Nat.Prime q) (ha : 0 < a) (ht : 
 Torus.Linear.period_iff {q a p : ℕ} (hq : Nat.Prime q) (ha : 0 < a) (hp : Nat.Prime p) (range : Torus.Linear.Range q p)
   (large : 2 * q ^ a < p) (M : ℕ) :
   Torus.SetPeriod (q ^ a * p) M ↔ 0 < M ∧ Torus.exactFormula (q ^ a) * q ^ (Nat.clog q (p + 1) - 1) * p ^ 2 ∣ M
-Torus.Linear.cube_product_iff {q p M : ℕ} (hq : Nat.Prime q) (hp : Nat.Prime p) (large : 2 * q ^ 3 < p)
-  (tiny : q = 2 → 29 ≤ p) :
+Torus.Linear.cube_product_iff {q p M : ℕ} (hq : Nat.Prime q) (hp : Nat.Prime p) (large : 2 * q ^ 3 < p) :
   Torus.SetPeriod (q ^ 3 * p) M ↔ 0 < M ∧ q ^ (Torus.cubeExponent q + (Nat.clog q (p + 1) - 1)) * p ^ 2 ∣ M
 Torus.Linear.width31375 : Torus.exactFormula 31375 = 3076220703125
 Torus.Linear.width78875 : Torus.exactFormula 78875 = 97207275390625
@@ -52,6 +51,102 @@ Torus.Linear.width78875 : Torus.exactFormula 78875 = 97207275390625
 'Torus.Linear.cube_product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Linear.width31375' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Linear.width78875' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torus.twicePeriod : ℕ → ℕ :=
+fun p =>
+  if p = 3 then 108
+  else (if p ≤ 5 then 2 else if p ≤ 7 then 4 else if p ≤ 13 then 8 else 2 ^ Nat.clog 2 (p + 1)) * p ^ 2
+Torus.formula_twice_prime {p : ℕ} (hp : Nat.Prime p) : Torus.exactFormula (2 * p) = Torus.twicePeriod p
+Torus.twice_prime_iff {p M : ℕ} (hp : Nat.Prime p) : Torus.SetPeriod (2 * p) M ↔ 0 < M ∧ Torus.twicePeriod p ∣ M
+Torus.twice_prime_least {p : ℕ} (hp : Nat.Prime p) : IsLeast {M | Torus.SetPeriod (2 * p) M} (Torus.twicePeriod p)
+Torus.twice_large {p : ℕ} (hp : Nat.Prime p) (big : 17 ≤ p) :
+  Torus.exactFormula (2 * p) = 2 ^ Nat.clog 2 (p + 1) * p ^ 2
+Torus.power_step {p a : ℕ} (hp : Nat.Prime p) (ha : 0 < a) :
+  ∃ d, 1 ≤ d ∧ (d ≤ if p = 2 then 2 else 3) ∧ Torus.exactFormula (p ^ (a + 1)) = Torus.exactFormula (p ^ a) * p ^ d
+Torus.power_four_cases {p : ℕ} (hp : Nat.Prime p) (odd : 2 < p) :
+  Torus.exactFormula (p ^ 4) = p ^ 9 ∨ Torus.exactFormula (p ^ 4) = p ^ 10 ∨ p = 5 ∧ Torus.exactFormula (p ^ 4) = p ^ 11
+Torus.formula_binary_prime {a p : ℕ} (ha : 0 < a) (hp : Nat.Prime p) (big : 17 ≤ p) (room : 2 * 2 ^ a < p) :
+  Torus.exactFormula (2 ^ a * p) = 2 ^ (2 * a - 2 + Nat.clog 2 (p + 1)) * p ^ 2
+Torus.binary_prime_iff {a p M : ℕ} (ha : 0 < a) (hp : Nat.Prime p) (big : 17 ≤ p) (room : 2 * 2 ^ a < p) :
+  Torus.SetPeriod (2 ^ a * p) M ↔ 0 < M ∧ 2 ^ (2 * a - 2 + Nat.clog 2 (p + 1)) * p ^ 2 ∣ M
+Torus.binary_lower {a p : ℕ} (ha : 0 < a) (hp : Nat.Prime p) (big : 17 ≤ p) :
+  2 * a - 2 + Nat.clog 2 (p + 1) ≤ (Torus.exactFormula (2 ^ a * p)).factorization 2
+Torus.binary_plane {a p k : ℕ} (ha : 0 < a) (hp : Nat.Prime p) (big : 17 ≤ p) :
+  Torus.tau (2 ^ a * p) (2 ^ k * p) = 2 ^ a * (p + 1) ↔ 2 * a - 2 + Nat.clog 2 (p + 1) ≤ k
+Torus.mixed_all_large {q a p : ℕ} (hq : Nat.Prime q) (seven : 7 ≤ q) (ha : 2 ≤ a) (hp : Nat.Prime p)
+  (large : 2 * q ^ a < p) :
+  Torus.exactFormula (q ^ a * p) = Torus.exactFormula (q ^ a) * q ^ (Nat.clog q (p + 1) - 1) * p ^ 2
+Torus.mixed_primes_odd {q p : ℕ} (hq : Nat.Prime q) (ho : 2 < q) (hp : Nat.Prime p) (gap : 12 * q + 4 ≤ p) :
+  Torus.exactFormula (q * p) = q ^ (Nat.clog q (p + 1) + 1) * p ^ 2
+Torus.mixed_squares_odd {q p : ℕ} (hq : Nat.Prime q) (ho : 2 < q) (hp : Nat.Prime p) (gap : 12 * q + 4 ≤ p)
+  (large : 2 * q ^ 2 < p) : Torus.exactFormula (q ^ 2 * p) = q ^ 5 * q ^ (Nat.clog q (p + 1) - 1) * p ^ 2
+Torus.mixed_squares_seven {q p : ℕ} (hq : Nat.Prime q) (seven : 7 ≤ q) (hp : Nat.Prime p) (large : 2 * q ^ 2 < p) :
+  Torus.exactFormula (q ^ 2 * p) = q ^ 5 * q ^ (Nat.clog q (p + 1) - 1) * p ^ 2
+Torus.mixed_cubes_odd {q p : ℕ} (hq : Nat.Prime q) (ho : 2 < q) (hp : Nat.Prime p) (large : 2 * q ^ 3 < p) :
+  Torus.exactFormula (q ^ 3 * p) = q ^ Torus.cubeExponent q * q ^ (Nat.clog q (p + 1) - 1) * p ^ 2
+Torus.width68 : Torus.exactFormula 68 = 36992
+Torus.width76 : Torus.exactFormula 76 = 46208
+Torus.width92 : Torus.exactFormula 92 = 67712
+Torus.width136 : Torus.exactFormula 136 = 147968
+Torus.width152 : Torus.exactFormula 152 = 184832
+Torus.width184 : Torus.exactFormula 184 = 270848
+Torus.width123 : Torus.exactFormula 123 = 408483
+Torus.width369 : Torus.exactFormula 369 = 11029041
+Torus.width335 : Torus.exactFormula 335 = 2805625
+Torus.width1675 : Torus.exactFormula 1675 = 350703125
+Torus.width4949 : Torus.exactFormula 4949 = 8400962143
+Torus.width1507 : Torus.exactFormula 1507 = 274796929
+Torus.Linear.one_gap {q a p : ℕ} (hq : Nat.Prime q) (ha : 0 < a) (hp : Nat.Prime p) (range : Torus.Linear.Range q p) :
+  have k := (Torus.exactFormula (q ^ a)).factorization q + (Nat.clog q (p + 1) - 1);
+  (Torus.exactFormula (q ^ a * p)).factorization q = k ∨ (Torus.exactFormula (q ^ a * p)).factorization q = k + 1
+Torus.Concentration.direction_bound {P A : ℕ} {ι : Type} (C : Finset ι) (D B : ι → ℕ) (room : 12 * C.card + 16 < P)
+  (pos : 1 ≤ C.card) (other : P ≤ ∑ c ∈ C, B c + A + 4) (maximal : ∀ c ∈ C, B c ≤ A) (spent : ∑ c ∈ C, D c ≤ 4 * C.card)
+  (inside : ∀ c ∈ C, 0 < B c → A ≤ 2 * D c + 4) (capacity : ∀ c ∈ C, 0 < B c → A + B c + D c ≤ P) : P ≤ A + 4
+Torus.Concentration.major {q p : ℕ} [Fact (Nat.Prime q)] {ι : Type} (size : 12 * q + 4 < p + 1)
+  (S : ZMod q → Finset (Torus.XY p)) (V : Finset ι) (G : ι → Torus.XY p) (R d : ι → ZMod q)
+  (hv : ∀ i ∈ V, G i ∈ S (R i) ∧ ∃ s, G i ∉ S s)
+  (diff : ∀ (u r : ZMod q), S u ≠ S r → p + 1 ≤ {i ∈ Torus.Tall.part V R u | G i ∉ S r}.card + 4)
+  (rows : ∀ (r : ZMod q), p + 1 ≤ (Torus.Tall.part V R r).card + 4)
+  (cap : ∀ (c e : ZMod q), (Torus.Tall.part V (Torus.Average.turn R d c) e).card ≤ p + 1)
+  (inside :
+    ∀ (r c : ZMod q),
+      ∀ j ∈ V,
+        G j ∉ S r →
+          (Torus.Tall.part (Torus.Tall.part V R r) (Torus.Average.turn R d c) (Torus.Average.turn R d c j)).card ≤
+            Torus.Average.budget (p + 1)
+              (Torus.Tall.part V (Torus.Average.turn R d c) (Torus.Average.turn R d c j)).card)
+  (r z : ZMod q)
+  (peak : ∀ (u v : ZMod q), (Torus.Concentration.cell V R d u v).card ≤ (Torus.Concentration.cell V R d r z).card) :
+  p + 1 ≤ (Torus.Concentration.cell V R d r z).card + 4
+'Torus.formula_twice_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.twice_prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.twice_prime_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.twice_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.power_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.power_four_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula_binary_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.binary_prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.binary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.binary_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_primes_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_squares_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_squares_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.mixed_cubes_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width184' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width369' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width335' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width1675' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width4949' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width1507' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Linear.one_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Concentration.direction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Concentration.major' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 leanchecker --fresh -v TorusResults
 replaying TorusResults with --fresh

@@ -43,8 +43,29 @@ Torus.Tall.label_capacity {q a k t : ℕ} (hq : Nat.Prime q) (ha : 0 < a) (ht : 
 Torus.Linear.period_iff {q a p : ℕ} (hq : Nat.Prime q) (ha : 0 < a) (hp : Nat.Prime p) (range : Torus.Linear.Range q p)
   (large : 2 * q ^ a < p) (M : ℕ) :
   Torus.SetPeriod (q ^ a * p) M ↔ 0 < M ∧ Torus.exactFormula (q ^ a) * q ^ (Nat.clog q (p + 1) - 1) * p ^ 2 ∣ M
-Torus.Linear.cube_product_iff {q p M : ℕ} (hq : Nat.Prime q) (hp : Nat.Prime p) (large : 2 * q ^ 3 < p)
-  (tiny : q = 2 → 29 ≤ p) :
+Torus.Linear.cube_product_iff {q p M : ℕ} (hq : Nat.Prime q) (hp : Nat.Prime p) (large : 2 * q ^ 3 < p) :
   Torus.SetPeriod (q ^ 3 * p) M ↔ 0 < M ∧ q ^ (Torus.cubeExponent q + (Nat.clog q (p + 1) - 1)) * p ^ 2 ∣ M
 Torus.Linear.width31375 : Torus.exactFormula 31375 = 3076220703125
 Torus.Linear.width78875 : Torus.exactFormula 78875 = 97207275390625
+Torus.twice_prime_iff {p M : ℕ} (hp : Nat.Prime p) : Torus.SetPeriod (2 * p) M ↔ 0 < M ∧ Torus.twicePeriod p ∣ M
+Torus.twice_prime_least {p : ℕ} (hp : Nat.Prime p) : IsLeast {M | Torus.SetPeriod (2 * p) M} (Torus.twicePeriod p)
+[(4, 8), (6, 108), (10, 50), (14, 196), (22, 968), (26, 1352), (34, 9248), (38, 11552), (46, 16928), (58, 26912),
+  (62, 30752), (74, 87616)]
+Torus.binary_prime_iff {a p M : ℕ} (ha : 0 < a) (hp : Nat.Prime p) (big : 17 ≤ p) (room : 2 * 2 ^ a < p) :
+  Torus.SetPeriod (2 ^ a * p) M ↔ 0 < M ∧ 2 ^ (2 * a - 2 + Nat.clog 2 (p + 1)) * p ^ 2 ∣ M
+Torus.mixed_primes_odd {q p : ℕ} (hq : Nat.Prime q) (ho : 2 < q) (hp : Nat.Prime p) (gap : 12 * q + 4 ≤ p) :
+  Torus.exactFormula (q * p) = q ^ (Nat.clog q (p + 1) + 1) * p ^ 2
+Torus.mixed_all_large {q a p : ℕ} (hq : Nat.Prime q) (seven : 7 ≤ q) (ha : 2 ≤ a) (hp : Nat.Prime p)
+  (large : 2 * q ^ a < p) :
+  Torus.exactFormula (q ^ a * p) = Torus.exactFormula (q ^ a) * q ^ (Nat.clog q (p + 1) - 1) * p ^ 2
+Torus.mixed_squares_seven {q p : ℕ} (hq : Nat.Prime q) (seven : 7 ≤ q) (hp : Nat.Prime p) (large : 2 * q ^ 2 < p) :
+  Torus.exactFormula (q ^ 2 * p) = q ^ 5 * q ^ (Nat.clog q (p + 1) - 1) * p ^ 2
+Torus.width68 : Torus.exactFormula 68 = 36992
+Torus.width184 : Torus.exactFormula 184 = 270848
+Torus.width123 : Torus.exactFormula 123 = 408483
+Torus.width369 : Torus.exactFormula 369 = 11029041
+Torus.width4949 : Torus.exactFormula 4949 = 8400962143
+Torus.power_step {p a : ℕ} (hp : Nat.Prime p) (ha : 0 < a) :
+  ∃ d, 1 ≤ d ∧ (d ≤ if p = 2 then 2 else 3) ∧ Torus.exactFormula (p ^ (a + 1)) = Torus.exactFormula (p ^ a) * p ^ d
+Torus.power_four_cases {p : ℕ} (hp : Nat.Prime p) (odd : 2 < p) :
+  Torus.exactFormula (p ^ 4) = p ^ 9 ∨ Torus.exactFormula (p ^ 4) = p ^ 10 ∨ p = 5 ∧ Torus.exactFormula (p ^ 4) = p ^ 11

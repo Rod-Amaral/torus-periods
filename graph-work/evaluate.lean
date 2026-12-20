@@ -47,3 +47,19 @@ The full inclusion-exclusion sum is exponential in the number of modular rows. -
 #check Torus.Linear.cube_product_iff
 #check Torus.Linear.width31375
 #check Torus.Linear.width78875
+
+-- Every prime at width 2p, and examples in the improved mixed range.
+#check Torus.twice_prime_iff
+#check Torus.twice_prime_least
+#eval [2,3,5,7,11,13,17,19,23,29,31,37].map fun p => (2*p, Torus.twicePeriod p)
+#check Torus.binary_prime_iff
+#check Torus.mixed_primes_odd
+#check Torus.mixed_all_large
+#check Torus.mixed_squares_seven
+#check Torus.width68
+#check Torus.width184
+#check Torus.width123
+#check Torus.width369
+#check Torus.width4949
+#check Torus.power_step
+#check Torus.power_four_cases

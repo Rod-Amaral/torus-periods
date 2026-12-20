@@ -69,11 +69,11 @@ def page(num,head,name=None):
     text(W-X,797,head.upper(),'SansB',9.4,gray,'right')
     rule(X,787,W-X)
     rule(X,51,W-X)
-    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.3.0','Sans',9.5,gray)
-    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.3.0',(X,30,X+342,44),relative=0)
+    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.4.0','Sans',9.5,gray)
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.4.0',(X,30,X+342,44),relative=0)
     text(W-X-64,34,'CC BY 4.0','SansB',9.5,sea,'right')
     c.linkURL('https://creativecommons.org/licenses/by/4.0/',(W-X-112,30,W-X-64,44),relative=0)
-    text(W-X,34,f'{num}   /   26','SansB',10,sea,'right')
+    text(W-X,34,f'{num}   /   31','SansB',10,sea,'right')
     y=765
     if name:
         text(X,y-13,name,'Bold',22)
@@ -118,7 +118,7 @@ for i in range(4):
 y=base+10
 para('At width $4$, the formula gives $P(4)=8$. The construction places two points in each row. Even rows use columns 0 and 1, odd rows use 6 and 7. A third point in any row would already form a line.',11.1,15.4,offset=221)
 y=min(y,base-78)
-para('**Main results.** Pages 2 to 13 establish periods, the finite characterization and binary minimality. Pages 14 to 21 treat odd prime squares and cubes of primes from seven on. Pages 22 to 26 finish the prime cubes and give a formula for a prime power times a larger prime.',10.9,15.2,color=soft)
+para('**Main results.** Pages 2 to 13 give the finite characterization and binary minimality. Pages 14 to 24 treat odd prime powers and classify all prime cubes. Pages 25 to 31 cover mixed widths, every width twice a prime and growth at prime powers.',10.9,15.2,color=soft)
 para('**The exception at five.** For odd primes $p$, the least period at width $p^{3}$ is $p^{7}$ except at $p=5$. The least period at width 125 is 390,625. Lean proves that 78,125 fails.',10.9,15.2,color=soft)
 done()
 
@@ -510,7 +510,7 @@ done()
 def reference(link,label):
     global y
     text(X,y-7,label,'SansB',10.3,sea)
-    c.linkURL('https://github.com/Rod-Amaral/torus-periods/blob/v1.3.0/'+link,
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods/blob/v1.4.0/'+link,
               (X,y-12,X+pdfmetrics.stringWidth(label,'SansB',10.3),y+3),relative=0)
     y-=23
 
@@ -591,7 +591,7 @@ done()
 
 page(26,'Theorem 9    /    Mixed widths','23   A prime power times a larger prime')
 block('THEOREM 9     /     VERIFIED IN LEAN 4     /     PRIMES q,p  AND  a ≥ 1',[
-    'p > 2q^{a},     and either    (q=2, p ≥ 29)    or    p ≥ 20q-4    imply',
+    'p > 2q^{a},     and either    (q=2, p ≥ 17)    or    p ≥ 12q+4    imply',
     'L(q^{a}p) = L(q^{a}) q^{⌈log_{q}(p+1)⌉-1}p^{2}.'])
 para('Put $w=q^{a}$ and $L(w)=q^{e}$. The exponent of $p$ is two by page 25. For the other exponent we summarize the proof below. The full argument appears in the linked notes.')
 sub('How many labels fit?')
@@ -599,9 +599,107 @@ para('Use $t ≥ 2$ labels, each $w$ times, on the $w$ by $q^{k}$ grid. Every co
 eq('k ≥ e + ⌈log_{q} t⌉ - 1.')
 para('Two labels already force $k ≥ e$. If $t ≥ 3$, partition by $x-cy$ modulo $w$ for any integer $c$. Each of the $w$ parts lies on a line and has at most $t$ occurrences, hence exactly one of each label. Two copies of a label with different vertical digits modulo $q$ could be brought together by choosing $c$. Each label therefore has a fixed digit. In each digit group subtract this digit and divide by $q$. The condition persists. At $k=e$ each group contains at most one label. Induction now gives $t ≤ q^{k+1-e}$.')
 sub('Why the relevant number is p + 1')
-para('At height $q^{k}p$, equality in the bound $w(p+1)$ gives an oval of size $p+1$ for each local row in the plane over the field of $p$ elements. The key step proves that all these ovals coincide. Induct on $a$, grouping rows by the first digit. If the group ovals differ, remove just the points common to all of them. At most four points per oval are lost. By averaging the deficits of tilted partitions, the proof forces all remaining occurrences to have the same next vertical digit. Repeating this leaves too many points on a single local line. At two, the original two-group argument applies.',11.4,16)
+para('At height $q^{k}p$, equality in the bound $w(p+1)$ gives an oval of size $p+1$ for each local row in the plane over the field of $p$ elements. The key step proves that all these ovals coincide. Induct on $a$, grouping rows by the first digit. If the group ovals differ, remove just the points common to all of them. At most four points per oval are lost. Counting through a largest group of matching labels forces the next vertical digit to agree on all retained occurrences. Repetition leaves too many points on one local line. Page 27 gives the count. The extra binary cases appear on page 30.',11.4,16)
 para('The common oval supplies exactly $p+1$ labels. The label threshold is therefore necessary and sufficient. The other complementary heights, 1 and $p^{2}$, impose no larger threshold since $p > 2w$. This proves the formula. For instance $L(125 × 251)=5^{11} × 251^{2}=3,076,220,703,125$.')
-para('A short formula for all widths remains open. The finite characterization on page 9 still applies to every width greater than one.',11,15.2,color=soft)
+para('For a prime cube times a prime, $p>2q^{3}$ already implies the other condition. At $q=2$ it requires $p≥17$, and at $q≥3$ we have $2q^{3}≥12q+4$.',11,15.2,color=soft)
 reference('graph-work/linear-range.md','Proof guide   /   The common oval and the mixed-width formula')
+done()
+page(27,'Theorem 9    /    The new bound','24   Counting through the largest group')
+para('Suppose $p ≥ 12q+4$. Write $P=p+1$ and $N=q-1$, so $P>12N+16$. Each group of rows $r$ in the induction on page 26 has an oval $S_{r}$. Suppose two of the ovals differ. Retain the tags $(r,x)$ for which $x$ belongs to $S_{r}$ but is missing from some other oval. At least $P-4$ tags remain in each group. Call $r$ the row of a tag.')
+para('Start with zero digits fixed. If all retained occurrences agree in the digits fixed so far, the copies of each retained tag agree in the next digit $d$. For each $c$ over the field of $q$ elements, partition the tags by $r-cd$. Each part has at most $P$ entries. If it has at least three, its plane points are distinct and form an arc. These facts follow from the repeated-slice argument in the linked proof.')
+sub('The available space')
+para('Choose a largest collection with one row $r$ and one digit $z$. Let its size be $A$. For each nonzero $c$, the part containing this collection has size $P-D_{c}$. Each other row has at least $P-4-A$ tags of digit different from $z$. Each such tag joins our collection for a unique nonzero $c$. The sum of the part sizes is therefore at least $NA+N(P-4-A)$. Hence')
+eq('∑_{c≠0} D_{c} ≤ 4N.')
+para('Choose a row $u$ with $S_{u}≠S_{r}$. Let $B_{c}$ count the tags of row $u$ in our part whose point lies outside $S_{r}$. They have a single digit, so $B_{c}≤ A$. Put $U=∑ B_{c}$ and let $T$ count the nonzero slopes with $B_{c}>0$. At least $P-4$ tags of $u$ are outside $S_{r}$. At most $A$ have digit $z$, so $P≤A+4+U$. At each of the $T$ slopes the intersection bound of Appendix B gives $A≤2D_{c}+4$. Also $A+B_{c}+D_{c}≤P$. Summing gives')
+eq('U ≤ TA ≤ 8N+4T,                3TA+2U ≤ T(2P+4).')
+sub('Forcing the digit')
+para('If $T=1$, then $A≤12$ and $P≤28$, impossible. If $2≤T≤N$, then $A>4N+12-4T$. Multiplication by $T$ contradicts the first bound since')
+eq('T(4N+12-4T)-(8N+4T)=4(T-2)(N-T) ≥ 0.')
+para('Thus $T=0$ and $A≥P-4>8q+4$. At any tilt the total deficit is at most $4q$. No part containing this collection can include an outside point, by Appendix B. All tags outside $S_{r}$ must therefore have digit $z$. Every different oval now has at least $P-4$ tags of digit $z$ and forces the same conclusion for points outside it. This covers all retained tags.',11.4,16)
+reference('TorusFivePeakDigit.lean','Lean proof   /   Torus.Concentration.digit')
+done()
+
+page(28,'Theorem 10    /    Every prime','25   The least period at twice a prime')
+block('THEOREM 10     /     VERIFIED IN LEAN 4     /     PRIME p',[
+    'L(2p) = 2^{⌈log_{2}(p+1)⌉} p^{2}     for   p ≥ 17.'])
+para('Multiply the square of the prime by the smallest power of two greater than the prime. The table gives all six smaller cases and the first three primes in the general rule.')
+y-=4
+c.setFillColor(pale)
+c.roundRect(X,y-69,wide,69,4,fill=1,stroke=0)
+for i,row in enumerate([['Prime',2,3,5,7,11,13,17,19,23],
+    ['Width',4,6,10,14,22,26,34,38,46],
+    ['Period','8','108','50','196','968','1,352','9,248','11,552','16,928']]):
+    for j,v in enumerate(row):
+        text(X+wide*(j+.5)/10,y-17-i*19,str(v),'SansB' if j==0 or i==2 else 'Sans',10.6,
+             sea if j==0 or i==2 else ink,'center')
+y-=83
+para('The cutoff is sharp. At width 26 the general rule would predict 2,704, twice the actual least period. Theorem 9 applies to $p≥29$ by page 27. Page 30 extends its binary argument to $17,19,23$.')
+sub('Why one height can settle the problem')
+para('For $p≥5$, page 25 gives exponent two at $p$ and the binary exponent is at least one. Write $k≥1$. We claim that $2^{k}p^{2}$ is a period exactly when')
+eq('τ(2p,2^{k}p) = 2(p+1).')
+para('The amplification test on page 11 needs the complementary heights $1,p,p^{2}$. The first follows from the width-two construction, and the last from stabilization since $p>4$. The middle height gives the displayed equality by the plane maximum. Thus if the equality holds at one level and fails at the preceding level, that level gives the least period.')
+sub('Widths four and six')
+para('Width four follows from the power-of-two result. At width six, Henriksson [4, Theorem 8] gives $L(6)=108$. Here is the obstruction used by our Lean proof. Twelve points at height 18 would include two with the same image in the plane modulo three. In the binary plane choose two parallel lines covering the plane and placing those two indices together. Each line can carry at most six indices because its projection to the 3 by 9 torus must be a cap.')
+para('Both lines would have to carry six. But a six-point cap on that torus has six distinct images modulo three. The resulting impossibility excludes both binary exponent one and ternary exponent two. Configurations at heights 12 and 36 and the general upper bound at three give exponents two and three respectively. Thus $L(6)=2^{2}3^{3}$.',11.4,16)
+reference('TorusFiveTwice.lean','Lean proof   /   Torus.twice_prime_iff and Torus.twice_prime_least')
+done()
+
+page(29,'Theorem 10    /    The small cases','26   Four exceptional odd primes')
+para('For $p=5,7,11,13$, explicit configurations attain the equality on page 28 at binary levels $k=1,2,3,3$, respectively. Lean verifies all four configurations. The diagram shows the first, which already reaches the lower bound on $k$.')
+y-=12
+top=y
+pts10={(0,1),(0,0),(2,7),(6,7),(6,8),(4,6),(1,5),(5,8),(5,9),(7,0),(9,9),(1,6)}
+for i in range(10):
+    text(X+9,top-12.5*i-3,str(i),'Sans',8.4,gray,'center')
+    for j in range(10):
+        x0=X+24+12.5*j
+        if not i: text(x0,top+9,str(j),'Sans',8.4,gray,'center')
+        hot=(i,j) in pts10
+        c.setFillColor(sea if hot else line)
+        c.circle(x0,top-12.5*i,3.55 if hot else 1.3,fill=1,stroke=0)
+y=top-6
+para('**A 12-point cap on the 10 by 10 torus.** Rows and columns start at zero. No three of the marked points belong to a translate of a cyclic subgroup. The equality $τ(10,10)=12$ proves that 50 is a period. Page 12 forces 50 to divide every period, giving $L(10)=50$.',11.5,16.3,offset=170)
+y=min(y,top-128)
+para('A 12-point cap at this size already appears in Z. Stępień and L. Szymaszkiewicz, Arcs in $ℤ_{2p}^{2}$, Journal of Combinatorial Optimization 35 (2018), 341–349, Figure 2. The diagram above uses the coordinates checked directly in TorusFiveBinary10.lean.',11.1,15.4,8,color=soft)
+c.linkURL('https://link.springer.com/article/10.1007/s10878-017-0171-8#Fig2',(X,y+7,W-X,y+54),relative=0)
+sub('Width 14')
+para('Stępień [3, Theorem 2.4] excludes equality on the square grid at primes from seven on. Our independent check at seven uses the four classes of points modulo two. For a 16-point cap, every two classes together would project to an eight-point arc over the field of seven elements. The classes therefore have size four. Fixing four reference points in one class leaves five possibilities for another in projective coordinates. Lean checks that three classes compatible with the reference class cannot all be compatible with one another.')
+sub('Widths 22 and 26')
+para('Suppose that $k=2$ works. Each binary row projects to a plane oval, say $A$ and $B$. Call a point private if it belongs to exactly one oval. Turning the partition by the first label bit gives two more ovals contained in $A∪B$. An oval different from both could contain at most four points from each by Appendix B. Thus all private labels have the same first bit.')
+para('A shared point has a label to itself in each row. With no shared point, the argument repeats at the next bit. With three or more shared points the remaining labels force a single arc of private points larger than the plane bound. This leaves one or two shared points. In one row, join two private points when their line meets the other oval. The two endpoints must have different second bits, so both resulting graphs must be two-colourable. The next page describes the finite obstruction.',11.4,16)
+reference('graph-work/twice-prime.md','Proof guide   /   Small constructions, ovals and colourings')
+done()
+
+page(30,'Theorem 10    /    Incidence checks','27   Why the rule starts at seventeen')
+sub('Two possible families of ovals')
+para('For distinct ovals $A,B$ with a common point, move that point to infinity. In the coordinates of Appendix A the other points of $A$ become $(1,t,t^{2})$. The other points of $B$ have one of two forms as $u$ ranges over the field of $p$ elements.')
+eq('(1,u,au^{2}+bu+d),    a≠0,            or            (u,1,a+bu+du^{2}),    d≠0.')
+para('For $p=11,13$, Lean checks both families for every parameter triple. Each admissible case yields at least two further shared points, or an odd cycle of length three or five in one of the graphs on page 29. The former contradicts the bound of two shared points. The latter makes a two-colouring impossible. Thus $k=2$ fails, proving minimality at $k=3$.')
+sub('An implication at every digit')
+para('At $p=17,19,23$ assume the two ovals differ. Remove the common points. Suppose the private labels agree through some number of binary digits, starting at zero. At the next bit the incidence constraint has a simple form.')
+block('THE FORCING RULE     /     APPLY IN BOTH ORDERS',[
+    'x,y ∈ A,    z ∈ B,    x,y,z  private and collinear,    x≠y,',
+    'd(x)=d(y)     ⇒     d(z)=d(x).'])
+para('Indeed, if the third bit differed then the tilt by that bit would put the three points in a single part. Its plane points would have to form an arc. This argument also applies to the repeated groups on page 27.')
+para('With at most one common point, the averaging proof with loss one suffices. With at least two common points, normalize a second common point. This sets $d=0$ in the first family and $b=1-a-d$ in the second, where $d$ here denotes the parameter in the displayed coordinates. Lean checks the two implications for every admissible parameter pair by following the certificates. It verifies incidence, forced bits and both choices at each split. A branch ends at a contradiction or at agreement of all private bits.',11.4,16)
+para('Induction gives agreement through the full binary height. The private points would then form an arc of size at least $2(p+1-4)>p+1$. The ovals must coincide, completing the binary case of Theorem 9. Taking $a=1$ gives Theorem 10. For instance, at $p=17$ the smallest power of two at least 18 is 32. Hence $L(34)=32 × 17^{2}=9,248$.')
+reference('graph-work/regenerate.mjs','Reproducibility   /   Regenerate all ten certificate tables')
+reference('TorusFiveRepeatFixed.lean','Lean proof   /   Repeated binary rows and private digits')
+done()
+
+page(31,'Theorem 11    /    Prime powers','28   The cost of one additional prime factor')
+block('THEOREM 11     /     VERIFIED IN LEAN 4     /     PRIME p  AND  a ≥ 1',[
+    'L(p^{a+1}) = p^{d} L(p^{a}),       1 ≤ d ≤ 3.'])
+para('At two the factor is always four. For every prime, write $L(p^{a})=p^{h_{a}}$. The theorem bounds the change in this exponent when one more digit is allowed. The following proof uses the graph description underlying pages 16 and 22.')
+sub('Remove a digit')
+para('For $b≥a$, the condition $h_{a}≤b$ is equivalent to the existence of an integer function $z$ respecting congruences modulo every power of $p$, such that the points $(x,pz(x))$ for $0≤x<p^{a}$ form a cap at height $p^{b}$. A full cap gives such representatives. Conversely, use two copies of the graph with vertical offsets zero and one. A triple in both copies has an equal-label pair and a cross-label difference that is a unit. The congruence property excludes collinearity as on page 25.')
+para('Take an optimal graph for $a+1$. Restrict to one residue class modulo $p$ horizontally. Subtract the common residue from $z$ and divide horizontal and vertical differences by $p$. A line after division would lift to a line before division. We have a graph at width $p^{a}$ and height exponent $h_{a+1}-1$, so $h_{a+1}≥h_{a}+1$.')
+sub('Add a digit')
+para('Start with an optimal graph at width $p^{a}$. Write $x=i+pu$ with $0≤i<p$. For odd $p$ form the new function')
+eq('w(i+pu) = (i^{2} mod p) + pi + p^{3} z(u).')
+para('Three different low digits reduce to a parabola after cancelling the common vertical factor $p$. Three equal digits reduce to the old graph by division. With exactly two equal digits, their internal difference gains at least two powers of $p$ vertically relative to its horizontal order. The external difference gains at most one. These orders exclude a common line. The height exponent has increased by three, which proves the other inequality.',11.5,16.3)
+sub('A remaining question')
+para('At $a=4$ the candidates for odd $p≠5$ are $p^{9}$ and $p^{10}$. At $p=5$ the bounds also permit $5^{11}$. For example, the bounds leave 19,683 and 59,049 at width 81. A short formula for all widths remains open in this project. The finite characterization on page 9 is valid at every width greater than one.',11.4,16)
+reference('graph-work/power-step.md','Proof guide   /   The graph criterion and growth at prime powers')
 done()
 c.save()

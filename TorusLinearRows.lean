@@ -1,20 +1,16 @@
-import TorusLinearDigit
+import TorusFivePeakDigit
+import TorusFiveRepeatMerge
 
 /-! A linear sufficient separation between the two primes. -/
 namespace Torus.Linear
 open Tall Repeat
 variable {q a p k : ℕ} {ι : Type}
 
-def Range (q p : ℕ) := (q = 2 ∧ 29 ≤ p) ∨ 20*q-4 ≤ p
+def Range (q p : ℕ) := (q = 2 ∧ 17 ≤ p) ∨ 12*q+4 ≤ p
 
 theorem smaller (hq : q.Prime) (range : Range q p) : q < p := by
   have two := hq.two_le
   unfold Range at range
-  omega
-
-private theorem room (hq : q.Prime) (big : 20*q-4 ≤ p) :
-    2*(q*4)+4 + ((q-1)*(2*4+4)+4) < p+1 := by
-  have := hq.two_le
   omega
 
 variable {S : ZMod q → Finset (XY p)} {R : ι → ZMod q} {G : ι → XY p}
@@ -57,9 +53,15 @@ theorem merge [Fintype ι] [NeZero q] (hq : q.Prime) (hp : p.Prime)
   classical
   let V := Finset.univ.filter fun i => ∃ s, G i ∉ S s
   have hv : ∀ i, i ∈ V ↔ ∃ s, G i ∉ S s := by simp [V]
-  rcases range with h|h
-  · exact Repeat.merge hq hp (.inl h) upper bound F safe fx hs ha hc
-  have size := room hq h
+  by_cases sz : 12*q+4 ≤ p
+  case neg =>
+    have h : BinaryCases.Repeated.Range q p := by
+      obtain ⟨eq,big⟩ := range.resolve_right sz
+      have cases : p=2 ∨ p=3 ∨ p=5 ∨ p=7 ∨ p=11 ∨ p=13 ∨ p=17 ∨ p=19 ∨ p=23 :=
+        BinaryCases.small_primes ⟨p,by omega⟩ hp
+      exact ⟨eq,by omega⟩
+    exact BinaryCases.Repeated.merge hq hp h upper bound F safe fx hs ha hc
+  have size : 12*q+4 < p+1 := by omega
   have vc (i) (hi : i ∈ V) : G i ∈ S (R i) ∧ ∃ s, G i ∉ S s := by
     refine ⟨?_,(hv i).mp hi⟩
     rw [hs]
@@ -86,7 +88,7 @@ theorem merge [Fintype ι] [NeZero q] (hq : q.Prime) (hp : p.Prime)
       let _ : Fact q.Prime := ⟨hq⟩
       let m : ℤ := ↑(q^b : ℕ)
       let d (i : ι) : ZMod q := ↑((F (i,0)).2/m)
-      have eq := digit size bound S ha hc V G R d vc diff rows
+      have eq := Concentration.digit size bound S ha hc V G R d vc diff rows
         (fun c => coarse hq hp upper V G R F ok fx enough m ih c)
       have every (u : ι × Fin (q^a)) (hu : u.1 ∈ V) :
           (↑((F u).2/m) : ZMod q) = d u.1 := by

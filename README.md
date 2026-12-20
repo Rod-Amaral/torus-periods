@@ -4,11 +4,26 @@
 
 The publisher chose “GPT 6.3 Astra” as a pen name for OpenAI Codex, which developed the arguments, Lean proofs, tests and manuscript. The pen name does not certify a model version.
 
-[Research note (PDF)](output/pdf/Torus-periods.pdf) · [Prime cubes](graph-work/all-prime-cubes.md) · [Mixed widths](graph-work/linear-range.md) · [Lower bound](TorusOddPowers.lean) · [All widths](TorusAll.lean) · [Finite characterization](graph-work/all-widths.md) · [Verification](#verify-the-proof) · [Related work](graph-work/literature-comparison.md)
+[Research note (PDF)](output/pdf/Torus-periods.pdf) · [Twice a prime](graph-work/twice-prime.md) · [Prime cubes](graph-work/all-prime-cubes.md) · [Mixed widths](graph-work/linear-range.md) · [Lower bound](TorusOddPowers.lean) · [All widths](TorusAll.lean) · [Finite characterization](graph-work/all-widths.md) · [Verification](#verify-the-proof) · [Related work](graph-work/literature-comparison.md)
 
 Take a grid with wraparound edges. Place as many distinct points as possible without putting three on the image of one integer lattice line. With the width fixed, the maximum repeats as the height grows. **How short can the repeat interval be?**
 
-**At width 125 the answer is 390,625.** The shorter candidate 78,125 fails. This settles the last case in the [classification of prime cubes](graph-work/all-prime-cubes.md). Writing $L(m)$ for the least period at width $m$, for every prime $p$ we have
+**At width 26 the maximum repeats every 1,352 heights. At width 34 it repeats every 9,248.** Both widths are twice a prime, but they lie on opposite sides of a cutoff. Write $L(m)$ for the least period at width $m$. For a prime $p\ge17$, multiply $p^2$ by the smallest power of two greater than $p$.
+
+$$
+L(2p)=2^{\lceil\log_2(p+1)\rceil}p^2\qquad (p\text{ prime},\ p\ge17).
+$$
+
+The [six smaller cases](graph-work/twice-prime.md) complete the formula for **every prime**. At $p=13$ the rule above would give 2,704, twice the true value.
+
+| Prime $p$ | 2 | 3 | 5 | 7 | 11 | 13 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Width $2p$ | 4 | 6 | 10 | 14 | 22 | 26 |
+| Least period | 8 | 108 | 50 | 196 | 968 | 1,352 |
+
+The [Lean proof](TorusFiveTwice.lean) classifies every period at these widths. The value at width six also appears in [Henriksson, Theorem 8](https://zenodo.org/records/24969680/files/Torus-Periods.pdf). The 12-point construction on the 10-by-10 grid was already given by [Stępień and Szymaszkiewicz (2018), Figure 2](https://link.springer.com/article/10.1007/s10878-017-0171-8#Fig2). Combined with the [height test](graph-work/twice-prime.md#why-one-height-can-settle-the-question) and the lower divisor, it yields $L(10)=50$.
+
+**At width 125 the answer is 390,625.** The shorter candidate 78,125 fails. The [classification of prime cubes](graph-work/all-prime-cubes.md) gives, for every prime $p$,
 
 $$
 L(p^3)=
@@ -72,22 +87,31 @@ For every odd prime $p$, the lower divisor forces every period at width $p^3$ to
 
 For $p=3$ or $p\ge7$ and $a\ge1$, the constructions give a period of $p^{\lfloor5a/2\rfloor}$ at width $p^a$. At exponents greater than three, minimality is open in general.
 
+### How much can one more prime factor change the period?
+
+At a prime power, [the step bound](graph-work/power-step.md) shows that $L(p^{a+1})/L(p^a)$ is one of $p,p^2,p^3$ for $a\ge1$. At two it is always four. For example, the only possibilities left by these bounds at width $81=3^4$ are 19,683 and 59,049. The [Lean theorem](TorusFivePowerStep.lean) does not choose between them.
+
 ### How prime powers combine
 
 For coprime $u,v>1$, [every period at width $uv$](TorusCoprimePeriods.lean) is divisible by $L(u)L(v)$. The [mixed-width bounds](graph-work/mixed-widths.md) also control the largest possible extra factor at each prime.
 
-For primes $q,p$ and $a\ge1$, assume $p>2q^a$ and either $q=2$ with $p\ge29$, or $p\ge20q-4$. The [mixed-width formula](TorusLinearPrime.lean) is
+For primes $q,p$ and $a\ge1$, assume $p>2q^a$ and either $q=2$ with $p\ge17$, or $p\ge12q+4$. The [mixed-width formula](TorusLinearPrime.lean) is
 
 $$
 L(q^a p)=L(q^a)\,q^{\lceil\log_q(p+1)\rceil-1}p^2.
 $$
 
-This reduces the problem to one prime power. At $a=3$, [the resulting formula](TorusFiveCubeProduct.lean) applies for every $p>2q^3$ when $q$ is odd. For $q=2$ it applies from $p=29$. The [geometric argument](graph-work/linear-range.md) uses how many points two different ovals can share.
+This reduces the problem to one prime power. At $a=3$, [the resulting formula](TorusFiveCubeProduct.lean) applies for every prime $p>2q^3$, including $q=2$. For $q\ge7$ and $a\ge2$ the inequality $p>2q^a$ is also [sufficient on its own](TorusFivePeakWidths.lean). The [geometric argument](graph-work/linear-range.md) counts how many points can join the largest group of matching labels.
 
 | Width | Factors | Least period |
 | ---: | --- | ---: |
+| 68 | $2^2\cdot17$ | 36,992 |
+| 123 | $3\cdot41$ | 408,483 |
+| 184 | $2^3\cdot23$ | 270,848 |
+| 369 | $3^2\cdot41$ | 11,029,041 |
 | 531 | $3^2\cdot59$ | 22,838,841 |
 | 1,593 | $3^3\cdot59$ | 205,549,569 |
+| 4,949 | $7^2\cdot101$ | 8,400,962,143 |
 | 31,375 | $5^3\cdot251$ | 3,076,220,703,125 |
 | 78,875 | $5^3\cdot631$ | 97,207,275,390,625 |
 
@@ -143,7 +167,35 @@ lake env leanchecker --fresh -v TorusResults
 lake env lean -DwarningAsError=true graph-work/evaluate.lean
 ```
 
-The proof files use Lean's traditional import conventions. The build treats Lean warnings as errors. The fresh checker replays all 345 Lean modules in the dependency closure of [TorusResults](TorusResults.lean) with Lean's kernel. The last command prints the theorem statements and [small examples](output/lean-examples.txt). The [recorded verification](verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for the main results.
+The proof files use Lean's traditional import conventions. The build treats Lean warnings as errors. The fresh checker replays all 419 Lean modules in the dependency closure of [TorusResults](TorusResults.lean) with Lean's kernel. The last command prints the theorem statements and [small examples](output/lean-examples.txt). The [recorded verification](verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for the main results.
+
+<details>
+<summary>Reducing peak memory during the build</summary>
+
+Six of the finite checks can use substantial memory when Lake runs them together. To use the same order, run the following after the cache download and before `lake build`. Lake reuses the completed checks.
+
+In a POSIX shell, run
+
+```sh
+for table in H17 P17 P19 H19 P23 H23
+do
+  LEAN_NUM_THREADS=1 lake -q build "+TorusFiveDigit${table}" || break
+done
+```
+
+In PowerShell, run
+
+```powershell
+$env:LEAN_NUM_THREADS = '1'
+foreach ($table in 'H17','P17','P19','H19','P23','H23') {
+    lake -q build "+TorusFiveDigit$table"
+    if ($LASTEXITCODE) { throw "Check failed for $table" }
+}
+```
+
+Wait for the build to finish before starting the fresh kernel replay. Lake may also print compatibility notices about the traditional import syntax.
+
+</details>
 
 <details>
 <summary>Alternative Windows setup and script</summary>
@@ -162,7 +214,7 @@ In the cloned repository run
 .\verify.ps1 -Fresh -Examples
 ```
 
-This separate build path uses `.mathlib` and `.proof`. The setup can initialize WinGet's Elan installer locally. After setup, `.\verify.ps1` recompiles and replays each of the 345 modules against its imports. The `-Fresh` option builds separately and checks the full dependency closure. The [module audit](output/module-checks.txt) lists the source hashes and axiom reports.
+This separate build path uses `.mathlib` and `.proof`. The setup can initialize WinGet's Elan installer locally. After setup, `.\verify.ps1` recompiles and replays each of the 419 modules against its imports. The `-Fresh` option builds separately and checks the full dependency closure. The [module audit](output/module-checks.txt) lists the source hashes and axiom reports.
 
 </details>
 
@@ -181,6 +233,10 @@ This separate build path uses `.mathlib` and `.proof`. The setup can initialize 
 | [TorusSquares.lean](TorusSquares.lean), [TorusSqFactors.lean](TorusSqFactors.lean) | Least periods for odd prime squares and consequences for mixed widths |
 | [TorusSeven.lean](TorusSeven.lean), [TorusSevenGraph.lean](TorusSevenGraph.lean) | Shorter periods using pairs of base-7 digits |
 | [TorusAll.lean](TorusAll.lean), [TorusClosed.lean](TorusClosed.lean) | Final statements for every width and the determinant expression |
+| [TorusFiveTwice.lean](TorusFiveTwice.lean), [TorusFiveTwiceSmall.lean](TorusFiveTwiceSmall.lean) | Exact least period and all periods at every width twice a prime |
+| [TorusFiveRepeatRange.lean](TorusFiveRepeatRange.lean), [TorusFivePeakWidths.lean](TorusFivePeakWidths.lean) | Binary powers and additional mixed widths |
+| [TorusFiveBeams.lean](TorusFiveBeams.lean), [TorusFiveMajor.lean](TorusFiveMajor.lean), [TorusFivePeakDigit.lean](TorusFivePeakDigit.lean) | Counting through a largest group of matching digits |
+| [TorusFiveHeights.lean](TorusFiveHeights.lean), [TorusFivePowerStep.lean](TorusFivePowerStep.lean) | Prime-power graph criterion and growth bound |
 | [TorusAmplify.lean](TorusAmplify.lean), [TorusFormula.lean](TorusFormula.lean) | Exact prime exponent via the complementary width |
 | [TorusShear.lean](TorusShear.lean), [TorusLayers.lean](TorusLayers.lean), [TorusDirections.lean](TorusDirections.lean), [TorusFloor.lean](TorusFloor.lean) | Lower divisor for every period |
 | [TorusRelations.lean](TorusRelations.lean), [TorusSieve.lean](TorusSieve.lean), [TorusCount.lean](TorusCount.lean) | Primitive relations and inclusion-exclusion |
@@ -206,6 +262,11 @@ The formal `Line` predicate permits arbitrary integer directions. A cyclic coset
 The Node.js calculator reports the exact period when the prime-power bounds and mixed-width formulas determine it. Otherwise it reports proved divisibility bounds. The CSV option always constructs points at height $P(m)$. No npm packages are required.
 
 ```powershell
+node cap.mjs 26
+node cap.mjs 34
+node cap.mjs 369
+node graph-work/regenerate.mjs
+node graph-work/check-periods.mjs
 node cap.mjs 58
 node cap.mjs 58 --csv | Set-Content -Encoding ascii sample.csv
 node graph-work/check.mjs
@@ -220,6 +281,8 @@ node cap.mjs 31375
 node graph-work/check-27.mjs
 node graph-work/check-projections.mjs
 ```
+
+The [certificate generator](graph-work/regenerate.mjs) regenerates all ten proof tables for 11, 13, 17, 19 and 23 and compares them with the Lean source. Lean checks the tables without relying on Node.js. The [calculator checks](graph-work/check-periods.mjs) cover the cutoff, the exceptions and examples from the mixed-width theorems.
 
 The [width-27 sample](output/width27.csv) has **54 points**. The [checker](graph-work/check-27.mjs) tests all 108 maximal line directions. The original [width-125 computer search](graph-work/derivations/width-125.md) can be run separately with `node graph-work/check-125.mjs`. Lean does not rely on that program or its output.
 
