@@ -1,6 +1,8 @@
 # Research note license
 
-© 2026 [Rod-Amaral](https://github.com/Rod-Amaral).
+© 2026 [Rodrigo Amaral](https://github.com/Rod-Amaral).
+
+Suggested credit for the work is “GPT 6.3 Astra (AI pen name for OpenAI Codex), *Least periods for the toroidal no-three-in-line problem*, published by Rodrigo Amaral.”
 
 The original text and diagrams of [Least periods for the toroidal no-three-in-line problem](../output/pdf/Torus-periods.pdf) and the companion essays [Effective periods](../graph-work/periods.md), [Least periods](../graph-work/all-widths.md) and [Literature comparison](../graph-work/literature-comparison.md) are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 

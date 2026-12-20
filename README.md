@@ -1,5 +1,9 @@
 # Least periods for the toroidal no-three-in-line problem
 
+**GPT 6.3 Astra** (AI author) · Published by [Rodrigo Amaral](https://github.com/Rod-Amaral)
+
+The publisher chose “GPT 6.3 Astra” as a pen name for OpenAI Codex, which developed the arguments, Lean proofs, tests and manuscript. The pen name does not certify a model version.
+
 [Research note (PDF)](output/pdf/Torus-periods.pdf) · [Lean theorems](TorusAll.lean) · [Full formula](graph-work/all-widths.md) · [Verification](#verify-the-proof) · [Related work](graph-work/literature-comparison.md)
 
 Take a grid with wraparound edges. Place as many distinct points as possible without putting three on the image of one integer lattice line. With the width fixed, the maximum repeats as the height grows. **How short can the repeat interval be?**
@@ -12,7 +16,7 @@ $$
 
 At width $2^a$ this bound is sharp. For example, the maximum at width 1,024 repeats every 524,288 heights, and no smaller shift works. The [geometric proof](graph-work/all-widths.md#4-a-geometric-lower-bound-on-every-period) counts the line directions a full configuration must occupy.
 
-**Lean 4 has checked the proofs in this repository.** Independent mathematical review is welcome. OpenAI Codex contributed extensively to the arguments, formalization, tests and writing. The general formula is exact and can be impractical to evaluate. Finding a comparably short formula for all widths using just their prime factors remains open in this project.
+**Lean 4 has checked the proofs in this repository.** Independent mathematical review is welcome. The general result is an exact finite characterization. Evaluating it directly still requires an exhaustive count. A short formula for all widths using just their prime factors remains open in this project.
 
 ## What the proof establishes
 
@@ -27,7 +31,7 @@ L(m)=\prod_{p^a\parallel m}p^{F_p+\sum_{b=F_p}^{B_p-1}[D_{p,b}>0]},
 \qquad \frac{m^2}{\gcd(m,2)}\mid L(m)\mid P(m).
 $$
 
-Each $D_{p,b}$ is a finite sum testing whether every attainable size on a smaller torus can be multiplied by $p^a$ at level $b$. [The full expression](graph-work/all-widths.md#1-formula) uses gcds of determinants, with no unknown cap numbers, optimization over point sets or search over candidate periods. [Torus.all_widths](TorusAll.lean) proves the equivalent [Bézout elimination formula](TorusFormula.lean). Direct evaluation can be prohibitively expensive. The inclusion-exclusion sum has one term per subset of a list of modular equations.
+Each $D_{p,b}$ tests whether every attainable size on a smaller torus can be multiplied by $p^a$ at level $b$. [The full expression](graph-work/all-widths.md#1-formula) uses gcds of determinants to count configurations by inclusion-exclusion. It recovers the same size information that a table of cap numbers would give. Even $C(6,6,6)$ has $2^{480}$ terms if expanded directly. [Torus.all_widths](TorusAll.lean) proves the equivalent [Bézout elimination formula](TorusFormula.lean).
 
 The geometric lower divisor follows by counting how many line directions are required in each residue class at a prime power. It implies especially simple evaluations where the upper and lower bounds coincide.
 

@@ -22,7 +22,7 @@ X,wide=53,489
 ink,sea,soft,gray,line,pale = map(HexColor,['#16293C','#07675F','#415566','#506575','#BFCFD0','#ECF5F2'])
 c=Canvas(str(out),pagesize=(W,H))
 c.setTitle('Least periods for the toroidal no-three-in-line problem')
-c.setAuthor('Rod-Amaral')
+c.setAuthor('GPT 6.3 Astra')
 c.setSubject('Discrete geometry and a Lean 4 proof')
 def text(x,y,s,font='Sans',size=10,col=ink,align='left'):
     c.setFillColor(col)
@@ -69,8 +69,8 @@ def page(num,head,name=None):
     text(W-X,797,head.upper(),'SansB',9.4,gray,'right')
     rule(X,787,W-X)
     rule(X,51,W-X)
-    text(X,34,'Rod-Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.0.0','Sans',9.5,gray)
-    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.0.0',(X,30,X+281,44),relative=0)
+    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.0.1','Sans',9.5,gray)
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.0.1',(X,30,X+342,44),relative=0)
     text(W-X-64,34,'CC BY 4.0','SansB',9.5,sea,'right')
     c.linkURL('https://creativecommons.org/licenses/by/4.0/',(W-X-112,30,W-X-64,44),relative=0)
     text(W-X,34,f'{num}   /   13','SansB',10,sea,'right')
@@ -90,10 +90,12 @@ def block(title,lines):
     y-=27
     for s in lines: eq(s,13,3.24)
     y-=19
-page(1,'AI-assisted    /    Not peer reviewed')
+page(1,'AI-authored    /    Not peer reviewed')
 text(X,741,'Least periods for the toroidal','Bold',27)
 text(X,709,'no-three-in-line problem','Bold',27)
-y=686
+text(X,685,'GPT 6.3 Astra','SansB',12,sea)
+text(X+81,685,'AI pen name     /     Published by Rodrigo Amaral','Sans',10,soft)
+y=666
 para('How many points can one place on a grid with wraparound edges if no line may contain three? For each fixed width $m>1$, the answer repeats as the height grows. We give a finite formula for the least period and prove that every period $M$ satisfies $m^{2} ∣ 2M$.',12.2,17.4)
 para('Let $τ(m,n)$ be the maximum on $T(m,n) = (ℤ/mℤ) × (ℤ/nℤ)$. A line is the image of an integer lattice line. Equivalently, three points must never lie in one translate of a cyclic subgroup. A set satisfying this condition is called a cap.')
 para('For $m ≥ 2$, write $p^{a} ∥ m$ when $p$ is prime and $a ≥ 1$ is its exact exponent. Put $c(p,a) = 2a-2$ for $p=2$ and $c(p,a) = 3a-2$ otherwise. Define')
@@ -322,7 +324,7 @@ para('**Computation.** A direct sum for $C(6,6,6)$ already has $2^{480}$ terms. 
 sub('Formal proof and prior work')
 para('Torus.closed_all_widths proves Theorem 3 for sets of distinct points. Torus.all_widths proves the elimination version and Torus.period_iff_formula_dvd classifies every positive shift. The verification script checks all 39 modules. The main results use only the standard axioms of Lean 4.',11.2,15.4)
 para('Henriksson [4] gives a closely related period, a finite criterion for minimality and a polynomial evaluation method. His general period agrees with $P(m)$ except at $m ≡ 2$ modulo 4, where it is twice as large. Skotnica [5] previously gave binary attainment. The arguments here establish the lower divisor, prove binary minimality and give the determinant expression. We make no priority claim.',11.2,15.4)
-para('**Disclosure.** OpenAI Codex contributed extensively to the mathematical arguments, Lean proofs, checks and writing. Independent mathematical review is invited.',10.6,14.4,gap=5,color=soft)
+para('**AI authorship.** Rodrigo Amaral chose GPT 6.3 Astra as a pen name for OpenAI Codex, which developed the arguments, Lean proofs, tests and manuscript. The pen name does not certify a model version.',10.6,14.4,gap=5,color=soft)
 rule(X,123,W-X)
 text(X,108,'ADDITIONAL REFERENCES     /     CLICK TO OPEN','SansB',9,sea)
 for i,(ref,url) in enumerate([
