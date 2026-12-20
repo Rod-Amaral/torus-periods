@@ -69,8 +69,8 @@ def page(num,head,name=None):
     text(W-X,797,head.upper(),'SansB',9.4,gray,'right')
     rule(X,787,W-X)
     rule(X,51,W-X)
-    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.0.1','Sans',9.5,gray)
-    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.0.1',(X,30,X+342,44),relative=0)
+    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.0.2','Sans',9.5,gray)
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.0.2',(X,30,X+342,44),relative=0)
     text(W-X-64,34,'CC BY 4.0','SansB',9.5,sea,'right')
     c.linkURL('https://creativecommons.org/licenses/by/4.0/',(W-X-112,30,W-X-64,44),relative=0)
     text(W-X,34,f'{num}   /   13','SansB',10,sea,'right')
@@ -308,9 +308,10 @@ page(13,'Consequences and verification','10   Evaluating the formula')
 para('If the starting exponent $F_{p}$ equals the upper bound $B_{p}$, the sum is empty. This fixes the entire exponent without any determinant calculations.')
 block('TWO FAMILIES WITH NO CORRECTION TERMS',[
     'L(2^{a}) = 2^{2a-1}     for a ≥ 1,           L(p) = p^{2}     for odd primes p.'])
-para('For width $1024=2^{10}$ the lower divisor and the explicit period are both $2^{19}=524288$. For an odd prime dividing any width exactly once, the exponent is also fixed at 2 whenever $p ≥ 2m/p$.')
+para('**Odd primes.** The formula $L(p)=p^{2}$ follows directly from Misiak et al. [7, Theorem 1.2]. At width $p$ the values are $2, p+1, 2p$ as $gcd(n,p^{2})$ is $1,p,p^{2}$, respectively. Thus $p^{2}$ is a period, and every period preserves the multiples of $p^{2}$, the only heights giving $2p$.')
+para('An odd prime $p$ dividing $m$ exactly once also contributes $p^{2}$ whenever $p ≥ 2m/p$. For the binary family, both bounds at width $1024=2^{10}$ equal $2^{19}=524288$.')
 sub('When a correction is needed')
-para('At width $58=2 × 29$, the exponent of 29 is fixed at 2. At 2 we have $F_{2}=1$ and $B_{2}=6$. Theorem 2 gives the exact exponent 5. Thus the levels 1 to 4 fail and the last level succeeds. The row below shows how the four corrections enter the answer.')
+para('At width $58=2 × 29$, the exponent of 29 is 2. At 2 the bounds are $F_{2}=1$ and $B_{2}=6$. Theorem 2 gives the exact exponent 5. Levels 1 to 4 fail and level 5 succeeds.')
 y-=8
 for z in range(5):
     x=X+z*99
@@ -320,18 +321,19 @@ for z in range(5):
     text(x+46.5,y-28,'+1' if z<4 else '0','Bold',11,ink if z<4 else pale,'center')
 y-=48
 eq('E_{2} = 1+4 = 5,          L(58) = 2^{5} × 29^{2} = 26912.')
-para('**Computation.** A direct sum for $C(6,6,6)$ already has $2^{480}$ terms. In Lean, Bézout elimination replaces the gcd of minors, and a recursion avoids storing all subsets at once. The general formula remains exponential in the number of rows. The short evaluations above use theorems to bypass the sums.')
+para('**Computation.** The direct sum for $C(6,6,6)$ has $2^{480}$ terms. Lean uses Bézout elimination and processes subsets recursively. The cost remains exponential. The short evaluations above bypass these sums.')
 sub('Formal proof and prior work')
-para('Torus.closed_all_widths proves Theorem 3 for sets of distinct points. Torus.all_widths proves the elimination version and Torus.period_iff_formula_dvd classifies every positive shift. The verification script checks all 39 modules. The main results use only the standard axioms of Lean 4.',11.2,15.4)
-para('Henriksson [4] gives a closely related period, a finite criterion for minimality and a polynomial evaluation method. His general period agrees with $P(m)$ except at $m ≡ 2$ modulo 4, where it is twice as large. Skotnica [5] previously gave binary attainment. The arguments here establish the lower divisor, prove binary minimality and give the determinant expression. We make no priority claim.',11.2,15.4)
+para('Torus.closed_all_widths proves Theorem 3 for sets of distinct points. Torus.period_iff_formula_dvd classifies all positive shifts. Both use only the standard axioms of Lean 4.',11.2,15.4)
+para('Henriksson [4] gives a finite minimality test and a period equal to $P(m)$ except at $m ≡ 2$ modulo 4, where it is twice as large. Skotnica [5] gave binary attainment. We prove the lower divisor and binary minimality and give a determinant formula. We make no priority claim.',11.2,15.4)
 para('**AI authorship.** Rodrigo Amaral chose GPT 6.3 Astra as a pen name for OpenAI Codex, which developed the arguments, Lean proofs, tests and manuscript. The pen name does not certify a model version.',10.6,14.4,gap=5,color=soft)
-rule(X,123,W-X)
-text(X,108,'ADDITIONAL REFERENCES     /     CLICK TO OPEN','SansB',9,sea)
+rule(X,129,W-X)
+text(X,115,'ADDITIONAL REFERENCES     /     CLICK TO OPEN','SansB',9,sea)
 for i,(ref,url) in enumerate([
     ('[4]  A. Henriksson, An explicit period and a polynomial formula for no three in line on finite tori. Preprint (2026).','https://zenodo.org/records/24969680'),
     ('[5]  M. Skotnica, No-three-in-line problem on a torus. Seminar slides (2019), p. 11.', 'https://kam.mff.cuni.cz/~dsemweb/1920/skotnica.slides.pdf#page=11'),
-    ('[6]  Y. Liu, T. N. Tran and M. Yoshinaga, G-Tutte polynomials and abelian Lie group arrangements. IMRN (2021).', 'https://arxiv.org/pdf/1707.04551#page=17')]):
-    yy=94-i*14
+    ('[6]  Y. Liu, T. N. Tran and M. Yoshinaga, G-Tutte polynomials and abelian Lie group arrangements. IMRN (2021).', 'https://arxiv.org/pdf/1707.04551#page=17'),
+    ('[7]  A. Misiak et al., A note on the no-three-in-line problem on a torus. Discrete Mathematics 339 (2016), 217–221.', 'https://arxiv.org/pdf/1406.6713#page=2')]):
+    yy=101-i*13
     text(X,yy,ref,'Sans',9.4,soft)
     c.linkURL(url,(X,yy-2,W-X,yy+9),relative=0)
 done()

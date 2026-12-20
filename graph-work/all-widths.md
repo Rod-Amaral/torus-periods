@@ -77,7 +77,7 @@ on arbitrary mixed widths remains a separate problem.
 ### Short evaluations
 
 - If $m=2^a$, then $F_2=B_2=2a-1$. Thus $L(2^a)=2^{2a-1}$ for every $a\ge1$. For example, $L(1024)=524288$.
-- If $m=p$ is an odd prime, both bounds are 2, so $L(p)=p^2$. More generally a prime $p>2$ of multiplicity one with $p\ge 2m/p$ contributes exactly $p^2$.
+- At an odd prime width $p$, both exponent bounds are 2. This recovers $L(p)=p^2$, which already follows from [Misiak et al., Theorem 1.2(1) and (3)](https://arxiv.org/pdf/1406.6713#page=2). Their three values depend only on $\gcd(n,p^2)$, with $2p$ attained exactly on multiples of $p^2$. More generally a prime $p>2$ of multiplicity one with $p\ge 2m/p$ contributes exactly $p^2$.
 - If $m=9$, the lower divisor is 81 and the upper period is 243. The expression is $3^{4+[D_{3,4}>0]}$. Here $r=1$, and only $s=1,k=2$ can contribute. Thus the sole comparison is $C(9,81,18)\le0$. This simplification alone does not evaluate that comparison.
 - For $m=58$ the lower exponents are $1,2$ and the upper exponents are $6,2$, in prime order $2,29$. The [two-prime theorem](../TorusExact.lean) gives actual exponents $5,2$. Hence exactly four binary levels contribute and $L(58)=26912$. At $m=669$ the same theorem gives $3^6\cdot223^2=36252441$.
 

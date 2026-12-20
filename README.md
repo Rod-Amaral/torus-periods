@@ -38,9 +38,11 @@ The geometric lower divisor follows by counting how many line directions are req
 | Width | Least period | Example |
 | --- | --- | --- |
 | $2^a$, $a\ge1$ | $2^{2a-1}$ | $L(1024)=524288$ |
-| Odd prime $p$ | $p^2$ | $L(13)=169$ |
+| Odd prime $p$ · [Misiak et al., Theorem 1.2](https://arxiv.org/pdf/1406.6713#page=2) | $p^2$ | $L(13)=169$ |
 
-More generally an odd prime dividing $m$ exactly once, with $p\ge 2m/p$, contributes exactly $p^2$.
+The odd-prime case follows directly from [Misiak et al. (2016), Theorem 1.2(1) and (3)](https://arxiv.org/pdf/1406.6713#page=2). At width $p$ the maximum is $2$ when $p\nmid n$, $p+1$ when $p\mid n$ but $p^2\nmid n$, and $2p$ when $p^2\mid n$. Thus $p^2$ is a period. Any period must take height $p^2$ to another height with maximum $2p$, so it must be divisible by $p^2$.
+
+More generally, an odd prime dividing $m$ exactly once, with $p\ge 2m/p$, contributes exactly $p^2$.
 
 ### Exact least periods for two-prime widths
 
