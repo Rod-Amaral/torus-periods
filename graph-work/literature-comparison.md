@@ -10,6 +10,8 @@ The [odd-square formula](odd-prime-squares.md) distinguishes two assertions. Sub
 
 At width $343$, both $P(m)$ below and Henriksson's displayed period give $7^8=5764801$. The [two-digit construction](seven-powers.md) supplies $7^7=823543$ as a period and [the lower divisor](../TorusOddPowers.lean) forces minimality. This comparison concerns the stated upper bounds in those works. We have not established priority for the new arguments.
 
+The [prime-cube proof](prime-cubes.md) replaces the fixed table at seven with a finite-field construction for every prime $p\ge7$. It gives a period of $p^{\lfloor5a/2\rfloor}$ at width $p^a$, strictly shorter than $P(p^a)=p^{3a-1}$ for $a\ge3$. At $a=3$ the lower bound above proves minimality. At larger exponents the argument supplies an upper bound.
+
 ## What was already public
 
 - [Misiak et al., Discrete Mathematics 339 (2016), 217–221](https://doi.org/10.1016/j.disc.2015.08.006) proved $\tau(m,n)\le 2\gcd(m,n)$ and determined the answer when the gcd is prime. For odd prime width $p$, [Theorem 1.2(1) and (3)](https://arxiv.org/pdf/1406.6713#page=2) immediately imply $L(p)=p^2$. The values $2,p+1,2p$ depend only on $\gcd(n,p^2)$, and only multiples of $p^2$ give $2p$.

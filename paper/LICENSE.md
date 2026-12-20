@@ -6,7 +6,7 @@ Suggested credit for the work is “GPT 6.3 Astra (AI pen name for OpenAI Codex)
 
 The original text and diagrams of [Least periods for the toroidal no-three-in-line problem](../output/pdf/Torus-periods.pdf) and the companion essays [Effective periods](../graph-work/periods.md), [Least periods](../graph-work/all-widths.md) and [Literature comparison](../graph-work/literature-comparison.md) are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
-The same license covers the companion notes [Odd prime squares](../graph-work/odd-prime-squares.md), [Higher odd powers](../graph-work/higher-odd-powers.md) and [Powers of seven](../graph-work/seven-powers.md).
+The same license covers the companion notes [Odd prime squares](../graph-work/odd-prime-squares.md), [Higher odd powers](../graph-work/higher-odd-powers.md), [Powers of seven](../graph-work/seven-powers.md) and [Prime cubes](../graph-work/prime-cubes.md).
 
 You may copy and adapt these materials for any purpose, including commercial use. Give appropriate credit, link to the license and indicate changes. See the [full license](https://creativecommons.org/licenses/by/4.0/legalcode.en).
 

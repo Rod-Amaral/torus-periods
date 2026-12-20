@@ -61,12 +61,15 @@ try {
         'TorusSeven', 'TorusTreeField', 'TorusTreePlane', 'TorusTreeDigits',
         'TorusTreeWeight', 'TorusTreeUnit', 'TorusTreeParent', 'TorusTreeRays',
         'TorusTreeBudget', 'TorusTreeDescent', 'TorusTreeSelect', 'TorusOddPowers',
-        'TorusSupplement'
+        'TorusSupplement', 'TorusCubeField', 'TorusCubeHoles', 'TorusCubeConic',
+        'TorusCubeArc', 'TorusCubeDesign', 'TorusCubeDigits', 'TorusCubeHead',
+        'TorusCubeBlock', 'TorusCubeCode', 'TorusCubeLift', 'TorusCubeGraph',
+        'TorusPrimeCubes', 'TorusCubeAll'
     )
     lean --version
     Assert-ProcessSuccess 'Lean version check'
     if ($Examples) {
-        if (!(Test-Path "$build\TorusSupplement.olean")) {
+        if (!(Test-Path "$build\TorusCubeAll.olean")) {
             throw 'Run verify.ps1 without -Examples to compile the proofs first. Use the same -Fresh setting.'
         }
         lean -DwarningAsError=true 'graph-work/evaluate.lean'
@@ -81,7 +84,7 @@ try {
     $prefix = lean --print-prefix
     Assert-ProcessSuccess 'Locating kernel checker'
     if ($Fresh) {
-        & "$prefix\bin\leanchecker.exe" --fresh -v TorusSupplement
+        & "$prefix\bin\leanchecker.exe" --fresh -v TorusCubeAll
     } else {
         # Bound the number of copies of mathlib loaded concurrently.
         for ($i = 0; $i -lt $modules.Count; $i += 4) {

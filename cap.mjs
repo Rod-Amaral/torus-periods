@@ -43,12 +43,15 @@ function report() {
   console.log(`--csv produces ${2n * m} points on the ${m} x ${P} torus.`);
   const repeated = parts.reduce((prod, { p, a }) => p > 2n && a >= 2n ? prod * p : prod, 1n);
   const floor = m * m * repeated / (m % 2n === 0n ? 2n : 1n);
-  const seven = parts.find(({ p }) => p === 7n);
+  // Each application of block_clip changes only the factor at p.
   let upper = P;
-  if (seven && seven.a >= 3n) {
-    const exponent = ceilLog(7n, 2n * m / seven.width) + 5n * seven.a / 2n - 1n;
-    upper = P / seven.height * 7n ** exponent;
-    console.log(`Shorter period from the base-7 construction = ${upper}.`);
+  for (const { p, a, width, height } of parts) {
+    if (p < 7n || a < 3n) continue;
+    const exponent = ceilLog(p, 2n * m / width) + 5n * a / 2n - 1n;
+    upper = upper / height * p ** exponent;
+  }
+  if (upper < P) {
+    console.log(`Shorter period from the two-digit construction = ${upper}.`);
   }
   if (upper === floor) {
     console.log(`Least period = ${upper} (the proved bounds coincide).`);

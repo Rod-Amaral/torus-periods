@@ -108,9 +108,9 @@ There is another entire column in the group because $g\ge2p$. All its points are
 The Lean counts include the point itself and then remove its contribution. The final theorem `Torus.odd_square_iff` states that a shift works exactly when it is positive and divisible by $p^5$. Use the following commands at the root of the repository.
 
 ```sh
-lake exe cache get TorusSupplement
+lake exe cache get TorusCubeAll
 lake build
-lake env leanchecker --fresh -v TorusSupplement
+lake env leanchecker --fresh -v TorusCubeAll
 ```
 
 The Lean proofs are under the [MIT license](../LICENSE). The text is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

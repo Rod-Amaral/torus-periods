@@ -69,11 +69,11 @@ def page(num,head,name=None):
     text(W-X,797,head.upper(),'SansB',9.4,gray,'right')
     rule(X,787,W-X)
     rule(X,51,W-X)
-    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.1.0','Sans',9.5,gray)
-    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.1.0',(X,30,X+342,44),relative=0)
+    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.2.0','Sans',9.5,gray)
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.2.0',(X,30,X+342,44),relative=0)
     text(W-X-64,34,'CC BY 4.0','SansB',9.5,sea,'right')
     c.linkURL('https://creativecommons.org/licenses/by/4.0/',(W-X-112,30,W-X-64,44),relative=0)
-    text(W-X,34,f'{num}   /   18','SansB',10,sea,'right')
+    text(W-X,34,f'{num}   /   21','SansB',10,sea,'right')
     y=765
     if name:
         text(X,y-13,name,'Bold',22)
@@ -118,7 +118,7 @@ for i in range(4):
 y=base+10
 para('At width $4$, the formula gives $P(4)=8$. The construction places two points in each row. Even rows use columns 0 and 1, odd rows use 6 and 7. A third point in any row would already form a line.',11.1,15.4,offset=221)
 y=min(y,base-78)
-para('**Main results.** Pages 2 to 4 establish the upper period. Pages 5 to 8 treat separated primes. Pages 9 to 13 give the general finite characterization and prove binary minimality. Pages 14 to 18 strengthen the lower divisor and give $L(p^{2})=p^{5}$ for odd primes and $L(343)=823543$.',10.9,15.2,color=soft)
+para('**Main results.** Pages 2 to 8 treat the upper period and separated primes. Pages 9 to 13 give the finite characterization and binary minimality. Pages 14 to 21 prove $L(p^{2})=p^{5}$ for odd primes and $L(p^{3})=p^{7}$ for primes $p ≥ 7$.',10.9,15.2,color=soft)
 para('**Examples.** For width 58, Theorem 1 gives a period of 53,824 and a cap of 116 points at that height. Theorem 2 gives the least period $2^{5} × 29^{2} = 26,912$. For width $669=3 × 223$, the least period is $3^{6} × 223^{2} = 36,252,441$. Lean checks both examples.',10.9,15.2,color=soft)
 done()
 
@@ -425,5 +425,85 @@ para('Lifting the inputs modulo 49 and the outputs modulo 2401 therefore preserv
 eq('F_{a}(x) = E(x mod 49) + 7^{5} F_{a-2}(⌊x/49⌋).')
 para('Use $N=⌊5a/2⌋-1$ output digits. For $a=1$ the square digit excludes triples by page 3. For $a ≥ 2$ three distinct initial blocks are handled by the table. If just two blocks agree, that pair has output order at least three above input order, while the other pair has excess at most two. If all agree, divide out 49 horizontally and $7^{5}$ vertically and repeat. Adding the label below these digits as on page 2 gives the product lemma with $N$ in place of $c(7,a)$.')
 para('For width $7^{a}$ one label digit suffices. Theorem 4 forces $7^{7}$ at width 343, proving minimality. The files TorusSeven.lean and TorusOddPowers.lean give the formal statements.',11,15.3,color=soft)
+done()
+page(19,'Theorem 6    /    Prime cubes','16   A conic construction for every prime p ≥ 7')
+block('THEOREM 6     /     VERIFIED IN LEAN 4     /     PRIME p ≥ 7',[
+    'L(p^{3}) = p^{7}.       In particular,   L(1331) = 19487171.',
+    'For a ≥ 1,   p^{⌊5a/2⌋}   is a period at width   p^{a}.'])
+para('We replace the table on page 18 with two conics over the field of $p$ elements. Choose a nonsquare $d$ and put $A(x)=1$ if $x^{2}-d$ is square and $A(x)=0$ otherwise. On the first class take $e=1$ and on the second take $e=d$. For each input in its class there are two ordinates satisfying',11.6,16.3)
+eq('Q(x,y) = y^{2}-e x^{2} = -ed.')
+para('Indeed $y^{2}=e(x^{2}-d)$ is a nonzero square in both cases. We will select one ordinate per input so that for any two selected points on the same conic the norm $Q$ of their difference is nonsquare.',11.6,16.3)
+def conic_panel(x0,e):
+    d=2
+    pts=[(x,z) for x in range(11) for z in range(11) if (z*z-e*(x*x-d))%11==0]
+    a,b=pts[0]
+    squares={i*i%11 for i in range(11)}
+    chosen=[(x,z) for x,z in pts if (x,z)==(a,b) or ((z-b)**2-e*(x-a)**2)%11 not in squares]
+    assert len(pts)==2*len(chosen)==2*len(set(x for x,_ in chosen))
+    assert all(((z-w)**2-e*(x-r)**2)%11 not in squares for x,z in chosen for r,w in chosen if x!=r)
+    c.setFillColor(pale)
+    c.roundRect(x0,y-152,239,152,6,fill=1,stroke=0)
+    text(x0+13,y-17,'A = '+str(2-e)+'      /      e = '+str(e)+'      /      '+str(len(chosen))+' selected','SansB',10,sea)
+    for x in range(11):
+        for z in range(11):
+            a0=x0+29+x*19
+            b0=y-126+z*9.7
+            if z==0: text(a0,y-142,str(x),'Sans',8,soft,'center')
+            if x==0 and z%2==0: text(x0+15,b0-2.6,str(z),'Sans',8,soft,'right')
+            if (x,z) in chosen:
+                c.setFillColor(sea)
+                c.circle(a0,b0,3.55,stroke=0,fill=1)
+            elif (x,z) in pts:
+                c.setStrokeColor(gray)
+                c.setLineWidth(0.9)
+                c.circle(a0,b0,3.2,stroke=1,fill=0)
+            else:
+                c.setFillColor(line)
+                c.circle(a0,b0,0.8,stroke=0,fill=1)
+conic_panel(X,2)
+conic_panel(X+250,1)
+y-=158
+para('**Example.** At $p=11$ take $d=2$. Filled circles are selected, open ones are discarded. Together the panels cover every horizontal digit exactly once. Ordinates are shown before the changes on page 20.',10.6,14.4,5,color=soft)
+sub('A triangle identity')
+para('For three distinct points $P,R,S$ on one conic, put $U=R-P$ and $V=S-P$. Then',11.6,16.2,5)
+eq('Q(U) Q(V) Q(V-U) = (2e det(U,V))^{2} d.',12.9,6)
+para('Let $B((x,y),(a,b))=yb-exa$. In the Gram determinant of $P,U,V$, which is zero, substitute $2B(P,U)=-Q(U)$ and $2B(P,V)=-Q(V)$. Expanding and using $Q(U)Q(V)-B(U,V)^{2}=-e det(U,V)^{2}$ gives the identity. No chord has norm zero. Otherwise $Q(U)=B(P,U)=0$ gives $det(P,U)=0$, forcing $U=0$ since $Q(P)≠0$. Thus the product is nonsquare, and the points are noncollinear.',11.4,16.1,7)
+para('Fix $O$ on the conic. Keep $O$ and each $P$ with $Q(P-O)$ nonsquare. The identity makes every chord between retained points nonsquare in norm. A vertical pair has square chord norm. Applied to that pair and $O$, the identity selects exactly one point of the pair. If $O$ is in the pair it is the one retained.',11.4,16.1)
+done()
+
+page(20,'Theorem 6    /    Secant slopes','17   Three directions to avoid')
+para('On one of the selected graphs the slope $r$ of a secant satisfies $Q(Δx,Δy)=(Δx)^{2}(r^{2}-e)$. So the secants avoid every member of')
+eq('M_{e} = {r : r^{2}-e is square, including zero}.')
+para('Changing the ordinate from $y$ to $(y-vx)/k$, where $k ≠ 0$, sends the slope $r$ to $(r-v)/k$. We can use different changes on the two graphs. The aim is to make the ordinates distinct within each graph and to exclude two more slopes that would interfere when we combine columns.')
+sub('The class A = 0')
+para('Choose three distinct elements $v,b,h$ of $M_{d}$. Indeed $(u+d/u)/2$ for $u ≠ 0$ lies in $M_{d}$, since its square minus $d$ equals $((u-d/u)/2)^{2}$. The map has at most two inputs per value by the quadratic equation for $u$. This gives at least $(p-1)/2 ≥ 3$ values.')
+para('Set $k=b-h$ and $c=(b-v)/k$. The three transformed values are $0,c,c-1$. Neither 0 nor 1 is possible for $c$. If $c=2$, exchange $b,h$ to obtain $1-c=-1$. Thus $c$ avoids $0,1,2$.')
+sub('The class A = 1')
+para('Here put $t=c-1$ and $λ=(t-1)/t$, so $λ ≠ 0,1$. We want three missing slopes $0,t,t-1$. First find $X,Y$ such that $X^{2}-1=λ(Y^{2}-1) ≠ 0$. Take $u=-1$ unless $λ=-1$, in which case take $u=2$. Put')
+eq('w = 2(λu-1)/(1-λu^{2}),          X=1+w,          Y=1+uw.')
+para('These solve the equation by substitution. The denominator and $w(w+2)$ are nonzero since $p ≥ 7$. Set $v=1$ and $k=2/((X^{2}-1)t)$. The numbers $1,1+kt,1+k(t-1)$ all belong to $M_{1}$. For the last two, subtracting 1 from their squares gives $(ktX)^{2}$ and $(k(t-1)Y)^{2}$.')
+para('**Example from page 19.** In the first panel $M_{2}={0,4,5,6,7}$. Use $v=0,b=4,h=5$ to get $c=7$. In the second panel $M_{1}={1,2,4,7,9,10}$. Taking $v=1,k=5$ sends $1,9,4$ to $0,6,5$.',11.1,15.4,5,color=soft)
+sub('The two graphs together')
+para('Write $B(x)$ for the transformed ordinate. Within either value of $A$ the graph is an arc and the $B$ values are distinct. For $x ≠ y$ with $A(x)=A(y)$, the missing slopes give, for every $z$,')
+eq('(B(y)-B(x))/(y-x) ≠ c-A(x)-A(z).')
+para('The right side is always nonzero. These are precisely the properties used in the code.',11.1,15.3,color=soft)
+done()
+
+page(21,'Theorem 6    /    Two-digit code','18   From arcs to the least period')
+para('Write $[i]$ for the least representative of a field element. Set $σ_{i}=1$ if $[i] ≤ [-i]$ and $σ_{i}=-1$ otherwise. Put $δ_{i}=-2i$ for $i ≠ 0$ and $δ_{0}=1$. Define')
+eq('G_{i}(x) = A(x)   if   σ_{i}=1,   and   c-A(x)   otherwise,        J_{i}(x)=σ_{i}B(x)/δ_{i}.',12.1)
+para('The two-digit input $[i]+p[x]$ receives the four-digit output')
+eq('E([i]+p[x]) = [i^{2}] + p^{2}[G_{i}(x)] + p^{3}[J_{i}(x)].')
+para('For a distinct pair, the output order is at least the input order and at most two more. In one column $i$, equal $G$ values force different $J$ values. Opposite nonzero columns have disjoint $G$ values because $c-A(x)-A(z)$ never vanishes. Other column pairs have different squares.')
+sub('No three distinct inputs have collinear lifts')
+para('Take arbitrary integer lifts horizontally modulo $p^{2}$ and vertically modulo $p^{4}$. Suppose the determinant of their differences is zero.')
+para('**Three columns.** Reduction modulo $p$ would make three points $(i,i^{2})$ collinear.')
+para('**One column.** Divide horizontal differences by $p$ and vertical differences by $p^{2}$. Modulo $p$ this gives collinearity for $G_{i}$. Two of its three values agree, so all must agree. Dividing the vertical differences by one more $p$ gives collinearity for $J_{i}$ within one class, contradicting the arc property.')
+para('**Two columns.** Take inputs $(i,x),(i,y),(j,z)$ with $i ≠ j$. Compare the two differences from the first point. At order one a zero determinant forces $j^{2}=i^{2}$, so $j=-i$. At order two it forces $G_{i}(x)=G_{i}(y)$. At order three the equality becomes')
+eq('(y-x)(G_{j}(z)-G_{i}(x)) = (J_{i}(y)-J_{i}(x))(j-i).')
+para('Since $j-i=δ_{i}$, cancelling $σ_{i}$ gives exactly the slope forbidden on page 20.')
+sub('Repeat the blocks')
+para('Now apply the recursion on page 18 with $p$ in place of 7. A distinct internal pair of order $j ≥ 2$ uses at most $j+3$ digits in the comparison. These are available since $a ≥ 3$ then implies $⌊5a/2⌋-1 ≥ a+2$. With one label digit the resulting period is $p^{⌊5a/2⌋}$. For $a=3$, Theorem 4 forces $p^{7}$ and proves minimality. At larger exponents the bounds can differ.')
+para('TorusPrimeCubes.lean proves both directions for every shift. For $p=3,5$ the construction above does not apply. At these cube widths the bounds still allow $p^{7}$ or $p^{8}$.',11,15.3,color=soft)
 done()
 c.save()

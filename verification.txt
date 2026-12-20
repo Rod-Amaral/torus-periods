@@ -132,5 +132,46 @@ Torus.odd_power_divisor {m M : ℕ} (hm : 1 < m) (h : Torus.SetPeriod m M) :
   m ^ 2 * ∏ p ∈ Torus.repeatedOddPrimes m, p ∣ 2 * M
 Torus.width343 : IsLeast {M | Torus.SetPeriod 343 M} 823543
 Torus.width343_iff {M : ℕ} : Torus.SetPeriod 343 M ↔ 0 < M ∧ 823543 ∣ M
-replaying TorusSupplement with --fresh
-All 60 modules passed.
+Checking TorusCubeField
+Checking TorusCubeHoles
+Checking TorusCubeConic
+Checking TorusCubeArc
+Checking TorusCubeDesign
+'Torus.Cube.design' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusCubeDigits
+Checking TorusCubeHead
+Checking TorusCubeBlock
+'Torus.Cube.Design.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusCubeCode
+Checking TorusCubeLift
+Checking TorusCubeGraph
+'Torus.Cube.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Cube.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusPrimeCubes
+'Torus.block_amplifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.block_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.block_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.block_shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.prime_cube_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula_prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.prime_cube_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.prime_cube_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width1331' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusCubeAll
+Torus.block_amplifies {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) {r a : ℕ} (hr : 0 < r) (ha : 0 < a) (co : r.Coprime p) :
+  Torus.Amplifies r p a (Nat.clog p (2 * r) + Torus.Cube.need a)
+Torus.block_clip {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) {r a L : ℕ} (hr : 0 < r) (ha : 0 < a) (co : r.Coprime p)
+  (hL : Torus.SetPeriod (r * p ^ a) L) :
+  Torus.SetPeriod (r * p ^ a) (L / p ^ L.factorization p * p ^ (Nat.clog p (2 * r) + Torus.Cube.need a))
+Torus.block_period {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) (a : ℕ) (ha : 0 < a) :
+  Torus.SetPeriod (p ^ a) (p ^ (5 * a / 2))
+Torus.block_shorter {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) (a : ℕ) (ha : 3 ≤ a) :
+  p ^ (5 * a / 2) < Torus.period (p ^ a)
+Torus.prime_cube_exponent {p m : ℕ} (hm : 1 < m) (hp : Nat.Prime p) (ho : 7 ≤ p) (he : m.factorization p = 3)
+  (big : 2 * (m / p ^ m.factorization p) ≤ p) : (Torus.exactFormula m).factorization p = 7
+Torus.formula_prime_cube {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) : Torus.exactFormula (p ^ 3) = p ^ 7
+Torus.prime_cube_least {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) : IsLeast {M | Torus.SetPeriod (p ^ 3) M} (p ^ 7)
+Torus.prime_cube_iff {p M : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) : Torus.SetPeriod (p ^ 3) M ↔ 0 < M ∧ p ^ 7 ∣ M
+Torus.width1331 : IsLeast {M | Torus.SetPeriod 1331 M} 19487171
+replaying TorusCubeAll with --fresh
+All 73 modules passed.

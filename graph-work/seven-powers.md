@@ -8,6 +8,8 @@ At every width $7^a$, $a\ge1$, the integer $7^{\lfloor 5a/2\rfloor}$ is a period
 
 The improvement also applies to the factor of 7 in a mixed width $m=r7^a$, $7\nmid r$. Define $N(a)=\lfloor5a/2\rfloor-1$. Given any positive period $M$ at this width, we can replace its entire factor of 7 by $7^{N(a)+\lceil\log_7(2r)\rceil}$ and still have a period. The result gives an upper bound and does not assume minimality of the new period.
 
+The [prime-cube argument](prime-cubes.md) generalizes the period bound to all primes at least seven. The fixed table here gives an independent proof at seven.
+
 ## Two digits at a time
 
 The [finite table](../TorusSevenBlock.lean) encodes two horizontal base-7 digits using a value $E$ between 0 and $7^4-1$. To reconstruct the table, write $x=i+7j$ for $0\le i,j<7$ and work modulo 7 in the digit formulas.

@@ -1,4 +1,4 @@
-import TorusSupplement
+import TorusCubeAll
 
 /-! Small executable examples. These are demonstrations, independent of the proofs.
 Use verify.ps1 first to compile the imports, then run verify.ps1 -Examples.
@@ -29,3 +29,7 @@ The full inclusion-exclusion sum is exponential in the number of modular rows. -
 #check Torus.odd_power_divisor
 #check Torus.seven_period
 #check Torus.width343_iff
+#check Torus.block_period
+#check Torus.prime_cube_iff
+#check Torus.prime_cube_exponent
+#check Torus.width1331

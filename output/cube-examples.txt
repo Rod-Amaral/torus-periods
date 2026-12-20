@@ -1,0 +1,5 @@
+Checked the two conic arcs and forbidden slopes for all 22 primes from 7 to 97.
+p=7: 686 points on 343 x 823543, checked 1568 directions.
+p=11: 2662 points on 1331 x 19487171, checked 6292 directions.
+p=13: 4394 points on 2197 x 62748517, checked 10478 directions.
+Verified the width-1331 CSV and eight calculator results, including mixed widths.

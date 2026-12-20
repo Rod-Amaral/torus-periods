@@ -4,6 +4,8 @@
 
 **Theorem.** For every odd prime $p$ and $a\ge2$, $\tau(p^a,p^{2a})<2p^a$. Hence every period at any width with $v_p(m)=a$ is divisible by $p^{2a+1}$. The [seven-power construction](seven-powers.md) supplies the matching period at $343=7^3$, giving **$L(343)=7^7=823543$**.
 
+The [general construction](prime-cubes.md) now gives the matching period $p^7$ at width $p^3$ for all primes $p\ge7$.
+
 More generally, every positive period $M$ at $m>1$ satisfies
 
 $$
