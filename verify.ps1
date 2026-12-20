@@ -1,0 +1,94 @@
+# Run in PowerShell. Use -Setup on a new Windows machine with Git and Elan.
+param([switch]$Setup, [switch]$Fresh, [switch]$Examples)
+$ErrorActionPreference = 'Stop'
+$root = $PSScriptRoot
+$lib = Join-Path $root '.mathlib'
+$tag = 'v4.37.0'
+$rev = 'b19a33db3379b26e9dd8e640ee93c4f0548fca0a'
+$localHome = Join-Path $root '.elan'
+$saveHome = $env:ELAN_HOME
+$saveTools = $env:PATH
+$saveLean = $env:LEAN_PATH
+function Assert-ProcessSuccess ([string]$step) {
+    if ($LASTEXITCODE -ne 0) { throw "$step failed (exit $LASTEXITCODE)" }
+}
+Push-Location $root
+try {
+    if ($Setup -and !(Test-Path "$localHome\bin\elan.exe") -and !(Get-Command elan -ErrorAction SilentlyContinue)) {
+        $init = Get-Command elan-init.exe -ErrorAction SilentlyContinue
+        if (!$init) { throw 'Install Lean.Elan via WinGet and reopen PowerShell to find elan-init.exe.' }
+        $env:ELAN_HOME = $localHome
+        & $init.Source -y --no-modify-path --default-toolchain none
+        Assert-ProcessSuccess 'Elan initialization'
+    }
+    if (Test-Path "$localHome\bin\elan.exe") {
+        $env:ELAN_HOME = $localHome
+        $env:PATH = "$localHome\bin;$env:PATH"
+    }
+    if ($Setup) {
+        if (!(Test-Path $lib)) {
+            git clone --depth 1 --branch $tag https://github.com/leanprover-community/mathlib4.git $lib
+            Assert-ProcessSuccess 'mathlib clone'
+        }
+        if ((git -C $lib rev-parse HEAD) -ne $rev) { throw 'Unexpected mathlib revision.' }
+        Push-Location $lib
+        try {
+            $imports = Get-ChildItem -LiteralPath $root -Filter 'Torus*.lean' |
+                Select-String -Pattern '^import (Mathlib\.[A-Za-z0-9_.]+)$' |
+                ForEach-Object { $_.Matches[0].Groups[1].Value.Replace('.', '/') + '.lean' } |
+                Sort-Object -Unique
+            lake exe cache get @imports
+            Assert-ProcessSuccess 'mathlib cache'
+        } finally { Pop-Location }
+    }
+    if (!(Test-Path "$lib\.lake\build\lib\lean\Mathlib")) { throw 'Run verify.ps1 -Setup first.' }
+    $build = Join-Path $root '.proof'
+    if ($Fresh) { $build = Join-Path $build 'replay' }
+    New-Item -ItemType Directory -Force -Path $build | Out-Null
+    $deps = Get-ChildItem "$lib\.lake\packages" -Directory | ForEach-Object { "$($_.FullName)\.lake\build\lib\lean" }
+    $env:LEAN_PATH = (@($build, "$lib\.lake\build\lib\lean") + @($deps)) -join ';'
+    $modules = @(
+        'TorusBase','TorusCRT','TorusSets','TorusDigits','TorusProduct','TorusPeriod',
+        'TorusSaturation','Torus','TorusLeast','TorusExactArithmetic',
+        'TorusPlaneLine','TorusPlane','TorusArc','TorusSlice','TorusTangents',
+        'TorusChart','TorusInterp','TorusResidual','TorusExternal','TorusOverlap',
+        'TorusRows','TorusLabels','TorusTransition','TorusExact',
+        'TorusAmplify','TorusRelations','TorusPivot','TorusKernel','TorusSpan',
+        'TorusMinors','TorusSieve','TorusCount','TorusShear','TorusLayers',
+        'TorusDirections','TorusFloor','TorusFormula','TorusClosed','TorusAll'
+    )
+    lean --version
+    Assert-ProcessSuccess 'Lean version check'
+    if ($Examples) {
+        if (!(Test-Path "$build\TorusAll.olean")) {
+            throw 'Run verify.ps1 without -Examples to compile the proofs first. Use the same -Fresh setting.'
+        }
+        lean -DwarningAsError=true 'graph-work/evaluate.lean'
+        Assert-ProcessSuccess 'Evaluating examples'
+        return
+    }
+    foreach ($module in $modules) {
+        Write-Output "Checking $module"
+        lean -DwarningAsError=true -o "$build\$module.olean" "$module.lean"
+        Assert-ProcessSuccess $module
+    }
+    $prefix = lean --print-prefix
+    Assert-ProcessSuccess 'Locating kernel checker'
+    if ($Fresh) {
+        & "$prefix\bin\leanchecker.exe" --fresh -v TorusAll
+    } else {
+        # Bound the number of copies of mathlib loaded concurrently.
+        for ($i = 0; $i -lt $modules.Count; $i += 4) {
+            $batch = $modules[$i..([Math]::Min($i + 3, $modules.Count - 1))]
+            & "$prefix\bin\leanchecker.exe" -v @batch
+            Assert-ProcessSuccess 'Kernel replay'
+        }
+    }
+    Assert-ProcessSuccess 'Kernel replay'
+    Write-Output "All $($modules.Count) modules passed."
+} finally {
+    $env:ELAN_HOME = $saveHome
+    $env:PATH = $saveTools
+    $env:LEAN_PATH = $saveLean
+    Pop-Location
+}

@@ -1,0 +1,26 @@
+name = "torus-periods"
+version = "1.0.0"
+defaultTargets = ["TorusPeriods"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "TorusPeriods"
+# These proofs use Lean's traditional import and visibility conventions.
+allowNonModules = true
+leanOptions = { warningAsError = true }
+roots = [
+  "Torus", "TorusAll", "TorusAmplify", "TorusArc",
+  "TorusBase", "TorusChart", "TorusClosed", "TorusCount",
+  "TorusCRT", "TorusDigits", "TorusDirections", "TorusExact",
+  "TorusExactArithmetic", "TorusExternal", "TorusFloor", "TorusFormula",
+  "TorusInterp", "TorusKernel", "TorusLabels", "TorusLayers",
+  "TorusLeast", "TorusMinors", "TorusOverlap", "TorusPeriod",
+  "TorusPivot", "TorusPlane", "TorusPlaneLine", "TorusProduct",
+  "TorusRelations", "TorusResidual", "TorusRows", "TorusSaturation",
+  "TorusSets", "TorusShear", "TorusSieve", "TorusSlice",
+  "TorusSpan", "TorusTangents", "TorusTransition",
+]

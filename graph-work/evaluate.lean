@@ -1,0 +1,24 @@
+import TorusAll
+
+/-! Small executable examples. These are demonstrations, independent of the proofs.
+Use verify.ps1 first to compile the imports, then run verify.ps1 -Examples.
+The full inclusion-exclusion sum is exponential in the number of modular rows. -/
+
+#check Torus.closed_all_widths
+#check Torus.period_iff_formula_dvd
+#check Torus.period_square
+#check Torus.one_no_period
+
+-- Coincident upper and lower bounds. Both arithmetic formulas are fast here.
+#eval [2,3,4,5,7,8,11,13,16,17,19,23,29,31,32,64,128,256,512,1024].map
+  fun m => (m, Torus.detFormula m, Torus.exactFormula m)
+
+-- Small nonempty inclusion-exclusion sums.
+#eval Torus.minorCount 2 2 3
+#eval Torus.Sieve.count 2 2 3
+#eval Torus.Sieve.count 2 1 3
+#eval Torus.Sieve.count 3 3 3
+
+-- Use the proved specializations instead of expanding a large sum.
+#check Torus.formula58
+#check Torus.formula669

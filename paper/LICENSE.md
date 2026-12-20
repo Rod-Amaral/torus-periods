@@ -1,0 +1,9 @@
+# Research note license
+
+© 2026 [Rod-Amaral](https://github.com/Rod-Amaral).
+
+The original text and diagrams of [Least periods for the toroidal no-three-in-line problem](../output/pdf/Torus-periods.pdf) and the companion essays [Effective periods](../graph-work/periods.md), [Least periods](../graph-work/all-widths.md) and [Literature comparison](../graph-work/literature-comparison.md) are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+
+You may copy and adapt these materials for any purpose, including commercial use. Give appropriate credit, link to the license and indicate changes. See the [full license](https://creativecommons.org/licenses/by/4.0/legalcode.en).
+
+The Lean development, scripts and other software in the repository are under the [MIT license](../LICENSE). The license on the text and diagrams in the paper also applies to their source in the rendering script. Third-party materials and dependencies remain under their own terms.

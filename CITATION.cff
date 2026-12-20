@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the version of the Lean proof you used and link to the corresponding research note."
+title: "Least periods for the toroidal no-three-in-line problem"
+authors:
+  - name: "Rod-Amaral"
+    website: "https://github.com/Rod-Amaral"
+version: "1.0.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/Rod-Amaral/torus-periods"
+url: "https://github.com/Rod-Amaral/torus-periods/releases/tag/v1.0.0"
+license: MIT
+keywords:
+  - combinatorics
+  - discrete geometry
+  - torus
+  - Lean 4
+  - formal verification

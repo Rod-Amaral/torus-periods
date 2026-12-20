@@ -1,0 +1,336 @@
+"""Typeset the proof. Run with Python 3 and ReportLab on Windows."""
+import os, re, html
+from pathlib import Path
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.lib.colors import HexColor
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import Paragraph
+
+root = Path(__file__).resolve().parents[1]
+out = root/'output/pdf/Torus-periods.pdf'
+out.parent.mkdir(exist_ok=True, parents=True)
+fonts = Path(os.environ.get("WINDIR","C:/Windows"))/'Fonts'
+for k, path in [('Body','cambria.ttc'),('Bold','cambriab.ttf'),('It','cambriai.ttf'),
+                ('BI','cambriaz.ttf'),('Sans','calibri.ttf'),('SansB','calibrib.ttf'),
+                ('Math','cambria.ttc')]:
+    pdfmetrics.registerFont(TTFont(k, str(fonts/path), subfontIndex=int(k=='Math')))
+pdfmetrics.registerFontFamily('Body',normal='Body',bold='Bold',italic='It',boldItalic='BI')
+W,H=595,842
+X,wide=53,489
+ink,sea,soft,gray,line,pale = map(HexColor,['#16293C','#07675F','#415566','#506575','#BFCFD0','#ECF5F2'])
+c=Canvas(str(out),pagesize=(W,H))
+c.setTitle('Least periods for the toroidal no-three-in-line problem')
+c.setAuthor('Rod-Amaral')
+c.setSubject('Discrete geometry and a Lean 4 proof')
+def text(x,y,s,font='Sans',size=10,col=ink,align='left'):
+    c.setFillColor(col)
+    c.setFont(font,size)
+    {'left':c.drawString,'right':c.drawRightString,'center':c.drawCentredString}[align](x,y,s)
+def rule(x1,y,x2,color=line,sw=.6):
+    c.setLineWidth(sw); c.setStrokeColor(color); c.line(x1,y,x2,y)
+def math(s):
+    # Mark individual scalar variables in italics. Braced exponents and indices.
+    s=s.replace('-', '−')
+    parts=re.split(r'([A-Za-z]+|[ℤℕℱ∣∤∏∥⌈⌉≤≥≠∈∩⊂∤⇒⇔∑→−∞≡∤∥∃∀∤↦∪∅])',s)
+    s=''.join('<i>'+w+'</i>' if w in ('qp','rs','hp','cd','hM') or (len(w)==1 and w.isascii() and w.isalpha())
+              else '<font name="Math">'+w+'</font>' if len(w)==1 and w and w in 'ℤℕℱ∣∤∏∥⌈⌉≤≥≠∈∩⊂∤⇒⇔∑→−∞≡∤∥∃∀∤↦∪∅'
+              else html.escape(w) for w in parts)
+    while re.search(r'[\^_]\{[^{}]*\}',s):
+        s=re.sub(r'\^\{([^{}]*)\}',r'<super>\1</super>',s)
+        s=re.sub(r'_\{([^{}]*)\}',r'<sub>\1</sub>',s)
+    return s
+def fmt(s):
+    r=''.join(math(t) if i%2 else html.escape(t) for i,t in enumerate(s.split('$')))
+    return re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',r)
+def para(s,sz=11.8,ld=16.95,gap=9,center=False,offset=0,width=None,color=ink):
+    global y
+    st=ParagraphStyle('proof',fontName='Body',fontSize=sz,leading=ld,textColor=color,alignment=1 if center else 0,
+                      splitLongWords=False,allowWidows=0)
+    p=Paragraph(fmt(s),st)
+    w=width or wide-offset
+    _,h=p.wrap(w,800)
+    y-=h
+    p.drawOn(c,X+offset,y)
+    y-=gap
+def eq(s,sz=13.0,gap=9):
+    para('$'+s+'$',sz,sz*1.52,gap,True,color=sea)
+def sub(s):
+    global y
+    y-=19
+    text(X,y,s,'SansB',14,sea)
+    y-=9
+def page(num,head,name=None):
+    global y
+    c.bookmarkPage('p'+str(num))
+    c.addOutlineEntry(name or head,'p'+str(num))
+    text(X,797,'DISCRETE GEOMETRY     /     PREPRINT     /     20 DEC 2026','SansB',9.4,sea)
+    text(W-X,797,head.upper(),'SansB',9.4,gray,'right')
+    rule(X,787,W-X)
+    rule(X,51,W-X)
+    text(X,34,'Rod-Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.0.0','Sans',9.5,gray)
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.0.0',(X,30,X+281,44),relative=0)
+    text(W-X-64,34,'CC BY 4.0','SansB',9.5,sea,'right')
+    c.linkURL('https://creativecommons.org/licenses/by/4.0/',(W-X-112,30,W-X-64,44),relative=0)
+    text(W-X,34,f'{num}   /   13','SansB',10,sea,'right')
+    y=765
+    if name:
+        text(X,y-13,name,'Bold',22)
+        y-=32
+def done():
+    print('page',c.getPageNumber(),'bottom',round(y,1))
+    c.showPage()
+def block(title,lines):
+    global y
+    h=35+len(lines)*23
+    c.setFillColor(pale)
+    c.roundRect(X,y-h,wide,h,5,fill=1,stroke=0)
+    text(X+14,y-19,title,'SansB',10,sea)
+    y-=27
+    for s in lines: eq(s,13,3.24)
+    y-=19
+page(1,'AI-assisted    /    Not peer reviewed')
+text(X,741,'Least periods for the toroidal','Bold',27)
+text(X,709,'no-three-in-line problem','Bold',27)
+y=686
+para('How many points can one place on a grid with wraparound edges if no line may contain three? For each fixed width $m>1$, the answer repeats as the height grows. We give a finite formula for the least period and prove that every period $M$ satisfies $m^{2} ∣ 2M$.',12.2,17.4)
+para('Let $τ(m,n)$ be the maximum on $T(m,n) = (ℤ/mℤ) × (ℤ/nℤ)$. A line is the image of an integer lattice line. Equivalently, three points must never lie in one translate of a cyclic subgroup. A set satisfying this condition is called a cap.')
+para('For $m ≥ 2$, write $p^{a} ∥ m$ when $p$ is prime and $a ≥ 1$ is its exact exponent. Put $c(p,a) = 2a-2$ for $p=2$ and $c(p,a) = 3a-2$ otherwise. Define')
+eq('B(p) = c(p,a) + ⌈log_{p}(2m/p^{a})⌉,         P(m) = ∏_{p^{a} ∥ m} p^{B(p)}.')
+block('THEOREM 1     /     VERIFIED IN LEAN 4     /     ALL HEIGHTS  n ≥ 1',[
+    'τ(m,n) = τ(m, gcd(n,P(m))),',
+    'τ(m,n + P(m)) = τ(m,n),        τ(m,P(m)) = 2m.'])
+para('Skotnica [1] proved periodicity for all $m>1$. Henriksson [4] gives a closely related explicit period and a method to determine the least one. Our proof starts from the period above. Theorem 3 on page 9 gives the least period using finite sums of gcds of determinants.')
+sub('An eight-point example')
+y-=25
+base=y
+for i in range(4):
+    text(X+10,base-i*19-3,str(i),'Sans',9,gray,'center')
+    for j in range(8):
+        x0=X+30+j*21
+        if not i: text(x0,base+12,str(j),'Sans',9,gray,'center')
+        hot=j in (0,1) if i%2==0 else j in (6,7)
+        c.setFillColor(sea if hot else line)
+        c.circle(x0,base-i*19,4.4 if hot else 1.65,fill=1,stroke=0)
+y=base+10
+para('At width $4$, the formula gives $P(4)=8$. The construction places two points in each row. Even rows use columns 0 and 1, odd rows use 6 and 7. A third point in any row would already form a line.',11.1,15.4,offset=221)
+y=min(y,base-78)
+para('**Main results.** Pages 2 to 4 establish the upper period. Pages 5 to 8 give a short exact formula for separated primes. Pages 9 to 13 give the general answer. In particular the least period at width $2^{a}$ is exactly $2^{2a-1}$, so the example above is sharp.',10.9,15.2,color=soft)
+para('**Examples.** For width 58, Theorem 1 gives a period of 53,824 and a cap of 116 points at that height. Theorem 2 gives the least period $2^{5} × 29^{2} = 26,912$. For width $669=3 × 223$, the least period is $3^{6} × 223^{2} = 36,252,441$. Lean checks both examples.',10.9,15.2,color=soft)
+done()
+
+page(2,'Construction','1   A product construction')
+para('Fix positive integers $r,s$ and a prime $p ∤ rs$. Write $t = τ^{*}(r,s) = max(2, τ(r,s))$. The star changes only the one-point torus. It lets us use a list of labels, with no three distinct indices giving entries on one line. A repeated entry and any third entry lie on a line, so a list of length at least three has no repetitions. Each fixed first coordinate is a line, hence $t ≤ 2r$. Let $D=⌈log_{p} t⌉$.')
+block('PRODUCT LEMMA     /     a ≥ 1   AND   b ≥ 0',[
+    'τ(r p^{a}, s p^{b}) ≤ p^{a} t,',
+    'τ(r p^{a}, s p^{b}) = p^{a} t     if     b ≥ D + c(p,a).'])
+sub('Separate the coprime factors')
+para('By the Chinese remainder theorem the new torus is the product of $T(p^{a},p^{b})$ and $T(r,s)$. Three points lie on a line precisely when this holds in both projections. Indeed, the product of two cyclic subgroups of coprime orders is cyclic. In the other direction, the image of a cyclic subgroup is cyclic. This argument allows repeated projected points.')
+para('The line conventions agree. For a nonzero direction in the finite group, lift it to a pair of integers. Dividing by their greatest common divisor produces a primitive direction whose projected line contains the original cyclic coset. A trivial coset lies on any line through its point.')
+para('Fix a first coordinate in the prime-power factor. Every triple in that slice lies on a line locally, so its projections to $T(r,s)$ must form an admissible list. The $p^{a}$ slices each contain at most $t$ points. This proves the upper bound.')
+sub('Encode the points in each slice')
+para('Choose a maximum list $Q_{0}, …, Q_{t-1}$ in the base torus. For $0 ≤ x < p^{a}$, write $x = ∑_{j=0}^{a-1} d_{j} p^{j}$ with digits in $[0,p-1]$. Let $ℓ=2$ when $p=2$ and $ℓ=3$ otherwise. Use the least nonnegative remainder in the map')
+eq('g(d) = (d^{2} mod p) + p d,        f(x) = ∑_{j=0}^{a-1} g(d_{j}) p^{ℓ j}.')
+para('For each $x$ and each label $0 ≤ z < t$, use the following point in the product, reducing the second coordinate modulo $p^{b}$.')
+eq('((x, z + p^{D} f(x)), Q_{z}).')
+para('The first coordinate records the slice. The low $D$ digits of the second coordinate record the label. Thus all $p^{a} t$ points are distinct. If a triple has three different labels, the base list rules out a line. We analyze the other triples on the next page.')
+done()
+
+
+page(3,'Proof of the product lemma','2   Why no triple lies on a line')
+para('For an integer $w ≠ 0$, let $v_{p}(w)$ be its exponent of divisibility by $p$. Set $v_{p}(0)=∞$. In the local torus call the two coordinates $x,y$. The digit map has a useful property. When two $x$ values agree in their first $k$ low digits, the corresponding $f$ values agree modulo $p^{ℓ k}$.')
+sub('A necessary determinant test')
+para('Subtract one point $A$ from the other two. Suppose the first differences are divisible by $p^{j}$ and the second differences by $p^{h}$, with $0 ≤ j < a$ and $0 ≤ h < b$. Divide the respective coordinates by these powers. Collinearity forces the determinant of the resulting two vectors to vanish modulo')
+eq('p^{min(a-j, b-h)}.')
+para('To see this, intersect the cyclic subgroup containing the two differences with the subgroup of pairs divisible by the indicated powers. The intersection is cyclic. Division maps this subgroup of divisible pairs isomorphically to $T(p^{a-j},p^{b-h})$. Reducing both coordinates to the smaller modulus makes both vectors scalar multiples of one generator. Their determinant vanishes there.')
+sub('Exactly two labels agree')
+para('Let $A,B$ have one label and $C$ another. Put $k=v_{p}(x_{B}-x_{A}) < a$ and $h=v_{p}(z_{C}-z_{A}) < D$. The second difference from $A$ to $C$ has order $h$, whereas the one from $A$ to $B$ has order at least $D+ℓ k$. Divide the second coordinates by $p^{h}$, leaving the first coordinates unchanged.')
+para('The two determinant terms have orders $k$ and at least $1+ℓ k$. The determinant therefore has order $k$. But $b-h ≥ c(p,a)+1 ≥ a$, so the test requires order at least $a$.')
+sub('All three labels agree')
+para('The three $x$ values are distinct. Let $j$ be the first digit position, starting at zero, at which they disagree. If all three digits differ, $p$ is odd. Divide the differences by $(p^{j}, p^{D+3j})$. At least one digit remains in each coordinate. Modulo $p$ the points, up to translation, are $(d,d^{2})$ for three distinct digits $d$. Their determinant is a product of three nonzero differences.')
+para('Otherwise $A,B$ agree at position $j$ and $C$ differs. Put $k=v_{p}(x_{B}-x_{A})>j$, so $j ≤ a-2$. The difference of the two distinct digit codes has order $e ≤ 1$ since $g$ separates digits modulo $p^{2}$. For $p=2$ we have $e=0$. Thus $h=v_{p}(y_{C}-y_{A})=D+ℓ j+e$ while $v_{p}(y_{B}-y_{A}) ≥ D+ℓ k$.')
+para('After division by $(p^{j},p^{h})$, the first term has order $k-j$, the other at least $ℓ(k-j)-e > k-j$. Yet $b-h ≥ c(p,a)-ℓ j-e ≥ a-j$, using $j ≤ a-2$. The determinant test again gives a contradiction. This completes the product lemma.')
+done()
+
+page(4,'Proof of Theorem 1','3   From prime powers to all heights')
+sub('Reducing the height')
+para('A prime power in $n$ whose prime does not divide $m$ may be removed in full. It contributes a cyclic factor of order coprime to the remaining torus. Every triple is collinear in that factor, hence it imposes no restriction. Passing to lists as on page 2 also covers repeated projections.')
+para('For $p^{a} ∥ m$ write $m = r p^{a}$ and $n = s p^{b}$ with $p ∤ rs$. The threshold $B(p)$ uses $2r$, an upper bound on $τ^{*}(r,s)$. Once $b ≥ B(p)$, the product lemma gives')
+eq('τ(m,n) = p^{a} τ^{*}(r,s) = τ(m, s p^{B(p)}).')
+para('Lowering each exponent in turn leaves exactly $gcd(n,P(m))$. Adding $P(m)$ to the height preserves that gcd. This establishes both the reduction and periodicity.')
+sub('Attaining two points per row')
+para('Now take $n$ divisible by $P(m)$. Remove one prime at a time from both coordinates using the product lemma. Removing a factor of the width only decreases the thresholds at the remaining primes. Every step therefore gives equality. The extracted factors multiply to $m$ and the remaining torus has width one, with list maximum two. Thus $τ(m,n)=2m$.')
+para('Reversing the steps constructs a cap. Start with two copies of the point in $T(1,1)$. Each step replaces a label by one point per new local row. Use the Chinese remainder theorem to recover the global coordinates. The first step already produces distinct points.')
+sub('Determining the least period by finite search')
+para('For each divisor $d$ of $P=P(m)$, enumerate subsets on $T(m,d)$ to find $F(d)=τ(m,d)$. For any divisor $M$ of $P$, test the following finite condition.')
+eq('F(d) = F(gcd(d,M))        for every divisor d of P.')
+para('If it holds, the gcd formula gives $τ(m,n)=F(gcd(n,M))$ for every $n$, hence $M$ is a period. Conversely, suppose $M$ is a period. Put $g=gcd(d,M)$. By the generalized Chinese remainder theorem a positive multiple $u$ of $d$ exists with $u ≡ g$ modulo $M$, since the two residues agree modulo $g$.')
+para('The cap number cannot decrease when the height is multiplied. A line in the larger torus would project to one in the smaller torus. Thus $τ(m,g) ≤ τ(m,d) ≤ τ(m,u) = τ(m,g)$. This proves necessity. The least positive period divides every period by the division algorithm, so it is the smallest passing divisor.')
+para('**Verification.** Lean checks the finite criterion and minimality in TorusLeast. The proof does not require the table to be injective. Computing the table by enumeration can still be expensive.',10.7,14.4,color=soft)
+done()
+
+page(5,'Theorem 2   /   Verified in Lean 4','4   Least periods for products of two primes')
+para('**Theorem 2.** Let $q < p$ be primes. Assume either $q=2$ and $p ≥ 29$, or $q$ is odd and $p > 8q^{3}$. Put $K=⌈log_{q}(p+1)⌉ + c(q,1)$. The least period for width $qp$ is $M=q^{K}p^{2}$. We first prove the exact transition')
+eq('τ(qp, q^{k}p) = q(p+1)    ⇔    k ≥ K,        k ≥ 0.')
+para('An arc in the affine plane over a field of odd prime order $p$ has at most $p+1$ points. Indeed, the $p+1$ directions through a point give at most $p+2$. Equality would pair up an odd number of points in each fixed direction. A conic $x^{2}-d y^{2}=1$ for nonsquare $d$ attains $p+1$, by taking the second intersection along each line through $(1,0)$ and counting the tangent once. Call a maximum arc an oval. The product lemma gives the upper bound $q(p+1)$ and equality for $k ≥ K$.')
+para('The exclusion of equality when $q=2$, $k=1$ and $p ≥ 7$ was proved by Stępień [3, Theorem 2.4]. The argument below concerns the full transition as $k$ varies in our stated range.',10.7,14.4,color=soft)
+sub('An arc in a union of conics')
+para('Let $Δ=4$ for $q=2$ and $Δ=4q(q-1)$ otherwise. Put $t=1+Δ$ and $T=p+2-t$. We have $2q ≤ t < p$ and $T > 2q(t+1)$. In the binary case $T ≥ 26 > 24$. For odd $q$, the difference is $p+1-8q^{3}+4q^{2}>0$.')
+para('**Claim.** An arc of size at least $T$ in a union of at most $q$ ovals lies on one of them. The appendix proves that an arc of size $p+2-d$ outside an oval, meaning that at least one of its points is outside, shares at most $2d+2$ points with that oval. Here $d ≤ t$. If no oval contains the arc, the union therefore accounts for at most $2q(t+1)<T$ points.')
+para('In particular two different ovals have at most four points in common. Pages 7 and 8 give the elementary proof used in Lean. For broader results on planar arcs, see [2].')
+sub('The rows at equality')
+para('Suppose a cap reaches $q(p+1)$. Write the torus as $T(q,q^{k}) × T(p,p)$ and use $(x,y)$ for the first factor. Above a cyclic coset in that factor, projections to the plane form an arc, with no repetitions for three or more points. Hence every row of fixed $x$ gives a full conic $A_{x}$.')
+para('Suppose the conics are not all identical. Discard in each row the points on any different row conic. At most $4(q-1)$ are lost per row. More than $p+1$ points remain, so their $y$ values cannot all be equal. Let $j$ be their first differing low digit, $u$ their common residue modulo $q^{j}$ and $d=(y-u)/q^{j} mod q$. For each nonzero $c$ modulo $q$, partition by $ε=x-cd mod q$. Each part lies over the cyclic coset through $(ε,u)$ in direction $(c,q^{j})$.')
+done()
+
+
+page(6,'Proof of Theorem 2','5   Counting the labels')
+para('For $q=2$ both rows retain the same number $r ≥ p-3=T$. The larger part has at least $r$ points. By the claim it lies on one original conic, so it is exactly one retained row. Both $ε$ and $x$ switch with the row, forcing $d$ to be constant.')
+para('For odd $q$, each part has at most $p+1$ points and the total deficit is at most $4q(q-1)$. Each has at least $T$ points, so each uses a single original conic. Points on different conics cannot have different digits. Choosing $c$ equal to the difference of their rows divided by the difference of their digits would put them in the same part. Comparing with a point on another conic gives the same conclusion within each conic. Again $d$ is constant, a contradiction.')
+sub('The common conic')
+para('Each of its $p+1$ points is a label, used once per row. A local cyclic coset through two copies of one label cannot contain any third occurrence, since a repeated label makes the projected triple collinear. All local positions are distinct. A coincidence would violate this rule using another copy of one label in a different row. For $q=2$ counting positions per row gives $2^{k} ≥ p+1$.')
+para('For odd $q$ we prove by induction that any family obeying this rule has at most $q^{k-1}$ labels for $k ≥ 1$. At $k=0$ the group is cyclic and even one label is impossible. At $k=1$ two labels would form a $2q$-point arc, since every triple repeats a label. This exceeds $q+1$.')
+para('For $k ≥ 2$ suppose a label varies in $y mod q$. Each copy has a partner with a different residue. Their difference generates a subgroup of order $q^{k}$, so their coset is the full inverse image of the line through their two cells $(x,y mod q)$. Each occupied cell of this label is exclusive. No constant-residue label can exist since its cells cross that line. Thus every label uses $q$ exclusive cells among $q^{2}$, giving at most $q ≤ q^{k-1}$ labels.')
+para('Otherwise group labels by their residue $v$. Replacing $y$ by $(y-v)/q$ preserves the rule within each group since the reverse map sends cosets to cosets. Induction gives at most $q^{k-2}$ labels per group. Thus $p+1 ≤ q^{k-1}$, proving the transition.')
+sub('Minimality')
+para('Strip unrelated primes and write the height as $q^{k}p^{b}$. For $b=0$ the answer is $τ(q,q^{k})$. For $b ≥ 2$ it is $p$ times that number by the product lemma, since $2q < p$. Both stabilize by $k=2$. With the transition for $b=1$, this makes $M$ a period. But $M/p$ fails by comparing $M/p$ with $M$. Also choose $1 ≤ h < q$ with $hp ≡ -1 mod q$. Adding $hM/q$ to $q^{K-1}p$ raises the exponent of $q$ and leaves that of $p$ at one, changing the answer. Thus $M/q$ fails too. The least period divides $M$, so it equals $M$.')
+rule(X,124,W-X)
+text(X,109,'REFERENCES     /     CLICK TO OPEN','SansB',9,sea)
+refs=[
+    ('[1]  M. Skotnica, No-three-in-line problem on a torus: Periodicity. Discrete Mathematics 342 (2019), 111611.', 'https://arxiv.org/abs/1901.09012'),
+    ('[2]  S. Ball and M. Lavrauw, Planar arcs. Theorem 1, page 2. arXiv:1705.10940.', 'https://arxiv.org/pdf/1705.10940#page=2'),
+    ('[3]  Z. Stępień, Ovals in (Z/2pZ)². Annals of Combinatorics 24 (2020), 549-555.', 'https://doi.org/10.1007/s00026-020-00503-6')]
+for i,(ref,url) in enumerate(refs):
+    yy=94-i*14
+    text(X,yy,ref,'Sans',9.45,soft)
+    c.linkURL(url,(X,yy-2,W-X,yy+9),relative=0)
+done()
+
+page(7,'Appendix   /   Finite geometry','A   Tangents and coordinates on an oval')
+para('**Intersection lemma.** Let $A$ be an oval in the affine plane over a field of odd prime order $p$. Let $B$ be an arc with at least three points and size $p+2-d$. If some point of $B$ is outside $A$, then')
+eq('|A ∩ B| ≤ 2d+2.')
+para('We prove the lemma from the tangent identity of Segre and interpolation. The Lean proof also derives the tangent identity and the coordinates used below.')
+sub('Normalizing the tangent products')
+para('For any arc $S$ of size $p+2-d$ and any $x ∈ S$, there are exactly $d$ directions through $x$ containing no other point of $S$. Multiply the affine equations of these tangents. The product can be scaled to a function $F_{x}$ such that, for distinct $x,y$ in the arc,')
+eq('F_{x}(y) = 1 / ∏_{z ∈ S, z ≠ x,y} det(z-x, y-x).')
+para('Indeed, write $y-x=(a,b)$. Use the equations $b-ma$ for finite slopes $m$ and $-a$ for the vertical direction. Multiply their evaluations over all directions except that of $y-x$. If $a ≠ 0$, the finite factors run over all nonzero field elements, with product $-1$. Including the vertical factor gives $a$. If $a=0$, the product is $b^{p}=b$. Write $c_{xy}$ for the result.')
+para('Each remaining secant equation at $y$, multiplied by $c_{xz}$, equals the determinant in the display. Thus the product of the tangent equations divided by the product of $c_{xz}$ over all $z ≠ x$ in $S$ gives the stated normalization. Interchanging $x,y$ reverses each determinant. In particular')
+eq('F_{x}(y) = (-1)^{d+1} F_{y}(x) ≠ 0.')
+sub('Choosing the point at infinity')
+para('Apply this to $A$ with $d=1$, so the forms are symmetric. Choose $O$ on $A$ outside $B$, possible by cardinality. Set $W=F_{O}$ and take $X$ to be an equation of a secant through $O$. The affine forms $W,X,1$ are independent. Symmetry gives $F_{x}(O)=W(x)$, so write')
+eq('F_{x} = a_{x} W + b_{x} X + W(x).')
+para('Evaluate symmetry at two fixed points of $A$ off $O$. Their ratios $X/W$ differ, since the points and $O$ are noncollinear. Solving this two-by-two system makes $a_{x}-1$ and $b_{x}$ linear in $W(x),X(x)$. Hence $F_{x}(x)=0$ gives $(α W+β X+2)W+γ X^{2}=0$ on $A$. If $γ=0$, an affine form equal to 2 at $O$ vanishes at three noncollinear points, impossible.')
+done()
+
+page(8,'Appendix   /   Finite geometry','B   The interpolation obstruction')
+para('Put $Y=-(α W+β X+2)/γ$. Then $W,X,Y$ span the affine forms. On $A$ off $O$ their values are $w(1,t,t^{2})$ with $w=W(x) ≠ 0$ and $t=X(x)/w$. The $p$ distinct parameters exhaust the field. Thus $X^{2}=WY$ characterizes $A$. When $W=0$ it forces $X=0$, giving $O$. Otherwise the parameter determines the point since the forms span the constant function and both coordinates.')
+sub('Removing the known root')
+para('Assume $|A ∩ B|>2d+2$. Now use the tangents of $B$. At a common point with parameter $t$, each tangent has the form $b(X-tW)+c(Y-tX)$. Replace each such factor by $b+c u$ in $F_{x}$ and divide by $w^{d}$ to obtain $Q_{t}(u)$ of degree at most $d$. For another common point with parameter $u$ and weight $w_{u}$ this gives')
+eq('F_{x}(y) = w^{d} w_{u}^{d} (u-t)^{d} Q_{t}(u),        Q_{t}(u) = -Q_{u}(t).')
+para('Interpolate the first variable at $d+1$ common parameters to get $H(t,u)$ of degree at most $d$ in each variable, matching those rows. For each of the at least $d+2$ remaining parameters $u$, the identity $H(t,u)=-Q_{u}(t)$ holds at all nodes and hence everywhere. For each common $t$, it follows that $H(t,u)=Q_{t}(u)$ at all remaining $u ≠ t$, hence everywhere. Interpolating again gives $H(t,u)=-H(u,t)$ identically.')
+sub('Projecting from an outside point')
+para('Take $z$ in $B$ outside $A$, with coordinates $(r,s,h)=(W,X,Y)(z)$. Put $D=s^{2}-rh ≠ 0$, $U=s-rt$, $V=h-st$ and $j(t)=V/U$. Let $R(t)$ be $(-1)^{d+1}F_{z}$ evaluated at $(1,t,t^{2})$ using homogeneous linear factors. For each common $t$ with $U ≠ 0$, tangent symmetry gives')
+eq('R(t) = U^{d} H(t,j(t)) ≠ 0.')
+para('Both sides are polynomials of degree at most $2d$ after clearing the displayed denominator. At most one sample is lost, so the equality holds identically. For any remaining sample, $j(j(t))=t$ and $U(j(t))=D/U(t)$. Skew symmetry therefore gives $R(j(t))=-(D/U^{2})^{d} R(t)$.')
+para('Yet every factor $a+b t+c t^{2}$ of the tangent product at $z$ satisfies $a r+b s+c h=0$. Expanding gives $a U^{2}+b U V+c V^{2}=D(a+b t+c t^{2})$. Multiplication gives the opposite sign, impossible since the field has odd characteristic and the value is nonzero. This proves the intersection lemma and completes Theorem 2.')
+sub('Formal verification')
+para('The Lean theorem Torus.overlap proves the intersection lemma. Torus.exact_set_period proves the least period for the two-prime family. The general formula on the following pages also specializes to this value by uniqueness of the least period.',10.8,15.1,color=soft)
+done()
+page(9,'Theorem 3   /   All widths','6   A formula for the least period')
+para('Fix $m>1$. Write $[A]$ for 1 when the statement $A$ holds and 0 otherwise. Let $ℓ_{p}(k)$ be the least nonnegative integer $j$ with $p^{j} ≥ k$. For each $p^{a} ∥ m$ put $r=m/p^{a}$ and use the cost $c=c(p,a)$ from page 1. Set $P(1)=1$ and define')
+eq('F_{p}=2a-[p=2],         B_{p}=c+ℓ_{p}(2r).')
+para('The exponent of $p$ starts at $F_{p}$. Add one for each level $b$ below $B_{p}$ where some attainable list size on the smaller width fails to grow by the factor $p^{a}$. The integer $C$ below detects attainability. With $s$ running over positive divisors of $P(r)$, put')
+eq('D_{p,b} = ∑_{s ∣ P(r)} ∑_{k=0}^{2r} [b<c+ℓ_{p}(k)] [C(r,s,k)>0] [C(m,sp^{b},p^{a}k)≤0].',12.15)
+block('THEOREM 3     /     EVERY POSITIVE PERIOD IS A MULTIPLE OF L(m)',[
+    'E_{p}=F_{p}+∑_{b=F_{p}}^{B_{p}-1} [D_{p,b}>0],        L(m)=∏_{p^{a} ∥ m} p^{E_{p}}.',
+    'L(m) is the least period.       m^{2} / gcd(m,2) ∣ L(m) ∣ P(m).'])
+sub('The integer sum')
+para('For $u,v ≥ 1$ and $k ≥ 0$, let $h=lcm(u,v)$. Form a list $R$ of integer rows of length $k$. Take every $0 ≤ i<j<t<k$ and $0 ≤ α,β<h$ with $gcd(α,β,h)=1$. For each such choice include this row, using $e_{i}$ for the coordinate rows.')
+eq('α(e_{t}-e_{i}) - β(e_{j}-e_{i}).')
+para('For a subset $S$ of the row positions, stack the chosen rows above $d$ times the identity matrix of size $k$. Let $Δ_{d}(S)$ be the greatest common divisor of the absolute determinants formed by choosing $k$ rows of this matrix. In dimension zero the determinant is 1. Define')
+eq('C(u,v,k) = ∑_{S ⊆ R} (-1)^{|S|} Δ_{u}(S) Δ_{v}(S).')
+para('All ranges and entries now depend only on $m$. No maximum cap numbers are inputs. Pages 10 and 11 prove the counting identity and the exponent test. Page 12 proves the starting exponent $F_{p}$. Page 13 illustrates the simplifications and the computational cost.')
+para('**Width one.** At height one there is just one point. At every greater height the entire torus is cyclic, so the maximum is two. No positive shift preserves the first term.',10.9,15.2,color=soft)
+done()
+
+page(10,'Counting by determinants','7   From lines to modular equations')
+para('We show that $C(u,v,k)$ counts admissible ordered lists of length $k$ on the torus. This uses the convention from page 2. A list of length two can repeat an entry. A list of length at least three cannot repeat an entry without producing a collinear triple.')
+sub('One relation for both coordinates')
+para('Write $h=lcm(u,v)$. Three points $A,B,E$ are collinear precisely when there are $α,β$ modulo $h$ with $gcd(α,β,h)=1$ satisfying')
+eq('α(E-A)=β(B-A).')
+para('Indeed, on a cyclic coset we have $B-A=iV$ and $E-A=jV$. Extract the common gcd of $i,j$ into $V$, then reduce the coprime multipliers modulo $h$. If both are zero, use $(1,0)$ and the zero direction. Conversely choose $xα+yβ ≡ 1$ modulo $h$. Then $V=x(B-A)+y(E-A)$ satisfies $αV=B-A$ and $βV=E-A$, as required.')
+para('A triple is therefore forbidden exactly when a listed row vanishes on the vector of first coordinates modulo $u$ and on the vector of second coordinates modulo $v$. Imposing a selection of rows leaves independent systems on these two vectors.')
+sub('Counting solutions over a composite modulus')
+para('We claim that $Δ_{d}(S)$ equals the number of solutions of $Sz ≡ 0$ modulo $d$. Adjoin the rows of $dI$ and take a Bézout combination $(g,w)$ whose first entry is the positive gcd of the augmented first column. Retain the pivot and clear every old first entry by subtracting an integer multiple of it. The integral row span stays the same.')
+para('After clearing, the first coordinate row of $dI$ leaves the tail $-(d/g)w$. Thus each solution $z$ of the tail system satisfies $g ∣ wz$. The omitted variable $x$ must satisfy $gx+wz ≡ 0$ modulo $d$. This gives exactly $g$ choices for $x$, since $g ∣ d$.')
+para('The determinant gcd obeys the same recursion. By multilinearity any common divisor of the maximal minors remains a divisor when each row is an integer combination of the old rows. Apply this in both directions. In the cleared matrix every nonzero maximal minor uses the pivot once. Expanding along the first column gives $g$ times a tail minor up to sign, and every tail minor occurs. Both recursions start at 1 in dimension zero.')
+sub('Inclusion-exclusion')
+para('There are $Δ_{u}(S)Δ_{v}(S)$ ordered lists satisfying all selected rows. Inclusion-exclusion removes all forbidden triples. Taking sublists then gives $C(u,v,k)>0$ exactly when $k ≤ τ^{*}(u,v)$. The counting argument is a special case of the general framework in [6, Theorem 5.4].')
+done()
+page(11,'The prime exponent','8   When does a prime power suffice?')
+para('Let $L$ be the least period, which divides $P(m)$ by page 4. Fix $p^{a} ∥ m$ and $r=m/p^{a}$. For a height $s$ prime to $p$, the product lemma bounds the maximum at height $sp^{b}$ by $p^{a}τ^{*}(r,s)$. Call a level $b$ successful if this bound is attained for all $s ∣ P(r)$. These divisors are prime to $p$ because $P(r)$ uses only primes of $r$.')
+block('AMPLIFICATION CRITERION     /     ONE PRIME AT A TIME',[
+    'v_{p}(L) ≤ b    ⇔    τ(m,sp^{b}) = p^{a} τ^{*}(r,s)   for every   s ∣ P(r).'])
+sub('From a period to equality')
+para('Suppose $M$ is any period and $v_{p}(M) ≤ b$. At level $B_{p}$ the product lemma gives equality. Apply the gcd reduction on page 4 with period $M$ at this height. The resulting height divides $sp^{b}$, so')
+eq('p^{a} τ^{*}(r,s) = τ(m,gcd(sp^{B_{p}},M)) ≤ τ(m,sp^{b}) ≤ p^{a} τ^{*}(r,s).')
+para('This proves success. With $M=L$ it gives the forward implication and shows that each prime can be treated separately.')
+sub('From equality to a period')
+para('Suppose $b$ succeeds. Equality then holds for every $s$ prime to $p$ and every level $j ≥ b$. Indeed put $t=gcd(s,P(r))$. We have $τ^{*}(r,s)=τ^{*}(r,t)$ by Theorem 1 or by the constant list maximum when $r=1$. Now')
+eq('p^{a} τ^{*}(r,t) = τ(m,tp^{b}) ≤ τ(m,sp^{j}) ≤ p^{a} τ^{*}(r,s).')
+para('Truncating the exponent of $p$ in any height to $b$ therefore preserves the answer. Follow this truncation by gcd reduction with $L$. The resulting height divides both the original height $n$ and $M=(L/p^{v_{p}(L)})p^{b}$. By monotonicity we may replace $n$ by $gcd(n,M)$ without changing the answer. Thus $M$ is a period. Since $L ∣ M$, we get $v_{p}(L) ≤ b$.')
+sub('Recording the failed levels')
+para('At a successful level every attainable size $k$ at $(r,s)$ gives an attainable size $p^{a}k$ at $(m,sp^{b})$. Thus $D_{p,b}=0$. At an unsuccessful level choose a failing divisor $s$ and put $k=τ^{*}(r,s)$. The product lemma forces $b<c+ℓ_{p}(k)$ and both count tests in the summand hold. Hence')
+eq('D_{p,b}>0    ⇔    b<v_{p}(L).')
+para('The product lemma gives $v_{p}(L) ≤ B_{p}$. Once we prove $F_{p} ≤ v_{p}(L)$, the sum on page 9 counts precisely the difference between $v_{p}(L)$ and $F_{p}$.')
+done()
+
+page(12,'The lower divisor','9   Counting line directions in layers')
+para('Fix any period $M$. Write $d=p^{a}$ and $b=v_{p}(M)$. Apply the first half of the criterion on page 11 with $s=1$, then transpose the torus and remove the coprime factor $r$ as on page 4. We obtain $2d$ points on $T(d,p^{b})$. At most two points have any given second coordinate, so $b ≥ a$. Write $b=a+h$.')
+sub('A matching point in every required row')
+para('Fix a cap point $A$. For any $t$ modulo $d$, each fiber of $x-t(y-y_{A})$ modulo $d$ is a line of direction $(t,1)$. Thus each residue has exactly two points. For a target $x$, sum over $t$. A point $B$ contributes the number of solutions of $t(y_{B}-y_{A}) ≡ x_{B}-x$ modulo $d$. Hence')
+eq('2d = ∑_{B} g_{B} [g_{B} ∣ x_{B}-x],        g_{B}=gcd(y_{B}-y_{A},d).')
+para('Suppose $x ≡ x_{A}$ modulo $p^{j}$ with $j<a$. Changing the target from $x_{A}$ to $x$ preserves all contributions with $g_{B} ≤ p^{j}$. If no point matched both $x$ and $y_{A}$ modulo $p^{j+1}$, every other contribution at the new target would vanish. The loss of the old contribution of $A$ contradicts the identity.')
+para('Use such a matching point as the new center and repeat for each higher digit. This gives a point in the exact row $x$ while retaining agreement with $y_{A}$ modulo $p^{j+1}$. Thus at least $p^{a-j}-p^{a-j-1}$ points $B$ have $X=x_{B}-x_{A}$ of order $j$ and $Y=y_{B}-y_{A}$ divisible by $p^{j+1}$.')
+sub('How many directions does one layer use?')
+para('Count lines through $A$ with directions $(t,p^{i})$ for $1 ≤ i ≤ h$ and units $t$ modulo $d$, together with $(1,p^{h}t)$ for nonunits $t$ modulo $d$. Each parameter admits at most one other cap point. Every point selected in layer $j$ uses at least $p^{j}$ parameters.')
+para('If $p^{j+h+1} ∣ Y$, solve $tX ≡ Y/p^{h}$ modulo $d$. All $p^{j}$ solutions are nonunits. Taking $X$ steps in direction $(1,p^{h}t)$ reaches $B$. Otherwise put $i=v_{p}(Y)-j$, so $1 ≤ i ≤ h$. Solve $t(Y/p^{i}) ≡ X$ modulo $d$. All $p^{j}$ solutions are units. Taking $Y/p^{i}$ steps in direction $(t,p^{i})$ reaches $B$.')
+para('In both cases the coefficient of $t$ has gcd $p^{j}$ with $d$. Dividing by $p^{j}$ gives one residue for $t$ modulo $p^{a-j}$, and each such residue has $p^{j}$ lifts modulo $d$.')
+para('The layers are disjoint. Each uses at least $d-d/p$ parameters. Comparing the demand with the number available gives')
+eq('a(d-d/p) ≤ h(d-d/p)+d/p.')
+para('Thus $h ≥ a$ for odd $p$ and $h ≥ a-1$ for $p=2$. This gives $b ≥ F_{p}$, proving $m^{2} ∣ 2M$ and completing the proof of Theorem 3.')
+done()
+
+page(13,'Consequences and verification','10   Evaluating the formula')
+para('If the starting exponent $F_{p}$ equals the upper bound $B_{p}$, the sum is empty. This fixes the entire exponent without any determinant calculations.')
+block('TWO FAMILIES WITH NO CORRECTION TERMS',[
+    'L(2^{a}) = 2^{2a-1}     for a ≥ 1,           L(p) = p^{2}     for odd primes p.'])
+para('For width $1024=2^{10}$ the lower divisor and the explicit period are both $2^{19}=524288$. For an odd prime dividing any width exactly once, the exponent is also fixed at 2 whenever $p ≥ 2m/p$.')
+sub('When a correction is needed')
+para('At width $58=2 × 29$, the exponent of 29 is fixed at 2. At 2 we have $F_{2}=1$ and $B_{2}=6$. Theorem 2 gives the exact exponent 5. Thus the levels 1 to 4 fail and the last level succeeds. The row below shows how the four corrections enter the answer.')
+y-=8
+for z in range(5):
+    x=X+z*99
+    c.setFillColor(pale if z<4 else sea)
+    c.roundRect(x,y-38,93,38,3,fill=1,stroke=0)
+    text(x+46.5,y-14,f'Level {z+1}','SansB',10,sea if z<4 else pale,'center')
+    text(x+46.5,y-28,'+1' if z<4 else '0','Bold',11,ink if z<4 else pale,'center')
+y-=48
+eq('E_{2} = 1+4 = 5,          L(58) = 2^{5} × 29^{2} = 26912.')
+para('**Computation.** A direct sum for $C(6,6,6)$ already has $2^{480}$ terms. In Lean, Bézout elimination replaces the gcd of minors, and a recursion avoids storing all subsets at once. The general formula remains exponential in the number of rows. The short evaluations above use theorems to bypass the sums.')
+sub('Formal proof and prior work')
+para('Torus.closed_all_widths proves Theorem 3 for sets of distinct points. Torus.all_widths proves the elimination version and Torus.period_iff_formula_dvd classifies every positive shift. The verification script checks all 39 modules. The main results use only the standard axioms of Lean 4.',11.2,15.4)
+para('Henriksson [4] gives a closely related period, a finite criterion for minimality and a polynomial evaluation method. His general period agrees with $P(m)$ except at $m ≡ 2$ modulo 4, where it is twice as large. Skotnica [5] previously gave binary attainment. The arguments here establish the lower divisor, prove binary minimality and give the determinant expression. We make no priority claim.',11.2,15.4)
+para('**Disclosure.** OpenAI Codex contributed extensively to the mathematical arguments, Lean proofs, checks and writing. Independent mathematical review is invited.',10.6,14.4,gap=5,color=soft)
+rule(X,123,W-X)
+text(X,108,'ADDITIONAL REFERENCES     /     CLICK TO OPEN','SansB',9,sea)
+for i,(ref,url) in enumerate([
+    ('[4]  A. Henriksson, An explicit period and a polynomial formula for no three in line on finite tori. Preprint (2026).','https://zenodo.org/records/24969680'),
+    ('[5]  M. Skotnica, No-three-in-line problem on a torus. Seminar slides (2019), p. 11.', 'https://kam.mff.cuni.cz/~dsemweb/1920/skotnica.slides.pdf#page=11'),
+    ('[6]  Y. Liu, T. N. Tran and M. Yoshinaga, G-Tutte polynomials and abelian Lie group arrangements. IMRN (2021).', 'https://arxiv.org/pdf/1707.04551#page=17')]):
+    yy=94-i*14
+    text(X,yy,ref,'Sans',9.4,soft)
+    c.linkURL(url,(X,yy-2,W-X,yy+9),relative=0)
+done()
+c.save()

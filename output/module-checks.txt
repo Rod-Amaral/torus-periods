@@ -1,0 +1,109 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Checking TorusBase
+Checking TorusCRT
+Checking TorusSets
+Checking TorusDigits
+Checking TorusProduct
+Checking TorusPeriod
+Checking TorusSaturation
+Checking Torus
+'Torus.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.effective_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusLeast
+'Torus.least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusExactArithmetic
+Checking TorusPlaneLine
+Checking TorusPlane
+Checking TorusArc
+Checking TorusSlice
+Checking TorusTangents
+Checking TorusChart
+Checking TorusInterp
+Checking TorusResidual
+Checking TorusExternal
+Checking TorusOverlap
+'Torus.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusRows
+Checking TorusLabels
+Checking TorusTransition
+Checking TorusExact
+'Torus.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.exact_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.exact_set_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width669' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusAmplify
+'Torus.amplification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusRelations
+Checking TorusPivot
+Checking TorusKernel
+'Torus.Pivot.kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusSpan
+Checking TorusMinors
+'Torus.Minors.delta_eq_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusSieve
+Checking TorusCount
+'Torus.Sieve.count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusShear
+'Torus.Shear.match_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusLayers
+Checking TorusDirections
+'Torus.Shear.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusFloor
+'Torus.square_dvd_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusFormula
+'Torus.formula_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusClosed
+'Torus.detFormula_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusAll
+'Torus.period_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.binary_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.odd_prime_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.closed_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.period_iff_formula_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.one_no_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula669' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TorusDigits
+replaying TorusSets
+replaying TorusCRT
+replaying TorusBase
+replaying Torus
+replaying TorusSaturation
+replaying TorusPeriod
+replaying TorusProduct
+replaying TorusPlane
+replaying TorusPlaneLine
+replaying TorusExactArithmetic
+replaying TorusLeast
+replaying TorusChart
+replaying TorusTangents
+replaying TorusSlice
+replaying TorusArc
+replaying TorusOverlap
+replaying TorusExternal
+replaying TorusResidual
+replaying TorusInterp
+replaying TorusExact
+replaying TorusTransition
+replaying TorusLabels
+replaying TorusRows
+replaying TorusKernel
+replaying TorusPivot
+replaying TorusRelations
+replaying TorusAmplify
+replaying TorusCount
+replaying TorusSieve
+replaying TorusMinors
+replaying TorusSpan
+replaying TorusFloor
+replaying TorusDirections
+replaying TorusLayers
+replaying TorusShear
+replaying TorusAll
+replaying TorusClosed
+replaying TorusFormula
+All 39 modules passed.

@@ -1,0 +1,17 @@
+.elan/
+.lake/
+private/
+*.trace
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+.mathlib/
+.proof/
+tmp/
+*.olean
+*.ilean
+__pycache__/
+output/*.zip
