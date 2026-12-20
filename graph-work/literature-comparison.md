@@ -1,5 +1,7 @@
 # What the least-period theorem adds
 
+**Scope of this comparison.** The discussion below follows the arguments through v1.2.0. The [classification at every prime cube](all-prime-cubes.md) and the [mixed-width formula](linear-range.md) are in v1.3.0. The formal proofs establish the stated results. Publication priority for these extensions has not been determined.
+
 The general period construction has a close public predecessor. This comparison concerns the toroidal no-three-in-line problem, where $\tau(m,n)$ counts the largest admissible set of distinct points.
 
 The [all-width proof](all-widths.md) now gives a direction-counting obstruction $m^2\mid 2M$ for **every** period $M$. In particular the binary bound $2^{2a-1}$ is minimal at width $2^a$. It also characterizes each least-period exponent by multiplication of attainable sizes at a complementary width and expresses that criterion using gcds of maximal minors. This provides a formula without cap-number inputs. The earlier finite-table and polynomial methods already gave ways to determine least periods. A speed advantage or publication priority does not follow from the formalization.

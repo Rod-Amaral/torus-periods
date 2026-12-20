@@ -1,0 +1,25 @@
+Profiles { digits: 55, projections: 512, all: 8641, variable: 779, all221: 11 }
+No lift of an all-221 profile. { orientationsChecked: 52 }
+Balanced profiles [ 'AAAAA', 'UUUUU', 'ooooo', 'sssss' ]
+Projected triples [ '11/12/2/22/22', '1/1/122/22/22' ]
+Second digit test leaves only the excluded all-221 profiles.
+Local search { nodes: 10000917, firstCache: 368628, secondCache: 703930 }
+Survivors before orientation and privacy tests {
+  size2: 691,
+  size3: 96,
+  families: {
+    '15,10': 1,
+    '14,11': 5,
+    '14,10,1': 6,
+    '13,12': 10,
+    '13,10,2': 14,
+    '12,12,1': 6,
+    '12,10,3': 16,
+    '11,10,4': 9,
+    '11,8,6': 9,
+    '10,10,5': 20
+  }
+}
+All heavy supports have two common colors. { choices: 16 }
+No mixture of constant and variable branches survives.
+Finite tests passed. See width-125.md for the argument and its verification status.

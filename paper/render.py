@@ -69,11 +69,11 @@ def page(num,head,name=None):
     text(W-X,797,head.upper(),'SansB',9.4,gray,'right')
     rule(X,787,W-X)
     rule(X,51,W-X)
-    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.2.0','Sans',9.5,gray)
-    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.2.0',(X,30,X+342,44),relative=0)
+    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.3.0','Sans',9.5,gray)
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.3.0',(X,30,X+342,44),relative=0)
     text(W-X-64,34,'CC BY 4.0','SansB',9.5,sea,'right')
     c.linkURL('https://creativecommons.org/licenses/by/4.0/',(W-X-112,30,W-X-64,44),relative=0)
-    text(W-X,34,f'{num}   /   21','SansB',10,sea,'right')
+    text(W-X,34,f'{num}   /   26','SansB',10,sea,'right')
     y=765
     if name:
         text(X,y-13,name,'Bold',22)
@@ -118,8 +118,8 @@ for i in range(4):
 y=base+10
 para('At width $4$, the formula gives $P(4)=8$. The construction places two points in each row. Even rows use columns 0 and 1, odd rows use 6 and 7. A third point in any row would already form a line.',11.1,15.4,offset=221)
 y=min(y,base-78)
-para('**Main results.** Pages 2 to 8 treat the upper period and separated primes. Pages 9 to 13 give the finite characterization and binary minimality. Pages 14 to 21 prove $L(p^{2})=p^{5}$ for odd primes and $L(p^{3})=p^{7}$ for primes $p ≥ 7$.',10.9,15.2,color=soft)
-para('**Examples.** For width 58, Theorem 1 gives a period of 53,824 and a cap of 116 points at that height. Theorem 2 gives the least period $2^{5} × 29^{2} = 26,912$. For width $669=3 × 223$, the least period is $3^{6} × 223^{2} = 36,252,441$. Lean checks both examples.',10.9,15.2,color=soft)
+para('**Main results.** Pages 2 to 13 establish periods, the finite characterization and binary minimality. Pages 14 to 21 treat odd prime squares and cubes of primes from seven on. Pages 22 to 26 finish the prime cubes and give a formula for a prime power times a larger prime.',10.9,15.2,color=soft)
+para('**The exception at five.** For odd primes $p$, the least period at width $p^{3}$ is $p^{7}$ except at $p=5$. The least period at width 125 is 390,625. Lean proves that 78,125 fails.',10.9,15.2,color=soft)
 done()
 
 page(2,'Construction','1   A product construction')
@@ -504,6 +504,104 @@ eq('(y-x)(G_{j}(z)-G_{i}(x)) = (J_{i}(y)-J_{i}(x))(j-i).')
 para('Since $j-i=δ_{i}$, cancelling $σ_{i}$ gives exactly the slope forbidden on page 20.')
 sub('Repeat the blocks')
 para('Now apply the recursion on page 18 with $p$ in place of 7. A distinct internal pair of order $j ≥ 2$ uses at most $j+3$ digits in the comparison. These are available since $a ≥ 3$ then implies $⌊5a/2⌋-1 ≥ a+2$. With one label digit the resulting period is $p^{⌊5a/2⌋}$. For $a=3$, Theorem 4 forces $p^{7}$ and proves minimality. At larger exponents the bounds can differ.')
-para('TorusPrimeCubes.lean proves both directions for every shift. For $p=3,5$ the construction above does not apply. At these cube widths the bounds still allow $p^{7}$ or $p^{8}$.',11,15.3,color=soft)
+para('TorusPrimeCubes.lean proves both directions for every shift when $p ≥ 7$. The next three pages treat three and five, completing the classification.',11,15.3,color=soft)
+done()
+
+def reference(link,label):
+    global y
+    text(X,y-7,label,'SansB',10.3,sea)
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods/blob/v1.3.0/'+link,
+              (X,y-12,X+pdfmetrics.stringWidth(label,'SansB',10.3),y+3),relative=0)
+    y-=23
+
+page(22,'Theorem 7    /    Complete classification','19   Least periods at every prime cube')
+block('THEOREM 7     /     VERIFIED IN LEAN 4     /     EVERY PRIME p',[
+    'L(2^{3}) = 2^{5},        L(5^{3}) = 5^{8},',
+    'L(p^{3}) = p^{7}    for   p = 3    or    p ≥ 7.'])
+para('Every period is a positive multiple of the indicated number, and every such multiple works. At two, the binary formula gives 32. Theorem 6 covers all primes from seven on. For three and five, Theorems 1 and 4 leave just two candidates, $p^{7}$ and $p^{8}$.')
+para('For any prime $p$ and $a ≥ 1$, let $e$ be the exponent of $p$ in $L(p^{a})$. Since the least period divides $P(p^{a})$, it is itself a power of $p$. The amplification criterion on page 11 has only the complementary width one to check here. Consequently')
+eq('τ(p^{a},p^{b}) = 2p^{a}     ⇔     b ≥ e.')
+sub('Width 27 reaches the lower bound')
+para('Write $x=u+9k$ with $0 ≤ u < 9$ and $0 ≤ k < 3$. For each $x$ use $t=0,1$ to place two points with vertical coordinates given by this table and formula.')
+y-=4
+c.setFillColor(pale)
+c.roundRect(X,y-43,wide,43,4,fill=1,stroke=0)
+for i,row in enumerate([['u',*range(9)],['f(u)',0,36,18,75,9,57,21,24,3]]):
+    for j,v in enumerate(row):
+        text(X+wide*(j+.5)/10,y-15-i*19,str(v),'SansB' if j==0 else 'Sans',11.3,
+             sea if j==0 else ink,'center')
+y-=55
+eq('y = t + 3f(u) + 729(k^{2} mod 3)      (mod 2187).')
+para('For distinct $u,v$, the order at three of $f(v)-f(u)$ is between that of $v-u$ and two more. For $u<v<w$, put $d=gcd(81,f(v)-f(u),f(w)-f(u))$. The determinant of the two differences from $(u,f(u))$ is nonzero modulo $9d$. Each of $81(v-u)$ and $81(w-u)$ is divisible by $9d$. Thus changing the horizontal lifts by multiples of nine and the vertical lifts by multiples of 81 preserves the determinant modulo $9d$. Lean checks the 36 pairs and 84 triples by reduction.',11.4,16)
+para('For a common label $t$, cancel three vertically. The determinant test handles three different low pairs. With two equal pairs, the internal difference gains at least three powers of three vertically, more than the external difference can gain. If all pairs agree, divide out nine horizontally and $3^{5}$ vertically to obtain a parabola over the field of three elements. With two labels, the difference between labels is a unit and the equal-label pair gains at least one vertical power. Thus the 54 points form a cap. The same code works in successive pairs at all powers of three.',11.4,16)
+reference('TorusFivePrimeCubes.lean','Lean proof   /   Torus.all_prime_cubes_iff')
+done()
+
+page(23,'Theorem 7    /    Width 125','20   The obstruction at five')
+para('A cap with 250 points at height 78,125 would force a highly constrained table. We outline the reduction here and on page 24. The linked proof guide gives the intermediate statements and their complete Lean proofs.')
+sub('The finite test')
+para('Suppose $L(125)=5^{7}$. Select one point above each horizontal coordinate $x$ using the compatible representatives of the digit argument. After translation these points have coordinates $(x,5T(x))$, where $0 ≤ x < 125$ and $0 ≤ T(x) < 5^{6}$. The function preserves congruence modulo 5 and 25.')
+para('For each fixed $x$, take $0 ≤ d ≤ 3$ and $0 ≤ t < 125$. Require $5 ∤ t$ unless $d=3$. At most one other input $u$ can satisfy')
+eq('T(u)-T(x) ≡ 5^{d}t(u-x)     (mod 5^{3+d}).')
+para('Two partners would give a single line through three points. Conversely every such line produces a pair of partners in one of these directions, by taking a difference, dividing out its common horizontal power of five and inverting the remaining unit. A valid table would give a cap with 250 points by taking both vertical translates $5T(x)$ and $1+5T(x)$. Thus the test is exact.')
+sub('Where the table could vary')
+para('Write the inputs and outputs in base five, starting with the least significant digit. Each digit takes a value from zero to four.')
+eq('x = r + 5i + 25k,        T(x) = a + 5F + 25A + 125B + 625C + 3125D.',12.1)
+para('Call $r$ the block, $i$ the row within it and $k$ the position. Initially $a$ depends only on the block and $F$ only on the block and row. The proof in TorusFiveFlat.lean and the subsequent digit lemmas eliminates variation in $a$. A whole block then has constant $F$. Propagating this information forces agreement on at least 21 rows, and finally on all 25. Thus all outputs would agree modulo 25.')
+para('For $A$ the restrictions go the other way. No row is constant. Within a block no value occurs more than 17 times. Count each value in each block. In the plane of pairs $(r,A)$ a line of nonzero slope cannot pass through three distinct blocks with counts of at least eleven, eight and eight, respectively. These conclusions follow by counting the directions still available to the points in each row.')
+reference('graph-work/finite-test.md','Finite criterion   /   Congruences and compatible representatives')
+reference('graph-work/all-prime-cubes.md','Proof guide   /   The reduction to a constant prefix')
+done()
+
+page(24,'Theorem 7    /    Finite check','21   From five rows to a contradiction')
+sub('Compressing the search')
+para('Each row contributes a vector of five frequencies for $A$. Its five positions avoid nonhorizontal triples in the plane of pairs $(k,A)$. Only 55 vectors are possible and five constant rows have already been excluded. The paired-row argument forces a row with at least three copies of a value. Move this row to zero and relabel its repeated value as zero. After scaling, the first two counts are three and two or four and one.')
+para('An inclined line through the rows in the $(i,A)$ plane selects one count per row. If at least three rows contribute, their sum is at most six. Lean checks the remaining possibilities, excluding a partial choice as soon as it violates a necessary bound. TorusFiveDecode.lean proves that this test retains every admissible profile. A separate geometric argument eliminates the exceptional pattern with totals eleven, eight and six.')
+sub('The three alternatives')
+para('In each block two different values can now be chosen with counts at least eleven and eight, respectively. Moreover, at least one of the following must hold.')
+for i,phrase in enumerate([
+    'One chosen value occurs at least three times in each of three rows.',
+    'One chosen value occurs four times in each of two rows.',
+    'Both chosen values occur at least twice in every row.']):
+    text(X+5,y-12,str(i+1),'SansB',11,sea)
+    para(phrase,11.6,16.3,5,offset=24)
+y-=5
+para('The eleven, eight and eight obstruction on page 23 forces the same unordered pair in all five blocks. From either value, the other uses all four nonzero external slopes. Its own value in another block also reserves a direction at the last level.')
+para('For a chosen value, groups of size at least three share a fourth digit, and the fifth digit is fixed within each group. Other large groups require distinct last-level directions. The reserved direction would put at least six points into a projection of capacity five. A triple has at most two free directions, and a quadruple at most one. These restrictions exclude alternatives 1 and 2.')
+para('Under alternative 3, at least one row has three occurrences of the value with total at least eleven. This gives exactly the arrangement forbidden by the heavy-group lemma. Hence no table passes the test. The smaller period fails and the upper period is minimal.')
+eq('L(125) = 5^{8} = 390,625.')
+reference('TorusFiveExact.lean','Lean proof   /   No admissible table and the least-period theorem at width 125')
+done()
+
+page(25,'Theorem 8    /    Coprime factors','22   How prime powers combine')
+block('THEOREM 8     /     VERIFIED IN LEAN 4     /     COPRIME u,v > 1',[
+    'L(u)L(v) ∣ L(uv).'])
+para('Every period $M$ at $uv$ is already a period at $u$. To see this, take a divisor $d$ of $P(u)$. Every prime factor of $d$ divides $u$, so $v$ is coprime to $d$. Removing the redundant cyclic factor at both heights and using the gcd reduction gives')
+eq('τ(u,d) = τ(uv,d) = τ(uv,gcd(d,M)) = τ(u,gcd(d,M)).',12.1)
+para('The finite period test proves the assertion. Interchange $u$ and $v$ and use the fact that their least periods divide powers of coprime integers.')
+sub('The extra factor at a prime')
+para('For $m=rq^{a}$ with $q$ prime, $a ≥ 1$, $r ≥ 1$ and $q ∤ r$, write $L(q^{a})=q^{e}$. Then')
+eq('e ≤ v_{q}(L(m)) ≤ e + ⌈log_{q}(2r)⌉ - 1.')
+para('To prove the upper bound, choose a full cap at height $q^{e}$. Select representatives $(x,Y_{x})$ as on page 14, so that $q^{j} ∣ x-y$ implies $q^{j+1} ∣ Y_{x}-Y_{y}$ for $0 ≤ j ≤ a$. For $h ≥ 0$, place $q^{h+1}$ labeled copies on the local grid of height $q^{e+h}$. The copy with label $i$ consists of')
+eq('(x, i+q^{h}Y_{x}),        0 ≤ i < q^{h+1}.')
+para('Any collinear triple of distinct indices must have three different labels. For three equal labels, divide the lifted vertical differences by $q^{h}$ to contradict the original cap. If two labels agree, let $j$ be the horizontal order of that pair. Its vertical difference is divisible by $q^{h+j+1}$. The other vertical difference has order at most $h$. The two terms in a determinant of lifts have different orders and cannot cancel.')
+para('At most $2r$ labels are needed for a complementary cap. Choose $h=⌈log_{q}(2r)⌉-1$ and assign a different label to each point of that cap. Combine the two coordinates by the Chinese remainder theorem. The only possible local triples now have three distinct complementary points, which cannot lie on one line. The amplification test gives the upper bound. In particular, if $q ≥ 2r$ the exponent is exactly $e$.')
+reference('graph-work/mixed-widths.md','Proof guide   /   Bounds for mixed widths')
+done()
+
+page(26,'Theorem 9    /    Mixed widths','23   A prime power times a larger prime')
+block('THEOREM 9     /     VERIFIED IN LEAN 4     /     PRIMES q,p  AND  a ≥ 1',[
+    'p > 2q^{a},     and either    (q=2, p ≥ 29)    or    p ≥ 20q-4    imply',
+    'L(q^{a}p) = L(q^{a}) q^{⌈log_{q}(p+1)⌉-1}p^{2}.'])
+para('Put $w=q^{a}$ and $L(w)=q^{e}$. The exponent of $p$ is two by page 25. For the other exponent we summarize the proof below. The full argument appears in the linked notes.')
+sub('How many labels fit?')
+para('Use $t ≥ 2$ labels, each $w$ times, on the $w$ by $q^{k}$ grid. Every collinear triple of distinct indices must have three different labels. The construction on page 25 attains the exact threshold')
+eq('k ≥ e + ⌈log_{q} t⌉ - 1.')
+para('Two labels already force $k ≥ e$. If $t ≥ 3$, partition by $x-cy$ modulo $w$ for any integer $c$. Each of the $w$ parts lies on a line and has at most $t$ occurrences, hence exactly one of each label. Two copies of a label with different vertical digits modulo $q$ could be brought together by choosing $c$. Each label therefore has a fixed digit. In each digit group subtract this digit and divide by $q$. The condition persists. At $k=e$ each group contains at most one label. Induction now gives $t ≤ q^{k+1-e}$.')
+sub('Why the relevant number is p + 1')
+para('At height $q^{k}p$, equality in the bound $w(p+1)$ gives an oval of size $p+1$ for each local row in the plane over the field of $p$ elements. The key step proves that all these ovals coincide. Induct on $a$, grouping rows by the first digit. If the group ovals differ, remove just the points common to all of them. At most four points per oval are lost. By averaging the deficits of tilted partitions, the proof forces all remaining occurrences to have the same next vertical digit. Repeating this leaves too many points on a single local line. At two, the original two-group argument applies.',11.4,16)
+para('The common oval supplies exactly $p+1$ labels. The label threshold is therefore necessary and sufficient. The other complementary heights, 1 and $p^{2}$, impose no larger threshold since $p > 2w$. This proves the formula. For instance $L(125 × 251)=5^{11} × 251^{2}=3,076,220,703,125$.')
+para('A short formula for all widths remains open. The finite characterization on page 9 still applies to every width greater than one.',11,15.2,color=soft)
+reference('graph-work/linear-range.md','Proof guide   /   The common oval and the mixed-width formula')
 done()
 c.save()

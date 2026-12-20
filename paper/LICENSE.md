@@ -8,6 +8,8 @@ The original text and diagrams of [Least periods for the toroidal no-three-in-li
 
 The same license covers the companion notes [Odd prime squares](../graph-work/odd-prime-squares.md), [Higher odd powers](../graph-work/higher-odd-powers.md), [Powers of seven](../graph-work/seven-powers.md) and [Prime cubes](../graph-work/prime-cubes.md).
 
+The same terms cover [all prime cubes](../graph-work/all-prime-cubes.md), [width 27](../graph-work/ternary.md), [mixed widths](../graph-work/mixed-widths.md), [the mixed-width formula](../graph-work/linear-range.md), [the slope theorem](../graph-work/digit-slopes.md), [the finite criterion](../graph-work/finite-test.md) and all research notes in [derivations](../graph-work/derivations/).
+
 You may copy and adapt these materials for any purpose, including commercial use. Give appropriate credit, link to the license and indicate changes. See the [full license](https://creativecommons.org/licenses/by/4.0/legalcode.en).
 
 The Lean development, scripts and other software in the repository are under the [MIT license](../LICENSE). The license on the text and diagrams in the paper also applies to their source in the rendering script. Third-party materials and dependencies remain under their own terms.

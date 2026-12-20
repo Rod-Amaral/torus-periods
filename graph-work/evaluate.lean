@@ -1,4 +1,4 @@
-import TorusCubeAll
+import TorusResults
 
 /-! Small executable examples. These are demonstrations, independent of the proofs.
 Use verify.ps1 first to compile the imports, then run verify.ps1 -Examples.
@@ -33,3 +33,17 @@ The full inclusion-exclusion sum is exponential in the number of modular rows. -
 #check Torus.prime_cube_iff
 #check Torus.prime_cube_exponent
 #check Torus.width1331
+
+-- All prime cubes and prime powers times a larger prime.
+#check Torus.all_prime_cubes_iff
+#check Torus.all_prime_cubes_least
+#check Torus.Short.width27_iff
+#check Torus.Five.width125_iff
+#check Torus.Five.not_period
+#check Torus.period_coprime_dvd
+#check Torus.period_sandwich
+#check Torus.Tall.label_capacity
+#check Torus.Linear.period_iff
+#check Torus.Linear.cube_product_iff
+#check Torus.Linear.width31375
+#check Torus.Linear.width78875

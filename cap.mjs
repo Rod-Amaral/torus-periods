@@ -38,34 +38,43 @@ const parts = [...factor(m)].map(({ p, a }) => {
 });
 const P = parts.reduce((prod, part) => prod * part.height, 1n);
 
+// Bounds for the exponent in L(p^a). The two entries agree when it is known here.
+function primary(p, a) {
+  if (p === 2n) return [2n * a - 1n, 2n * a - 1n];
+  if (p === 5n && a === 3n) return [8n, 8n];
+  const lo = a === 1n ? 2n : 2n * a + 1n;
+  const hi = p === 5n ? 3n * a - 1n : 5n * a / 2n;
+  return [lo, hi];
+}
+
+function bounds() {
+  // Torus.Linear.formula gives the exact multiplier in this range.
+  if (parts.length === 2 && parts[1].a === 1n) {
+    const [{ p: q, a, width }, { p }] = parts;
+    if (p > 2n * width && ((q === 2n && p >= 29n) || p >= 20n * q - 4n)) {
+      const multiplier = q ** (ceilLog(q, p + 1n) - 1n) * p ** 2n;
+      return primary(q, a).map(e => q ** e * multiplier);
+    }
+  }
+  // Torus.period_sandwich bounds the extra factors in a general product.
+  let lower = 1n, upper = 1n;
+  for (const { p, a, width } of parts) {
+    const [lo, hi] = primary(p, a);
+    lower *= p ** lo;
+    upper *= p ** (hi + ceilLog(p, 2n * m / width) - 1n);
+  }
+  return [lower, upper];
+}
+
 function report() {
   console.log(`P(${m}) = ${P} = ${parts.map(({ p, b }) => `${p}^${b}`).join(" * ")}`);
   console.log(`--csv produces ${2n * m} points on the ${m} x ${P} torus.`);
-  const repeated = parts.reduce((prod, { p, a }) => p > 2n && a >= 2n ? prod * p : prod, 1n);
-  const floor = m * m * repeated / (m % 2n === 0n ? 2n : 1n);
-  // Each application of block_clip changes only the factor at p.
-  let upper = P;
-  for (const { p, a, width, height } of parts) {
-    if (p < 7n || a < 3n) continue;
-    const exponent = ceilLog(p, 2n * m / width) + 5n * a / 2n - 1n;
-    upper = upper / height * p ** exponent;
-  }
-  if (upper < P) {
-    console.log(`Shorter period from the two-digit construction = ${upper}.`);
-  }
-  if (upper === floor) {
+  const [lower, upper] = bounds();
+  if (lower === upper) {
     console.log(`Least period = ${upper} (the proved bounds coincide).`);
     return;
   }
-  if (parts.length === 2 && parts.every(({ a }) => a === 1n)) {
-    const [q, p] = parts.map(part => part.p);
-    if (q === 2n ? p >= 29n : p > 8n * q ** 3n) {
-      const e = ceilLog(q, p + 1n) + (q === 2n ? 0n : 1n);
-      console.log(`Least period = ${q ** e * p ** 2n} = ${q}^${e} * ${p}^2`);
-      return;
-    }
-  }
-  console.log(`Proved divisibilities: ${floor} | least period | ${upper}`);
+  console.log(`Proved divisibilities: ${lower} | least period | ${upper}`);
   console.log("The general determinant sum is omitted here due to cost. See graph-work/all-widths.md.");
 }
 

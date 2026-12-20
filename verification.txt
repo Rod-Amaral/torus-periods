@@ -1,177 +1,58 @@
 Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-Checking TorusBase
-Checking TorusCRT
-Checking TorusDigits
-Checking TorusLabels
-Checking TorusPeriod
-Checking TorusPlaneLine
-Checking TorusProduct
-Checking TorusRelations
-Checking TorusSaturation
-Checking TorusSets
-Checking Torus
-'Torus.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.effective_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusArc
-Checking TorusChart
-Checking TorusInterp
-Checking TorusLeast
-'Torus.least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusPivot
-Checking TorusPlane
-Checking TorusResidual
-Checking TorusSlice
-Checking TorusTangents
-Checking TorusAmplify
-'Torus.amplification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusExactArithmetic
-Checking TorusExternal
-Checking TorusKernel
-'Torus.Pivot.kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusOverlap
-'Torus.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusRows
-Checking TorusShear
-'Torus.Shear.match_row' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusSieve
-Checking TorusSpan
-Checking TorusTransition
-Checking TorusCount
-'Torus.Sieve.count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusExact
-'Torus.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.exact_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.exact_set_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.width58' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.width669' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusLayers
-Checking TorusMinors
-'Torus.Minors.delta_eq_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusDirections
-'Torus.Shear.price' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusFloor
-'Torus.square_dvd_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusFormula
-'Torus.formula_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusClosed
-'Torus.detFormula_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusAll
-'Torus.period_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.binary_least' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.odd_prime_least' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Torus periods v1.3.0
+
+Lean elaboration passed for all 345 modules in the import closure of TorusResults.
+The project was compiled in batches using -DwarningAsError=true.
+The source files match the compiled inputs. See output/module-checks.txt for the per-module record.
+
+Axiom audit: 438 distinct declarations with reported dependencies.
+Only propext, Classical.choice and Quot.sound appeared.
+
+Entry point: TorusResults.lean
+
+def Torus.cubeExponent : ℕ → ℕ :=
+fun p => if p = 2 then 5 else if p = 5 then 8 else 7
+def Torus.Linear.Range : ℕ → ℕ → Prop :=
+fun q p => q = 2 ∧ 29 ≤ p ∨ 20 * q - 4 ≤ p
+Torus.closed_all_widths (m : ℕ) (hm : 1 < m) :
+  IsLeast {M | Torus.SetPeriod m M} (Torus.detFormula m) ∧ ∀ (M : ℕ), Torus.SetPeriod m M → Torus.detFormula m ∣ M
+Torus.all_prime_cubes_iff {p M : ℕ} (hp : Nat.Prime p) :
+  Torus.SetPeriod (p ^ 3) M ↔ 0 < M ∧ p ^ Torus.cubeExponent p ∣ M
+Torus.all_prime_cubes_least {p : ℕ} (hp : Nat.Prime p) :
+  IsLeast {M | Torus.SetPeriod (p ^ 3) M} (p ^ Torus.cubeExponent p)
+Torus.Short.width27_iff {M : ℕ} : Torus.SetPeriod 27 M ↔ 0 < M ∧ 2187 ∣ M
+Torus.Five.width125_iff {M : ℕ} : Torus.SetPeriod 125 M ↔ 0 < M ∧ 390625 ∣ M
+Torus.Five.not_period : ¬Torus.SetPeriod (5 ^ 3) (5 ^ 7)
+Torus.period_coprime_dvd {u v : ℕ} (hu : 1 < u) (hv : 1 < v) (co : u.Coprime v) :
+  Torus.exactFormula u * Torus.exactFormula v ∣ Torus.exactFormula (u * v)
+Torus.period_sandwich {m : ℕ} (hm : 1 < m) :
+  Torus.primaryPeriods m ∣ Torus.exactFormula m ∧
+    Torus.exactFormula m ∣ Torus.primaryPeriods m * Torus.interactionBound m
+Torus.Tall.label_capacity {q a k t : ℕ} (hq : Nat.Prime q) (ha : 0 < a) (ht : 2 ≤ t) :
+  (∃ f, Torus.Tall.Separate (q ^ a) (q ^ k) f) ↔ (Torus.exactFormula (q ^ a)).factorization q + (Nat.clog q t - 1) ≤ k
+Torus.Linear.period_iff {q a p : ℕ} (hq : Nat.Prime q) (ha : 0 < a) (hp : Nat.Prime p) (range : Torus.Linear.Range q p)
+  (large : 2 * q ^ a < p) (M : ℕ) :
+  Torus.SetPeriod (q ^ a * p) M ↔ 0 < M ∧ Torus.exactFormula (q ^ a) * q ^ (Nat.clog q (p + 1) - 1) * p ^ 2 ∣ M
+Torus.Linear.cube_product_iff {q p M : ℕ} (hq : Nat.Prime q) (hp : Nat.Prime p) (large : 2 * q ^ 3 < p)
+  (tiny : q = 2 → 29 ≤ p) :
+  Torus.SetPeriod (q ^ 3 * p) M ↔ 0 < M ∧ q ^ (Torus.cubeExponent q + (Nat.clog q (p + 1) - 1)) * p ^ 2 ∣ M
+Torus.Linear.width31375 : Torus.exactFormula 31375 = 3076220703125
+Torus.Linear.width78875 : Torus.exactFormula 78875 = 97207275390625
 'Torus.closed_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.period_iff_formula_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.one_no_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.formula_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.formula58' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.formula669' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusSqGraph
-Checking TorusSqCount
-Checking TorusSqLines
-'Torus.Square.no_full' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusSquares
-'Torus.square_factor_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.formula_odd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.odd_square_least' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.odd_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.width9' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.width25' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.width49' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusSqFactors
-'Torus.stronger_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.square_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusSevenBlock
-'Torus.Seven.triples' depends on axioms: [propext]
-Checking TorusSevenLift
-Checking TorusSevenGraph
-'Torus.Seven.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.Seven.product' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusSeven
-'Torus.seven_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.seven_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.seven_shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.width343_options' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusTreeField
-'Torus.Tree.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusTreePlane
-'Torus.Tree.crowded' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusTreeDigits
-Checking TorusTreeWeight
-Checking TorusTreeUnit
-'Torus.Tree.below_active' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusTreeParent
-'Torus.Tree.first_active' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusTreeRays
-'Torus.Tree.load_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusTreeBudget
-'Torus.Tree.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusTreeDescent
-'Torus.Tree.no_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusTreeSelect
-'Torus.Tree.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusOddPowers
-'Torus.odd_power_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.odd_power_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.formula343' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.width343' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.width343_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusSupplement
-Torus.odd_square_iff {p M : ℕ} (hp : Nat.Prime p) (ho : 2 < p) : Torus.SetPeriod (p ^ 2) M ↔ 0 < M ∧ p ^ 5 ∣ M
-Torus.stronger_divisor {m M : ℕ} (hm : 1 < m) (h : Torus.SetPeriod m M) : m ^ 2 * ∏ p ∈ Torus.doublePrimes m, p ∣ 2 * M
-Torus.square_exponent {m p : ℕ} (hm : 1 < m) (hp : Nat.Prime p) (ho : 2 < p) (he : m.factorization p = 2)
-  (big : 2 * (m / p ^ m.factorization p) ≤ p) : (Torus.exactFormula m).factorization p = 5
-Torus.seven_clip {r a L : ℕ} (hr : 0 < r) (ha : 0 < a) (co : r.Coprime 7) (hL : Torus.SetPeriod (r * 7 ^ a) L) :
-  Torus.SetPeriod (r * 7 ^ a) (L / 7 ^ L.factorization 7 * 7 ^ (Nat.clog 7 (2 * r) + Torus.Seven.need a))
-Torus.seven_period (a : ℕ) (ha : 0 < a) : Torus.SetPeriod (7 ^ a) (7 ^ (5 * a / 2))
-Torus.seven_shorter (a : ℕ) (ha : 3 ≤ a) : 7 ^ (5 * a / 2) < Torus.period (7 ^ a)
-Torus.odd_power_dvd {m M p : ℕ} (hm : 1 < m) (hp : Nat.Prime p) (ho : 2 < p) (ha : 2 ≤ m.factorization p)
-  (h : Torus.SetPeriod m M) : p ^ (2 * m.factorization p + 1) ∣ M
-Torus.odd_power_divisor {m M : ℕ} (hm : 1 < m) (h : Torus.SetPeriod m M) :
-  m ^ 2 * ∏ p ∈ Torus.repeatedOddPrimes m, p ∣ 2 * M
-Torus.width343 : IsLeast {M | Torus.SetPeriod 343 M} 823543
-Torus.width343_iff {M : ℕ} : Torus.SetPeriod 343 M ↔ 0 < M ∧ 823543 ∣ M
-Checking TorusCubeField
-Checking TorusCubeHoles
-Checking TorusCubeConic
-Checking TorusCubeArc
-Checking TorusCubeDesign
-'Torus.Cube.design' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusCubeDigits
-Checking TorusCubeHead
-Checking TorusCubeBlock
-'Torus.Cube.Design.block' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusCubeCode
-Checking TorusCubeLift
-Checking TorusCubeGraph
-'Torus.Cube.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.Cube.product' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusPrimeCubes
-'Torus.block_amplifies' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.block_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.block_period' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.block_shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.prime_cube_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.formula_prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.prime_cube_least' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.prime_cube_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Torus.width1331' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TorusCubeAll
-Torus.block_amplifies {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) {r a : ℕ} (hr : 0 < r) (ha : 0 < a) (co : r.Coprime p) :
-  Torus.Amplifies r p a (Nat.clog p (2 * r) + Torus.Cube.need a)
-Torus.block_clip {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) {r a L : ℕ} (hr : 0 < r) (ha : 0 < a) (co : r.Coprime p)
-  (hL : Torus.SetPeriod (r * p ^ a) L) :
-  Torus.SetPeriod (r * p ^ a) (L / p ^ L.factorization p * p ^ (Nat.clog p (2 * r) + Torus.Cube.need a))
-Torus.block_period {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) (a : ℕ) (ha : 0 < a) :
-  Torus.SetPeriod (p ^ a) (p ^ (5 * a / 2))
-Torus.block_shorter {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) (a : ℕ) (ha : 3 ≤ a) :
-  p ^ (5 * a / 2) < Torus.period (p ^ a)
-Torus.prime_cube_exponent {p m : ℕ} (hm : 1 < m) (hp : Nat.Prime p) (ho : 7 ≤ p) (he : m.factorization p = 3)
-  (big : 2 * (m / p ^ m.factorization p) ≤ p) : (Torus.exactFormula m).factorization p = 7
-Torus.formula_prime_cube {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) : Torus.exactFormula (p ^ 3) = p ^ 7
-Torus.prime_cube_least {p : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) : IsLeast {M | Torus.SetPeriod (p ^ 3) M} (p ^ 7)
-Torus.prime_cube_iff {p M : ℕ} (hp : Nat.Prime p) (ho : 7 ≤ p) : Torus.SetPeriod (p ^ 3) M ↔ 0 < M ∧ p ^ 7 ∣ M
-Torus.width1331 : IsLeast {M | Torus.SetPeriod 1331 M} 19487171
-replaying TorusCubeAll with --fresh
-All 73 modules passed.
+'Torus.all_prime_cubes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.all_prime_cubes_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Short.width27_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Five.width125_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Five.not_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.period_coprime_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.period_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Tall.label_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Linear.period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Linear.cube_product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Linear.width31375' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Linear.width78875' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker --fresh -v TorusResults
+replaying TorusResults with --fresh
+Kernel replay finished with exit code 0.

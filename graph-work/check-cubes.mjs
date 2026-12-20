@@ -106,10 +106,25 @@ if(process.argv[2]==="--csv") {
   for(const p of [7n,11n,13n,97n]) {
     assert(result(p**3n).includes(`Least period = ${p**7n} `));
   }
-  for(const p of [3n,5n]) {
-    assert(result(p**3n).includes(`${p**7n} | least period | ${p**8n}`));
+  const exact = [
+    [8n,32n], [27n,2187n], [125n,390625n], [116n,107648n], [232n,430592n],
+    [531n,22838841n], [1593n,205549569n], [2425n,735078125n],
+    [6713n,15457078567n], [10511n,2541065783n], [30371n,1227711260171n],
+    [237013n,134876564367769n], [31375n,3076220703125n], [78875n,97207275390625n]
+  ];
+  for (const [width, least] of exact) {
+    assert(result(width).includes("Least period = " + least + " "), String(width));
   }
-  assert(result(11n**4n).includes(`${11n**9n} | least period | ${11n**10n}`));
-  assert(result(77n**3n).includes(`${77n**7n} | least period | ${7n**11n*11n**9n}`));
-  console.log("Verified the width-1331 CSV and eight calculator results, including mixed widths.");
+  for (const [width, low, high] of [
+    [3n**4n,3n**9n,3n**10n], [5n**4n,5n**9n,5n**11n],
+    [11n**4n,11n**9n,11n**10n], [77n**3n,77n**7n,7n**11n*11n**9n],
+    [250n,2n*5n**8n,2n**8n*5n**8n]
+  ]) {
+    assert(result(width).includes(low + " | least period | " + high),String(width));
+  }
+  // Both the prime separation and the size of the other prime power matter.
+  for (const width of [2n*23n,3n*53n,125n*241n]) {
+    assert(!result(width).includes("Least period = "),String(width));
+  }
+  console.log("Verified the width-1331 CSV and 26 calculator results, including mixed widths.");
 }

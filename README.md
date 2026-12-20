@@ -4,11 +4,22 @@
 
 The publisher chose “GPT 6.3 Astra” as a pen name for OpenAI Codex, which developed the arguments, Lean proofs, tests and manuscript. The pen name does not certify a model version.
 
-[Research note (PDF)](output/pdf/Torus-periods.pdf) · [Prime cubes](TorusPrimeCubes.lean) · [Lower bound](TorusOddPowers.lean) · [All widths](TorusAll.lean) · [Full formula](graph-work/all-widths.md) · [Verification](#verify-the-proof) · [Related work](graph-work/literature-comparison.md)
+[Research note (PDF)](output/pdf/Torus-periods.pdf) · [Prime cubes](graph-work/all-prime-cubes.md) · [Mixed widths](graph-work/linear-range.md) · [Lower bound](TorusOddPowers.lean) · [All widths](TorusAll.lean) · [Finite characterization](graph-work/all-widths.md) · [Verification](#verify-the-proof) · [Related work](graph-work/literature-comparison.md)
 
 Take a grid with wraparound edges. Place as many distinct points as possible without putting three on the image of one integer lattice line. With the width fixed, the maximum repeats as the height grows. **How short can the repeat interval be?**
 
-At width **1,331** the maximum repeats every **19,487,171** heights. No smaller shift works. This is one case of a general theorem. **For every prime $p\ge7$, the least period at width $p^3$ is $p^7$.** At the square of any odd prime $p$, the least period is $p^5$. The [prime-cube proof](graph-work/prime-cubes.md) uses two conics over a finite field and a count of the available line directions.
+**At width 125 the answer is 390,625.** The shorter candidate 78,125 fails. This settles the last case in the [classification of prime cubes](graph-work/all-prime-cubes.md). Writing $L(m)$ for the least period at width $m$, for every prime $p$ we have
+
+$$
+L(p^3)=
+\begin{cases}
+2^5 & p=2,\\
+5^8 & p=5,\\
+p^7 & p=3\text{ or }p\ge7.
+\end{cases}
+$$
+
+The [Lean theorem](TorusFivePrimeCubes.lean) characterizes every period as a positive multiple of this value. The exception at five matters even for [some widths with two prime factors](graph-work/linear-range.md). For example, $L(125\cdot251)=3{,}076{,}220{,}703{,}125$.
 
 For every width $m>1$, every positive period $M$ satisfies
 
@@ -44,7 +55,8 @@ The geometric lower divisor follows by counting how many line directions are req
 | $2^a$, $a\ge1$ | $2^{2a-1}$ | $L(1024)=524288$ |
 | Odd prime $p$ · [Misiak et al., Theorem 1.2](https://arxiv.org/pdf/1406.6713#page=2) | $p^2$ | $L(13)=169$ |
 | [Odd prime square](graph-work/odd-prime-squares.md) $p^2$ | $p^5$ | $L(9)=243$, $L(25)=3125$, $L(49)=16807$ |
-| [Prime cube](graph-work/prime-cubes.md) $p^3$, $p\ge7$ | $p^7$ | $L(343)=823543$, $L(1331)=19487171$ |
+| [Prime cube](graph-work/all-prime-cubes.md) $p^3$, $p=3$ or $p\ge7$ | $p^7$ | $L(27)=2187$, $L(343)=823543$, $L(1331)=19487171$ |
+| [Exceptional odd cube](TorusFiveExact.lean) $5^3$ | $5^8$ | $L(125)=390625$ |
 
 The odd-prime case follows directly from [Misiak et al. (2016), Theorem 1.2(1) and (3)](https://arxiv.org/pdf/1406.6713#page=2). At width $p$ the maximum is $2$ when $p\nmid n$, $p+1$ when $p\mid n$ but $p^2\nmid n$, and $2p$ when $p^2\mid n$. Thus $p^2$ is a period. Any period must take height $p^2$ to another height with maximum $2p$, so it must be divisible by $p^2$.
 
@@ -52,13 +64,34 @@ More generally, an odd prime dividing $m$ exactly once, with $p\ge 2m/p$, contri
 
 ### Why the prime-cube formula is exact
 
-At width $p^3$ the lower divisor forces every period to contain $p^7$ as a factor. To prove that $p^7$ itself works, the [construction](graph-work/prime-cubes.md) encodes two horizontal digits at once. It splits a field of $p$ digits into two classes and takes one point above each digit on a suitable conic. Three missing slopes keep points from different columns from forming a line. The proof works for every prime $p\ge7$. [Torus.prime_cube_iff](TorusPrimeCubes.lean) proves that the periods are precisely the positive multiples of $p^7$.
+For every odd prime $p$, the lower divisor forces every period at width $p^3$ to contain $p^7$ as a factor. Three arguments settle the odd cases.
 
-The [49-entry table](TorusSevenBlock.lean) from [v1.1.0](https://github.com/Rod-Amaral/torus-periods/releases/tag/v1.1.0) gives a separate [proof at width 343](graph-work/seven-powers.md). The general argument does not depend on enumerating tables. At widths $27=3^3$ and $125=5^3$, the short formulas here still leave two candidates, $p^7$ and $p^8$.
+* **At three**, a [nine-entry table](graph-work/ternary.md) gives a configuration of 54 points at height 2,187. This attains the lower bound.
+* **At five**, the bounds initially leave just $5^7$ and $5^8$. The [finite criterion](graph-work/finite-test.md) would require a table of 125 entries for the smaller value to work. Lean proves [no such table exists](TorusFiveExact.lean). The [proof guide](graph-work/all-prime-cubes.md) explains the reduction to five rows of digit counts. It links to earlier notes, marked as research history, which record intermediate stages of the proof.
+* **At seven and above**, a [construction with conics](graph-work/prime-cubes.md) encodes two horizontal digits at once. Three missing slopes keep points from different columns from forming a line. [Torus.prime_cube_iff](TorusPrimeCubes.lean) proves that the periods are precisely the positive multiples of $p^7$. At seven a separate [49-entry code](graph-work/seven-powers.md) also works.
 
-For every prime $p\ge7$ and $a\ge1$, the construction gives a period of $p^{\lfloor5a/2\rfloor}$ at width $p^a$. This improves $P(p^a)=p^{3a-1}$ for every $a\ge3$. At larger exponents the upper and lower bounds can differ. At a mixed width $rp^3$, if $2r\le p$ and $p\ge7$, the exact exponent of $p$ in the least period is seven.
+For $p=3$ or $p\ge7$ and $a\ge1$, the constructions give a period of $p^{\lfloor5a/2\rfloor}$ at width $p^a$. At exponents greater than three, minimality is open in general.
 
-### Exact least periods for two-prime widths
+### How prime powers combine
+
+For coprime $u,v>1$, [every period at width $uv$](TorusCoprimePeriods.lean) is divisible by $L(u)L(v)$. The [mixed-width bounds](graph-work/mixed-widths.md) also control the largest possible extra factor at each prime.
+
+For primes $q,p$ and $a\ge1$, assume $p>2q^a$ and either $q=2$ with $p\ge29$, or $p\ge20q-4$. The [mixed-width formula](TorusLinearPrime.lean) is
+
+$$
+L(q^a p)=L(q^a)\,q^{\lceil\log_q(p+1)\rceil-1}p^2.
+$$
+
+This reduces the problem to one prime power. At $a=3$, [the resulting formula](TorusFiveCubeProduct.lean) applies for every $p>2q^3$ when $q$ is odd. For $q=2$ it applies from $p=29$. The [geometric argument](graph-work/linear-range.md) uses how many points two different ovals can share.
+
+| Width | Factors | Least period |
+| ---: | --- | ---: |
+| 531 | $3^2\cdot59$ | 22,838,841 |
+| 1,593 | $3^3\cdot59$ | 205,549,569 |
+| 31,375 | $5^3\cdot251$ | 3,076,220,703,125 |
+| 78,875 | $5^3\cdot631$ | 97,207,275,390,625 |
+
+### The original two-prime argument
 
 For primes $q<p$, assume either $q=2$ and $p\ge29$, or $q$ is odd and $p>8q^3$.
 The **least positive period** of $n\mapsto\tau(qp,n)$ is
@@ -104,13 +137,13 @@ Install [Elan](https://lean-lang.org/install/) and Git. The toolchain file pins 
 ```sh
 git clone https://github.com/Rod-Amaral/torus-periods.git
 cd torus-periods
-lake exe cache get TorusCubeAll
+lake exe cache get TorusResults
 lake build
-lake env leanchecker --fresh -v TorusCubeAll
+lake env leanchecker --fresh -v TorusResults
 lake env lean -DwarningAsError=true graph-work/evaluate.lean
 ```
 
-The proof files use Lean's traditional import conventions. The build treats Lean warnings as errors. The fresh checker replays the dependency closure of [TorusCubeAll](TorusCubeAll.lean) with Lean's kernel. The last command prints the theorem statements and [small examples](output/lean-examples.txt). The [recorded verification](verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for the main results.
+The proof files use Lean's traditional import conventions. The build treats Lean warnings as errors. The fresh checker replays all 345 Lean modules in the dependency closure of [TorusResults](TorusResults.lean) with Lean's kernel. The last command prints the theorem statements and [small examples](output/lean-examples.txt). The [recorded verification](verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for the main results.
 
 <details>
 <summary>Alternative Windows setup and script</summary>
@@ -129,7 +162,7 @@ In the cloned repository run
 .\verify.ps1 -Fresh -Examples
 ```
 
-This separate build path uses `.mathlib` and `.proof`. The setup can initialize WinGet's Elan installer locally. After setup, `.\verify.ps1` recompiles and [replays each of the 73 modules](output/module-checks.txt) against its imports. The `-Fresh` option builds separately and checks the full dependency closure.
+This separate build path uses `.mathlib` and `.proof`. The setup can initialize WinGet's Elan installer locally. After setup, `.\verify.ps1` recompiles and replays each of the 345 modules against its imports. The `-Fresh` option builds separately and checks the full dependency closure. The [module audit](output/module-checks.txt) lists the source hashes and axiom reports.
 
 </details>
 
@@ -138,7 +171,10 @@ This separate build path uses `.mathlib` and `.proof`. The setup can initialize 
 
 | Start here | Content |
 | --- | --- |
-| [TorusPrimeCubes.lean](TorusPrimeCubes.lean), [TorusCubeGraph.lean](TorusCubeGraph.lean) | Least periods at prime cubes and shorter periods at higher powers |
+| [TorusResults.lean](TorusResults.lean) | Main theorem statements and axiom checks for this release |
+| [TorusFivePrimeCubes.lean](TorusFivePrimeCubes.lean), [TorusFiveExact.lean](TorusFiveExact.lean), [TorusShortCubes.lean](TorusShortCubes.lean) | Complete classification, obstruction at width 125 and construction at width 27 |
+| [TorusLinearPrime.lean](TorusLinearPrime.lean), [TorusFiveCubeProduct.lean](TorusFiveCubeProduct.lean) | Mixed widths in the linear range and the cube-product formula |
+| [TorusPrimeCubes.lean](TorusPrimeCubes.lean), [TorusCubeGraph.lean](TorusCubeGraph.lean) | Prime cubes at primes from seven on and shorter periods at higher powers |
 | [TorusCubeArc.lean](TorusCubeArc.lean), [TorusCubeConic.lean](TorusCubeConic.lean), [TorusCubeHoles.lean](TorusCubeHoles.lean) | Selection on a conic, the triangle identity and missing slopes |
 | [TorusCubeDesign.lean](TorusCubeDesign.lean), [TorusCubeBlock.lean](TorusCubeBlock.lean), [TorusCubeLift.lean](TorusCubeLift.lean) | The two-digit encoding and its iteration |
 | [TorusOddPowers.lean](TorusOddPowers.lean), [TorusTreeSelect.lean](TorusTreeSelect.lean) | Extra odd-prime factors, descent and exact width 343 |
@@ -167,7 +203,7 @@ The formal `Line` predicate permits arbitrary integer directions. A cyclic coset
 
 ## Concrete configurations
 
-The Node.js calculator reports the exact result for the short formulas above and proved bounds otherwise. The CSV option always constructs points at height $P(m)$. No npm packages are required.
+The Node.js calculator reports the exact period when the prime-power bounds and mixed-width formulas determine it. Otherwise it reports proved divisibility bounds. The CSV option always constructs points at height $P(m)$. No npm packages are required.
 
 ```powershell
 node cap.mjs 58
@@ -178,7 +214,14 @@ node cap.mjs 343
 node graph-work/check-343.mjs
 node cap.mjs 1331
 node graph-work/check-cubes.mjs
+node cap.mjs 27
+node cap.mjs 125
+node cap.mjs 31375
+node graph-work/check-27.mjs
+node graph-work/check-projections.mjs
 ```
+
+The [width-27 sample](output/width27.csv) has **54 points**. The [checker](graph-work/check-27.mjs) tests all 108 maximal line directions. The original [width-125 computer search](graph-work/derivations/width-125.md) can be run separately with `node graph-work/check-125.mjs`. Lean does not rely on that program or its output.
 
 The [width-1331 sample](output/width1331.csv) contains **2,662 points** at the least height 19,487,171. The [prime-cube checker](graph-work/check-cubes.mjs) verifies every direction for this example and two others. It also checks the two conic arcs and missing slopes at every prime from 7 to 97. See [the recorded checks](output/cube-examples.txt). Run `node graph-work/check-cubes.mjs --csv 11` to reproduce the sample.
 
