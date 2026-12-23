@@ -1,0 +1,166 @@
+Supplementary numerical checks on the review draft
+Node.js v24.24.0 and Python 3.14.10
+All commands below exited with status 0. No result here is a proof of a general theorem.
+
+node graph-work/check-125.mjs
+Profiles { digits: 55, projections: 512, all: 8641, variable: 779, all221: 11 }
+No lift of an all-221 profile. { orientationsChecked: 52 }
+Balanced profiles [ 'AAAAA', 'UUUUU', 'ooooo', 'sssss' ]
+Projected triples [ '11/12/2/22/22', '1/1/122/22/22' ]
+Second digit test leaves only the excluded all-221 profiles.
+Local search { nodes: 10000917, firstCache: 368628, secondCache: 703930 }
+Survivors before orientation and privacy tests {
+  size2: 691,
+  size3: 96,
+  families: {
+    '15,10': 1,
+    '14,11': 5,
+    '14,10,1': 6,
+    '13,12': 10,
+    '13,10,2': 14,
+    '12,12,1': 6,
+    '12,10,3': 16,
+    '11,10,4': 9,
+    '11,8,6': 9,
+    '10,10,5': 20
+  }
+}
+All heavy supports have two common colors. { choices: 16 }
+No mixture of constant and variable branches survives.
+Finite tests passed. See width-125.md for the argument and its verification status.
+
+node graph-work/check-27.mjs
+Verified 36 pair tests, 84 triple tests and 54 points in 108 directions.
+
+node graph-work/check-343.mjs
+Matched all 49 Lean table entries and six calculator results.
+Checked 686 points on 343 x 823543 against 1568 directions.
+
+node graph-work/check-cubes.mjs
+Checked the two conic arcs and forbidden slopes for all 22 primes from 7 to 97.
+p=7: 686 points on 343 x 823543, checked 1568 directions.
+p=11: 2662 points on 1331 x 19487171, checked 6292 directions.
+p=13: 4394 points on 2197 x 62748517, checked 10478 directions.
+Verified the width-1331 CSV and 26 calculator results, including mixed widths.
+
+node graph-work/check-minors.mjs
+C(1,1,0) = 1
+C(1,1,1) = 1
+C(1,1,2) = 1
+C(1,1,3) = 0
+C(1,1,4) = 0
+C(1,2,0) = 1
+C(1,2,1) = 2
+C(1,2,2) = 4
+C(1,2,3) = 0
+C(1,2,4) = 0
+C(2,1,0) = 1
+C(2,1,1) = 2
+C(2,1,2) = 4
+C(2,1,3) = 0
+C(2,1,4) = 0
+C(1,3,0) = 1
+C(1,3,1) = 3
+C(1,3,2) = 9
+C(1,3,3) = 0
+C(2,2,0) = 1
+C(2,2,1) = 4
+C(2,2,2) = 16
+C(2,2,3) = 24
+C(2,2,4) = 24
+C(3,3,0) = 1
+C(3,3,1) = 9
+C(3,3,2) = 81
+C(3,3,3) = 432
+C(2,4,0) = 1
+C(2,4,1) = 8
+C(2,4,2) = 64
+C(2,4,3) = 240
+C(4,2,0) = 1
+C(4,2,1) = 8
+C(4,2,2) = 64
+C(4,2,3) = 240
+C(4,4,0) = 1
+C(4,4,1) = 16
+C(4,4,2) = 256
+C(4,4,3) = 2784
+Passed 40 determinant counts against direct cyclic-coset enumeration.
+
+node graph-work/check-periods.mjs
+50 known least periods matched.
+Widths 625 and 729 were reported as bounds.
+
+node graph-work/check-projections.mjs
+Checked all 7776 profiles. Both methods accept 512. No differences.
+
+node graph-work/check.mjs
+Collinearity test agreed with direct subgroup enumeration for 148225 pairs.
+Verified 4 points on 2 x 2
+Verified 6 points on 3 x 9
+Verified 8 points on 4 x 8
+Verified 10 points on 5 x 25
+Verified 12 points on 6 x 216
+Verified 14 points on 7 x 49
+Verified 16 points on 8 x 32
+Verified 18 points on 9 x 243
+Verified 20 points on 10 x 400
+Verified 22 points on 11 x 121
+Verified 24 points on 12 x 864
+Verified 26 points on 13 x 169
+Verified 28 points on 14 x 784
+Verified 30 points on 15 x 10125
+Verified 32 points on 16 x 128
+Verified 34 points on 17 x 289
+Verified 36 points on 18 x 23328
+Verified 38 points on 19 x 361
+Verified 40 points on 20 x 8000
+Verified 42 points on 21 x 3969
+Verified 44 points on 22 x 3872
+Verified 46 points on 23 x 529
+Verified 48 points on 24 x 10368
+Verified 50 points on 25 x 3125
+Verified 52 points on 26 x 5408
+Verified 54 points on 27 x 6561
+Verified 56 points on 28 x 21952
+Verified 58 points on 29 x 841
+Verified 60 points on 30 x 324000
+Verified 62 points on 31 x 961
+Verified 64 points on 32 x 512
+Verified 98 points on 49 x 16807
+Verified 116 points on 58 x 53824
+Verified 128 points on 64 x 2048
+Verified 162 points on 81 x 177147
+Verified 172 points on 86 x 236672
+Verified 250 points on 125 x 390625
+Verified 60 points on 58 x 928
+Verified 116 points on 58 x 26912
+Verified 88 points on 86 x 2752
+Verified 172 points on 86 x 118336
+Passed 41 cap checks covering 6428732 triples.
+Verified 20 points on 27 x 27
+Verified 60 points on 30 x 202500
+Two further witnesses passed 35360 triple checks and the width-30 odd cycle checks.
+
+node graph-work/regenerate.mjs
+TorusFiveBinaryP11 matched 121 entries
+TorusFiveBinaryH11 matched 121 entries
+TorusFiveBinaryP13 matched 169 entries
+TorusFiveBinaryH13 matched 169 entries
+TorusFiveDigitP17 matched 289 entries
+TorusFiveDigitH17 matched 289 entries
+TorusFiveDigitP19 matched 361 entries
+TorusFiveDigitH19 matched 361 entries
+TorusFiveDigitP23 matched 529 entries
+TorusFiveDigitH23 matched 529 entries
+All ten certificate tables agree.
+
+python tools/check_counts.py
+All 64 tests hit twice. None of 256 selections is a sheet.
+
+python tools/check_cap.py --compare-node
+50 exact values and two intervals matched the saved cases.
+Width 2, maxima at divisors {1: 2, 2: 4}, least shift 2
+Width 3, maxima at divisors {1: 2, 3: 4, 9: 6}, least shift 9
+Width 4, maxima at divisors {1: 2, 2: 4, 4: 6, 8: 8}, least shift 8
+The sample CSV at 58 matched. Sixteen constructions have the expected sizes and coordinate ranges.
+Python and Node.js agreed on 158 reports and 16 complete CSV outputs.

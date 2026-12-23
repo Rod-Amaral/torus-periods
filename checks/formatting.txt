@@ -1,0 +1,18 @@
+Recheck of source files with trailing spaces removed, using compiled dependencies
+Checking proofs/Growth/TorusFiveChainGridShortRow.lean
+'Torus.Chain.all_short' depends on axioms: [propext, Classical.choice]
+Checking proofs/Geometry/TorusFiveArborBoxOpposite.lean
+'Torus.Projection.Box.Pairing.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Lifts/TorusFiveArborSurplusFree.lean
+Checking proofs/Lifts/TorusFiveArborSurplusTight.lean
+Checking proofs/Lifts/TorusFiveArborSurplusTriple.lean
+Checking proofs/Lifts/TorusFiveArborSurplusSmall.lean
+Checking proofs/Lifts/TorusFiveArborSurplusPoint.lean
+Checking proofs/Lifts/TorusFiveArborSurplusPair.lean
+Checking proofs/Lifts/TorusFiveArborSurplusSweep.lean
+Checking proofs/Lifts/TorusFiveArborSurplusFan.lean
+Checking proofs/Lifts/TorusFiveArborSurplusPattern.lean
+Checking proofs/Lifts/TorusFiveArborSurplusCut.lean
+Checking proofs/Lifts/TorusFiveArborSurplusReduce.lean
+Checking proofs/Lifts/TorusFiveArborSurplusPeriod.lean
+All selected sources checked.

@@ -1,0 +1,34 @@
+import TorusFiveArborWHalf
+open Torus.Projection.Energy.Fill Torus.Projection.Energy.Wronski
+
+#print axioms prime
+#print axioms isolate
+#print axioms Supplied.locate
+#print axioms product
+#print axioms complete
+#print axioms unique
+#print axioms reconstruction
+#print axioms projection
+#print axioms Works.product
+#print axioms assemble
+#print axioms nearest
+#print axioms power_two
+#print axioms two_complete
+#print axioms pair
+#print axioms classify
+#print axioms actual
+#print axioms bound
+#print axioms forces
+#print axioms inequality
+#print axioms rigidity
+#print axioms lacunary
+#print axioms grid
+#print axioms gaps
+#print axioms blocking
+#print axioms remove
+#print axioms repair_prime
+#print axioms Half.works
+#print axioms half_complete
+#print axioms half_reconstruction
+#print axioms half_layers
+#print axioms half_projection

@@ -1,3 +1,4 @@
+# Checks the 419 original modules only. See docs/verification.md for all 3,114 proof modules.
 # Run in PowerShell. Use -Setup on a new Windows machine with Git and Elan.
 param([switch]$Setup, [switch]$Fresh, [switch]$Examples)
 $ErrorActionPreference = 'Stop'

@@ -1,6 +1,6 @@
 # Effective periods for the toroidal no-three-in-line problem
 
-This part develops the explicit upper period and the sharp two-prime theorem. The [companion proof](all-widths.md) derives the exact least-period formula for every width, including the universal lower divisor.
+This part develops the explicit upper period and the sharp two-prime theorem. The [companion proof](all-widths.md) gives a finite test for the least period at any width greater than one and proves a universal lower divisor.
 
 For positive integers $m,n$ let $\tau(m,n)$ be the largest size of a set in
 $T_{m,n}=\mathbb Z/m\mathbb Z\times\mathbb Z/n\mathbb Z$ with no three
@@ -13,9 +13,7 @@ direction. Conversely, every lattice line projects to a cyclic coset.
 
 [Skotnica (2019), introduction and Theorems 2–4](https://arxiv.org/pdf/1901.09012)
 proved periodicity in $n$ and gave a bound for prime-power widths. He
-described the general proof as existential. Here we give a constructive
-bound for every width and find the **least** period for an infinite family
-of composite widths. **Lean 4 verified both theorems** for sets of distinct
+described the general proof as existential. [Henriksson, Lemma 3 and Theorem 4](https://zenodo.org/records/24969680/files/Torus-Periods.pdf#page=3) gives a digit construction and an explicit upper period. His [Corollary 6](https://zenodo.org/records/24969680/files/Torus-Periods.pdf#page=7) gives a finite test for the least one. Here we verify a variant of the construction and find the **least** period for an infinite family of composite widths. **Lean 4 verified both theorems** for sets of distinct
 grid points. The formal statements are
 [`Torus.effective_period`](../Torus.lean) and
 [`Torus.exact_set_period`](../TorusExact.lean).
@@ -74,6 +72,8 @@ if and only if both projected triples do. Indeed, projecting preserves
 cyclic cosets. Conversely the product of two cyclic subgroups of coprime
 orders is cyclic. This argument also applies to triples with coincident
 projections.
+
+The following lemma is the torus case of [Henriksson’s prime splitting construction, Theorem 4](https://zenodo.org/records/24969680/files/Torus-Periods.pdf#page=4), with a one-digit improvement when $p=2$ and $a=1$. The odd-prime digit map agrees with his equation (5). For binary digits our map uses $3d$ in place of $d$, which multiplies the encoded part by a unit.
 
 **Product lemma.** Let $a\ge1$, $b\ge0$, $p\nmid rs$, and
 $t=\tau^*(r,s)$. Then

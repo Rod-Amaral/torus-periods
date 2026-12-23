@@ -13,3 +13,5 @@ The same terms cover [twice a prime](../graph-work/twice-prime.md), [prime-power
 You may copy and adapt these materials for any purpose, including commercial use. Give appropriate credit, link to the license and indicate changes. See the [full license](https://creativecommons.org/licenses/by/4.0/legalcode.en).
 
 The Lean development, scripts and other software in the repository are under the [MIT license](../LICENSE). The license on the text and diagrams in the paper also applies to their source in the rendering script. Third-party materials and dependencies remain under their own terms.
+
+The CC BY 4.0 text license also covers the original prose and figures in the [research notes and review documents](../docs/index.md), the repository overview and the release notes.

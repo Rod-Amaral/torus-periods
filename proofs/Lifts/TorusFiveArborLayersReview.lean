@@ -1,0 +1,45 @@
+import TorusFiveArborLayersLaw
+open Torus.Projection.Energy.Fill.Rect.Layers
+
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.collected
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.conflict
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.separate
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.axis
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.Complete.swap
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.section_made
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.same_branch
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.extend
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.pair_step
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.line
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.rectangle
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.partial_sheet
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.lift_right
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.deficit_one
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.Spaced.lower
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.tally_eq
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.Spaced.one
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.change_one
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.form
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.clean
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.pivot
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.last
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.solve
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.spaced_repair
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.pass
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.actual_space
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.actual
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.protected_split
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.room
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.clean_powers
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.at91125
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.at91125_low
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.at91125_points
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.one
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.join
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.close
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.iff_layers
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.iff_pair
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.fixed
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.always_two
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.every
+#print axioms Torus.Projection.Energy.Fill.Rect.Layers.at_failure

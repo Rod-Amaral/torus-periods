@@ -1,0 +1,20 @@
+start 1 survived 0 after 0.23 seconds
+0/1 calls 1 cache 1 combinations 3 survive 0
+0/2 calls 1 cache 1 combinations 3 survive 0
+0/3 calls 1 cache 1 combinations 165 survive 0
+0/4 calls 99 cache 85 combinations 0 survive 0
+1/1 calls 0 cache 0 combinations 36 survive 4
+1/2 calls 8 cache 4 combinations 72 survive 6
+1/3 calls 48 cache 18 combinations 1478 survive 62
+1/4 calls 699 cache 468 combinations 891124 survive 706
+1/5 calls 88676 cache 42166 combinations 239407 survive 4520
+2/2 calls 3 cache 2 combinations 162 survive 18
+2/3 calls 54 cache 6 combinations 326 survive 126
+2/4 calls 246 cache 37 combinations 29677 survive 2333
+2/5 calls 16443 cache 693 combinations 59193 survive 4855
+2/6 calls 158525 cache 2289 combinations 13490 survive 1103
+3/3 calls 8 cache 0 combinations 0 survive 0
+3/4 calls 380 cache 0 combinations 0 survive 0
+3/5 calls 7343 cache 0 combinations 0 survive 0
+3/6 calls 103850 cache 0 combinations 0 survive 0
+3/7 calls 4521 cache 0 combinations 0 survive 0

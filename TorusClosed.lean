@@ -5,7 +5,7 @@ import TorusFormula
 # Least period by a finite expression in the width
 
 The right side uses primes, divisors, integer gcds, determinants, finite
-sums and products, and comparisons. None of its terms require a cap number.
+sums and products, and comparisons. Inclusion-exclusion encodes an exhaustive test.
 -/
 namespace Torus
 open Sieve Minors
@@ -33,7 +33,7 @@ theorem minorDefect_eq {r p : ℕ} (hr : 0 < r) (hp : 0 < p) (a b : ℕ) :
   simp only [minorCount_eq hr pos,
     minorCount_eq (Nat.mul_pos hr (Nat.pow_pos hp)) (Nat.mul_pos pos (Nat.pow_pos hp))]
 
-/-- Closed determinant formula for the least period at every width > 1. -/
+/-- Finite determinant test for the least period at every width > 1. -/
 def detFormula (m : ℕ) : ℕ :=
   ∏ p ∈ m.primeFactors, p ^ (
     let a := m.factorization p

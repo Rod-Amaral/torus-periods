@@ -1,0 +1,31 @@
+import TorusFiveArborAntiClass
+open Torus.Mirror.Spin Torus.Projection.Box.Copies.Secant
+
+#print axioms Mixing.root
+#print axioms Mixing.bound
+#print axioms Mixing.twelve
+#print axioms Mixing.second
+#print axioms Mixing.affine
+#print axioms Mixing.total
+#print axioms Mixing.reflections
+#print axioms Mixing.missed
+#print axioms Mixing.reach
+#print axioms Mixing.reach_cost
+#print axioms Mixing.rigid
+#print axioms Mixing.universal
+#print axioms Mixing.explicit
+#print axioms align
+#print axioms Whole.unique
+#print axioms Whole.uniform
+#print axioms Uniform.eq
+#print axioms Uniform.count
+#print axioms Opposite.oppose
+#print axioms Opposite.rule
+#print axioms Opposite.size
+#print axioms Opposite.example_cap
+#print axioms Whole.single
+#print axioms counter
+#print axioms all_heights
+#print axioms classification
+#print axioms width78
+#print axioms needs_height

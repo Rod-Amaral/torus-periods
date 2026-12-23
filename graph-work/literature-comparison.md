@@ -1,10 +1,19 @@
-# What the least-period theorem adds
+# Prior work and the Lean results
 
-**Scope of this comparison.** The discussion below follows the arguments through v1.2.0. The [classification at every prime cube](all-prime-cubes.md) and the [mixed-width formula](linear-range.md) are in v1.3.0. The formal proofs establish the stated results. Publication priority for these extensions has not been determined.
+[Expanded literature review](../docs/literature.md) · [Current results](../docs/results.md)
 
-The general period construction has a close public predecessor. This comparison concerns the toroidal no-three-in-line problem, where $\tau(m,n)$ counts the largest admissible set of distinct points.
+At a fixed width $m$, write $\tau(m,n)$ for the maximum number of distinct points with no three on one line and $L(m)$ for its least positive period in $n$. This comparison covers the results through [v1.4.0](https://github.com/Rod-Amaral/torus-periods/releases/tag/v1.4.0). Priority has not been established.
 
-The [all-width proof](all-widths.md) now gives a direction-counting obstruction $m^2\mid 2M$ for **every** period $M$. In particular the binary bound $2^{2a-1}$ is minimal at width $2^a$. It also characterizes each least-period exponent by multiplication of attainable sizes at a complementary width and expresses that criterion using gcds of maximal minors. This provides a formula without cap-number inputs. The earlier finite-table and polynomial methods already gave ways to determine least periods. A speed advantage or publication priority does not follow from the formalization.
+## The construction and the finite test
+
+[Adam Henriksson’s preprint](https://zenodo.org/records/24969680) already gives both parts of the general method. It identifies itself as an AI-generated draft. We treat it as unrefereed. See the [publication status and sources](../docs/literature.md#source-status).
+
+* [Lemma 3 and Theorem 4, pp. 3–4](https://zenodo.org/records/24969680/files/Torus-Periods.pdf#page=3) give the digit graph and the labeled product construction. The odd-prime digit map in [our product lemma](periods.md) agrees with his equation (5). At two the encoded part differs by multiplication by the unit three. We save one digit when the binary factor of the width is exactly two.
+* [Theorem 1](https://zenodo.org/records/24969680/files/Torus-Periods.pdf#page=1) reduces the height by taking its gcd with a known period $U$. [Corollary 6, p. 7](https://zenodo.org/records/24969680/files/Torus-Periods.pdf#page=7) determines the exponent of $p$ in $L(m)$ from the largest $v_p(d)$ for which $d\mid U$, $p\mid d$ and $\tau(m,d)\ne\tau(m,d/p)$, taking zero if there is no change.
+
+The [Lean characterization](all-widths.md) tests when all required sizes at the complementary width grow by the full factor $p^a$. Its determinant sum recovers attainability by exhaustive counting. Even the direct expansion for $C(6,6,6)$ has $2^{480}$ terms.
+
+The main results to compare with other work are the [lower divisor](higher-odd-powers.md), the proofs of minimality for [prime cubes](all-prime-cubes.md) and [twice a prime](twice-prime.md), the [mixed-width formula](linear-range.md) and the [bounds between successive prime powers](power-step.md). The references below identify previously reported cases.
 
 ## Repeated prime factors
 
@@ -19,7 +28,7 @@ The [prime-cube proof](prime-cubes.md) replaces the fixed table at seven with a 
 - [Misiak et al., Discrete Mathematics 339 (2016), 217–221](https://doi.org/10.1016/j.disc.2015.08.006) proved $\tau(m,n)\le 2\gcd(m,n)$ and determined the answer when the gcd is prime. For odd prime width $p$, [Theorem 1.2(1) and (3)](https://arxiv.org/pdf/1406.6713#page=2) immediately imply $L(p)=p^2$. The values $2,p+1,2p$ depend only on $\gcd(n,p^2)$, and only multiples of $p^2$ give $2p$.
 - [Skotnica, Discrete Mathematics 342 (2019), Theorems 2–4](https://arxiv.org/pdf/1901.09012#page=2) proved periodicity for every fixed width $m>1$. For $m=p^a$ he gave the period $p^{(a-1)p+2}$. His [2019 slides, p. 11](https://kam.mff.cuni.cz/~dsemweb/1920/skotnica.slides.pdf#page=11) also give full attainment at $2^{2a-1}$ for width $2^a$.
 - [Stępień, Annals of Combinatorics 24 (2020), Theorem 2.4](https://link.springer.com/article/10.1007/s00026-020-00503-6#Sec2) excluded $2p+2$ points on the $2p$ by $2p$ square for primes $p\ge7$. This settles the negative case $q=2,k=1$ over a wider prime range than our threshold theorem.
-- [Henriksson, *An explicit period and a polynomial formula for no three in line on finite tori* (8 December 2026)](https://zenodo.org/records/24969680/files/Torus-Periods.pdf) is a public preprint that identifies itself as an AI-generated draft. [The archive](https://zenodo.org/records/24969680) lists it under the short title *tp2*. Its Theorems 1 and 4 give the gcd reduction, attainment of $2m$ and a closely matching digit construction. Corollary 6 determines the least period from changes in a finite table. Theorem 8 gives the least period 108 at width 6. The paper's separate polynomial evaluation formula is outside our Lean proof.
+- [Henriksson, *An explicit period and a polynomial formula for no three in line on finite tori* (8 December 2026)](https://zenodo.org/records/24969680/files/Torus-Periods.pdf) is a public preprint that identifies itself as an AI-generated draft. [The archive](https://zenodo.org/records/24969680) lists it under the short title *tp2*. [Theorem 8](https://zenodo.org/records/24969680/files/Torus-Periods.pdf#page=8) gives the least period 108 at width 6. The paper's separate polynomial evaluation formula is outside our Lean proof.
 
 ## The determinant sum in context
 
@@ -59,4 +68,4 @@ The [row argument](../TorusRows.lean) forces the same oval across all rows at eq
 
 The [oval intersection bound](../TorusOverlap.lean) also follows from [Ball and Lavrauw, *Planar arcs*, Theorem 1](https://web.mat.upc.edu/simeon.michael.ball/planararcs.pdf#page=2) and Bézout's theorem over a prime field. The Lean proof derives it directly by interpolation.
 
-I found no corresponding closed two-prime formula in the sources checked. This search does not establish priority. The [kernel log](../verification.txt) concerns the Lean statements only.
+The [kernel log](../verification.txt) records the Lean checks. Establishing priority would require a separate historical review.

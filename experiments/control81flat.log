@@ -1,0 +1,1363 @@
+top t=1 N=81 options=5,9,9 before=3733 target 405
+top t=2 N=81 options=41,57,57 before=747143 target 133209
+progress 10000000 time 4.7 stored 57977
+progress 20000000 time 10.3 stored 68080
+top t=3 N=81 options=1609,1837,1837 before=26264754 target 5429681521
+groups N=81 146 x 196 x 196 op 26264754
+progress 30000000 time 14.5 stored 121526
+slots 12933 profiles 5076 combos 7881244155
+progress N=81 groups 4789051 passed 1594 trials 100000 op 39875778
+progress 40000000 time 89.0 stored 653212
+slots 13705 profiles 6473 combos 8085507327
+progress N=81 groups 4836479 passed 1978 trials 200000 op 40035645
+slots 14064 profiles 7103 combos 8311639779
+progress N=81 groups 4875479 passed 2342 trials 300000 op 40150999
+slots 14788 profiles 8007 combos 8517832740
+progress N=81 groups 4914492 passed 2717 trials 400000 op 40305223
+slots 15061 profiles 8635 combos 8717299848
+progress N=81 groups 4955644 passed 3114 trials 500000 op 40391127
+slots 15585 profiles 9351 combos 8969723631
+progress N=81 groups 5028367 passed 3531 trials 600000 op 40463745
+slots 15721 profiles 9984 combos 9104374701
+progress N=81 groups 5106372 passed 4226 trials 700000 op 40542502
+slots 15915 profiles 10711 combos 9302728752
+progress N=81 groups 5211817 passed 4991 trials 800000 op 40614477
+slots 16854 profiles 12425 combos 9844791912
+progress N=81 groups 5604816 passed 5679 trials 900000 op 40819331
+slots 16854 profiles 12589 combos 9863550216
+progress N=81 groups 5608715 passed 5881 trials 1000000 op 40822291
+none N=81 groups 5608736 passed 5893 trials 1021561 op 40823209
+top t=3 N=78 options=280,334,402 before=42452007 target 37595040
+groups N=78 46 x 67 x 94 op 42452007
+none N=78 groups 289708 passed 181 trials 10616 op 43144387
+top t=3 N=78 options=280,334,402 before=44204561 target 37595040
+groups N=78 46 x 67 x 94 op 44204561
+none N=78 groups 289708 passed 181 trials 10616 op 44393682
+top t=3 N=75 options=78,120,180 before=45634004 target 1684800
+groups N=75 18 x 30 x 60 op 45634004
+none N=75 groups 32400 passed 0 trials 0 op 45708384
+top t=3 N=75 options=78,120,180 before=46760007 target 1684800
+groups N=75 18 x 30 x 60 op 46760007
+none N=75 groups 32400 passed 0 trials 0 op 46828966
+top t=3 N=72 options=78,120,9 before=47776848 target 84240
+groups N=72 18 x 30 x 9 op 47776848
+none N=72 groups 4860 passed 0 trials 0 op 47894694
+top t=3 N=72 options=78,120,9 before=48790010 target 84240
+groups N=72 18 x 30 x 9 op 48790010
+none N=72 groups 4860 passed 0 trials 0 op 48878318
+progress 50000000 time 107.9 stored 768429
+top t=3 N=72 options=78,120,66 before=50002205 target 617760
+groups N=72 18 x 30 x 22 op 50002205
+none N=72 groups 11880 passed 0 trials 0 op 50165251
+top t=3 N=69 options=16,24,3 before=50923371 target 1152
+groups N=69 8 x 12 x 3 op 50923371
+none N=69 groups 288 passed 0 trials 0 op 50924545
+top t=3 N=69 options=16,24,21 before=50924680 target 8064
+groups N=69 8 x 12 x 15 op 50924680
+none N=69 groups 1440 passed 0 trials 0 op 50928393
+top t=3 N=72 options=78,120,66 before=51845217 target 617760
+groups N=72 18 x 30 x 22 op 51845217
+none N=72 groups 11880 passed 0 trials 0 op 51945177
+top t=3 N=69 options=16,24,3 before=52700871 target 1152
+groups N=69 8 x 12 x 3 op 52700871
+none N=69 groups 288 passed 0 trials 0 op 52701852
+top t=3 N=69 options=16,24,21 before=52701892 target 8064
+groups N=69 8 x 12 x 15 op 52701892
+none N=69 groups 1440 passed 0 trials 0 op 52704744
+top t=3 N=66 options=16,24,9 before=53463125 target 3456
+groups N=66 8 x 12 x 6 op 53463125
+none N=66 groups 576 passed 4 trials 8 op 53464859
+top t=3 N=66 options=16,24,9 before=54219539 target 3456
+groups N=66 8 x 12 x 6 op 54219539
+none N=66 groups 576 passed 4 trials 8 op 54221125
+groups N=57 8 x 12 x 3 op 54994476
+none N=57 groups 288 passed 16 trials 16 op 55005221
+top t=3 N=66 options=16,24,27 before=55005317 target 10368
+groups N=66 8 x 12 x 15 op 55005317
+none N=66 groups 1440 passed 8 trials 12 op 55007222
+groups N=57 8 x 12 x 3 op 55007240
+none N=57 groups 288 passed 16 trials 16 op 55007243
+top t=3 N=66 options=16,24,27 before=55007317 target 10368
+groups N=66 8 x 12 x 15 op 55007317
+none N=66 groups 1440 passed 8 trials 12 op 55009270
+top t=3 N=78 options=280,402,334 before=56133805 target 37595040
+groups N=78 46 x 94 x 67 op 56133805
+none N=78 groups 289708 passed 181 trials 10616 op 56521218
+top t=3 N=75 options=154,249,249 before=57703524 target 9548154
+groups N=75 31 x 88 x 88 op 57703524
+none N=75 groups 240064 passed 10 trials 100 op 58084641
+top t=3 N=72 options=78,195,144 before=58190258 target 2190240
+groups N=72 18 x 70 x 60 op 58190258
+none N=72 groups 75600 passed 0 trials 0 op 58212389
+top t=3 N=69 options=78,165,6 before=58642631 target 77220
+groups N=69 18 x 52 x 6 op 58642631
+none N=69 groups 5616 passed 0 trials 0 op 58757146
+progress 60000000 time 110.0 stored 813371
+top t=3 N=78 options=280,402,334 before=60089915 target 37595040
+groups N=78 46 x 94 x 67 op 60089915
+none N=78 groups 289708 passed 181 trials 10616 op 60091865
+top t=3 N=75 options=154,249,249 before=60094489 target 9548154
+groups N=75 31 x 88 x 88 op 60094489
+none N=75 groups 240064 passed 10 trials 100 op 60293924
+top t=3 N=72 options=78,195,144 before=60398710 target 2190240
+groups N=72 18 x 70 x 60 op 60398710
+none N=72 groups 75600 passed 0 trials 0 op 60420550
+top t=3 N=69 options=78,165,6 before=60850743 target 77220
+groups N=69 18 x 52 x 6 op 60850743
+none N=69 groups 5616 passed 0 trials 0 op 60966245
+top t=3 N=75 options=78,180,120 before=61542895 target 1684800
+groups N=75 18 x 60 x 30 op 61542895
+none N=75 groups 32400 passed 0 trials 0 op 61552649
+top t=3 N=72 options=78,144,195 before=62058749 target 2190240
+groups N=72 18 x 60 x 70 op 62058749
+none N=72 groups 75600 passed 0 trials 0 op 62068087
+top t=3 N=69 options=78,120,120 before=62509719 target 1123200
+groups N=69 18 x 54 x 54 op 62509719
+none N=69 groups 52488 passed 0 trials 0 op 62557361
+top t=3 N=66 options=78,102,6 before=62904213 target 47736
+groups N=66 18 x 36 x 6 op 62904213
+none N=66 groups 3888 passed 0 trials 0 op 62952299
+top t=3 N=75 options=78,180,120 before=63713711 target 1684800
+groups N=75 18 x 60 x 30 op 63713711
+none N=75 groups 32400 passed 0 trials 0 op 63723315
+top t=3 N=72 options=78,144,195 before=63754863 target 2190240
+groups N=72 18 x 60 x 70 op 63754863
+none N=72 groups 75600 passed 0 trials 0 op 63763409
+top t=3 N=69 options=78,120,120 before=63783092 target 1123200
+groups N=69 18 x 54 x 54 op 63783092
+none N=69 groups 52488 passed 0 trials 0 op 63785675
+top t=3 N=66 options=78,102,6 before=64132473 target 47736
+groups N=66 18 x 36 x 6 op 64132473
+none N=66 groups 3888 passed 0 trials 0 op 64175913
+top t=3 N=72 options=78,9,120 before=65224068 target 84240
+groups N=72 18 x 9 x 30 op 65224068
+none N=72 groups 4860 passed 0 trials 0 op 65236159
+top t=3 N=69 options=78,6,165 before=65237522 target 77220
+groups N=69 18 x 6 x 52 op 65237522
+none N=69 groups 5616 passed 0 trials 0 op 65244147
+top t=3 N=66 options=78,6,102 before=65258651 target 47736
+groups N=66 18 x 6 x 36 op 65258651
+none N=66 groups 3888 passed 0 trials 0 op 65263324
+groups N=63 18 x 6 x 6 op 65613328
+none N=63 groups 648 passed 0 trials 0 op 65642432
+top t=3 N=72 options=78,9,120 before=65928472 target 84240
+groups N=72 18 x 9 x 30 op 65928472
+none N=72 groups 4860 passed 0 trials 0 op 65937117
+top t=3 N=69 options=78,6,165 before=66413048 target 77220
+groups N=69 18 x 6 x 52 op 66413048
+none N=69 groups 5616 passed 0 trials 0 op 66419316
+top t=3 N=66 options=78,6,102 before=66433820 target 47736
+groups N=66 18 x 6 x 36 op 66433820
+none N=66 groups 3888 passed 0 trials 0 op 66436575
+groups N=63 18 x 6 x 6 op 66437936
+none N=63 groups 648 passed 0 trials 0 op 66438035
+top t=3 N=72 options=78,66,120 before=66736162 target 617760
+groups N=72 18 x 22 x 30 op 66736162
+none N=72 groups 11880 passed 0 trials 0 op 66743882
+top t=3 N=69 options=16,3,24 before=66743939 target 1152
+groups N=69 8 x 3 x 12 op 66743939
+none N=69 groups 288 passed 0 trials 0 op 66744063
+top t=3 N=69 options=16,21,24 before=67226784 target 8064
+groups N=69 8 x 15 x 12 op 67226784
+none N=69 groups 1440 passed 0 trials 0 op 67227357
+top t=3 N=72 options=78,66,120 before=67227696 target 617760
+groups N=72 18 x 22 x 30 op 67227696
+none N=72 groups 11880 passed 0 trials 0 op 67234616
+top t=3 N=69 options=16,3,24 before=67718468 target 1152
+groups N=69 8 x 3 x 12 op 67718468
+none N=69 groups 288 passed 0 trials 0 op 67718484
+top t=3 N=69 options=16,21,24 before=67726557 target 8064
+groups N=69 8 x 15 x 12 op 67726557
+none N=69 groups 1440 passed 0 trials 0 op 67726705
+top t=3 N=66 options=16,9,24 before=67727109 target 3456
+groups N=66 8 x 6 x 12 op 67727109
+none N=66 groups 576 passed 4 trials 8 op 67728527
+top t=3 N=66 options=16,9,24 before=67728584 target 3456
+groups N=66 8 x 6 x 12 op 67728584
+none N=66 groups 576 passed 4 trials 8 op 67728934
+groups N=57 8 x 3 x 12 op 67728991
+none N=57 groups 288 passed 16 trials 16 op 67730427
+top t=3 N=66 options=16,27,24 before=67730484 target 10368
+groups N=66 8 x 15 x 12 op 67730484
+none N=66 groups 1440 passed 8 trials 12 op 67732208
+groups N=57 8 x 3 x 12 op 67732265
+none N=57 groups 288 passed 16 trials 16 op 67732265
+top t=3 N=66 options=16,27,24 before=67732322 target 10368
+groups N=66 8 x 15 x 12 op 67732322
+none N=66 groups 1440 passed 8 trials 12 op 67733288
+top t=3 N=78 options=134,334,334 before=67734019 target 14948504
+groups N=78 62 x 67 x 67 op 67734019
+none N=78 groups 278318 passed 90 trials 3974 op 68113699
+top t=3 N=75 options=83,208,249 before=68862236 target 4298736
+groups N=75 52 x 52 x 88 op 68862236
+none N=75 groups 237952 passed 10 trials 52 op 69012507
+top t=3 N=72 options=65,120,144 before=69062315 target 1123200
+groups N=72 42 x 30 x 60 op 69062315
+none N=72 groups 75600 passed 0 trials 0 op 69111293
+top t=3 N=69 options=55,120,6 before=69664303 target 39600
+groups N=69 32 x 30 x 6 op 69664303
+none N=69 groups 5760 passed 0 trials 0 op 69684964
+progress 70000000 time 112.2 stored 861205
+top t=3 N=72 options=50,195,195 before=71399325 target 1901250
+groups N=72 22 x 70 x 70 op 71399325
+none N=72 groups 107800 passed 0 trials 0 op 71556688
+top t=3 N=72 options=65,150,195 before=71562490 target 1901250
+groups N=72 42 x 33 x 70 op 71562490
+none N=72 groups 97020 passed 0 trials 0 op 71673473
+top t=3 N=75 options=83,249,208 before=71790539 target 4298736
+groups N=75 52 x 88 x 52 op 71790539
+none N=75 groups 237952 passed 10 trials 52 op 71972298
+top t=3 N=72 options=65,195,150 before=71974050 target 1901250
+groups N=72 42 x 70 x 33 op 71974050
+none N=72 groups 97020 passed 0 trials 0 op 72080428
+top t=3 N=72 options=50,150,150 before=72081764 target 1125000
+groups N=72 22 x 33 x 33 op 72081764
+none N=72 groups 23958 passed 0 trials 0 op 72081764
+top t=3 N=69 options=42,126,114 before=72094084 target 603288
+groups N=69 22 x 33 x 54 op 72094084
+none N=69 groups 39204 passed 0 trials 0 op 72128630
+top t=3 N=66 options=34,102,6 before=72134416 target 20808
+groups N=66 14 x 21 x 6 op 72134416
+none N=66 groups 1764 passed 0 trials 0 op 72163839
+top t=3 N=66 options=34,102,42 before=72177213 target 145656
+groups N=66 14 x 21 x 12 op 72177213
+none N=66 groups 3528 passed 0 trials 0 op 72210680
+groups N=60 6 x 9 x 12 op 72216592
+none N=60 groups 648 passed 0 trials 0 op 72226270
+top t=3 N=66 options=34,102,102 before=72321976 target 353736
+groups N=66 14 x 36 x 36 op 72321976
+none N=66 groups 18144 passed 0 trials 0 op 72324903
+top t=3 N=72 options=65,144,120 before=72384708 target 1123200
+groups N=72 42 x 60 x 30 op 72384708
+none N=72 groups 75600 passed 0 trials 0 op 72411471
+top t=3 N=69 options=42,114,126 before=72890653 target 603288
+groups N=69 22 x 54 x 33 op 72890653
+none N=69 groups 39204 passed 0 trials 0 op 72924762
+top t=3 N=66 options=34,90,90 before=72930274 target 275400
+groups N=66 14 x 48 x 48 op 72930274
+none N=66 groups 32256 passed 0 trials 0 op 72930274
+groups N=63 14 x 30 x 6 op 72934531
+none N=63 groups 2520 passed 0 trials 0 op 72951500
+top t=3 N=69 options=55,6,120 before=73515379 target 39600
+groups N=69 32 x 6 x 30 op 73515379
+none N=69 groups 5760 passed 0 trials 0 op 73534637
+top t=3 N=66 options=34,6,102 before=74013318 target 20808
+groups N=66 14 x 6 x 21 op 74013318
+none N=66 groups 1764 passed 0 trials 0 op 74042365
+groups N=63 14 x 6 x 30 op 74047774
+none N=63 groups 2520 passed 0 trials 0 op 74063250
+groups N=60 14 x 6 x 6 op 74065611
+none N=60 groups 504 passed 0 trials 0 op 74080234
+top t=3 N=66 options=34,42,102 before=74119291 target 145656
+groups N=66 14 x 12 x 21 op 74119291
+none N=66 groups 3528 passed 0 trials 0 op 74121118
+groups N=60 6 x 12 x 9 op 74128555
+none N=60 groups 648 passed 0 trials 0 op 74138073
+top t=3 N=78 options=134,334,334 before=74491896 target 14948504
+groups N=78 62 x 67 x 67 op 74491896
+none N=78 groups 278318 passed 90 trials 3974 op 75312341
+top t=3 N=75 options=83,208,249 before=75452903 target 4298736
+groups N=75 52 x 52 x 88 op 75452903
+none N=75 groups 237952 passed 10 trials 52 op 75722141
+top t=3 N=72 options=65,120,144 before=75792852 target 1123200
+groups N=72 42 x 30 x 60 op 75792852
+none N=72 groups 75600 passed 0 trials 0 op 75852739
+top t=3 N=69 options=55,120,6 before=75927453 target 39600
+groups N=69 32 x 30 x 6 op 75927453
+none N=69 groups 5760 passed 0 trials 0 op 75959698
+top t=3 N=75 options=83,249,208 before=76106851 target 4298736
+groups N=75 52 x 88 x 52 op 76106851
+none N=75 groups 237952 passed 10 trials 52 op 76375797
+top t=3 N=72 options=50,150,150 before=76378492 target 1125000
+groups N=72 22 x 33 x 33 op 76378492
+none N=72 groups 23958 passed 0 trials 0 op 76470262
+top t=3 N=72 options=65,195,150 before=76542271 target 1901250
+groups N=72 42 x 70 x 33 op 76542271
+none N=72 groups 97020 passed 0 trials 0 op 76627018
+top t=3 N=69 options=42,126,114 before=76632172 target 603288
+groups N=69 22 x 33 x 54 op 76632172
+none N=69 groups 39204 passed 0 trials 0 op 76671926
+top t=3 N=66 options=34,102,6 before=76674555 target 20808
+groups N=66 14 x 21 x 6 op 76674555
+none N=66 groups 1764 passed 0 trials 0 op 76707345
+top t=3 N=66 options=34,102,42 before=76709850 target 145656
+groups N=66 14 x 21 x 12 op 76709850
+none N=66 groups 3528 passed 0 trials 0 op 76749623
+groups N=60 6 x 9 x 12 op 76753762
+none N=60 groups 648 passed 0 trials 0 op 76763396
+top t=3 N=72 options=65,150,195 before=76769559 target 1901250
+groups N=72 42 x 33 x 70 op 76769559
+none N=72 groups 97020 passed 0 trials 0 op 76799366
+top t=3 N=72 options=50,195,195 before=76799368 target 1901250
+groups N=72 22 x 70 x 70 op 76799368
+none N=72 groups 107800 passed 0 trials 0 op 76848865
+top t=3 N=72 options=65,144,120 before=76849091 target 1123200
+groups N=72 42 x 60 x 30 op 76849091
+none N=72 groups 75600 passed 0 trials 0 op 76869393
+top t=3 N=69 options=42,114,126 before=76871555 target 603288
+groups N=69 22 x 54 x 33 op 76871555
+none N=69 groups 39204 passed 0 trials 0 op 76905814
+top t=3 N=66 options=34,90,90 before=76909995 target 275400
+groups N=66 14 x 48 x 48 op 76909995
+none N=66 groups 32256 passed 0 trials 0 op 76912916
+groups N=63 14 x 30 x 6 op 76915469
+none N=63 groups 2520 passed 0 trials 0 op 76932492
+top t=3 N=66 options=34,102,102 before=76933507 target 353736
+groups N=66 14 x 36 x 36 op 76933507
+none N=66 groups 18144 passed 0 trials 0 op 76933507
+top t=3 N=69 options=55,6,120 before=77013963 target 39600
+groups N=69 32 x 6 x 30 op 77013963
+none N=69 groups 5760 passed 0 trials 0 op 77041088
+top t=3 N=66 options=34,6,102 before=77043147 target 20808
+groups N=66 14 x 6 x 21 op 77043147
+none N=66 groups 1764 passed 0 trials 0 op 77072560
+groups N=63 14 x 6 x 30 op 77075891
+none N=63 groups 2520 passed 0 trials 0 op 77091433
+groups N=60 14 x 6 x 6 op 77092201
+none N=60 groups 504 passed 0 trials 0 op 77106910
+top t=3 N=66 options=34,42,102 before=77109610 target 145656
+groups N=66 14 x 12 x 21 op 77109610
+none N=66 groups 3528 passed 0 trials 0 op 77111437
+groups N=60 6 x 12 x 9 op 77119682
+none N=60 groups 648 passed 0 trials 0 op 77129278
+top t=3 N=78 options=134,334,334 before=77132732 target 14948504
+groups N=78 62 x 67 x 67 op 77132732
+none N=78 groups 278318 passed 90 trials 3974 op 77141338
+top t=3 N=75 options=83,208,249 before=77144386 target 4298736
+groups N=75 52 x 52 x 88 op 77144386
+none N=75 groups 237952 passed 10 trials 52 op 77163977
+top t=3 N=72 options=65,120,144 before=77190403 target 1123200
+groups N=72 42 x 30 x 60 op 77190403
+none N=72 groups 75600 passed 0 trials 0 op 77195107
+top t=3 N=69 options=55,120,6 before=77195583 target 39600
+groups N=69 32 x 30 x 6 op 77195583
+none N=69 groups 5760 passed 0 trials 0 op 77199876
+top t=3 N=75 options=83,249,208 before=77209767 target 4298736
+groups N=75 52 x 88 x 52 op 77209767
+none N=75 groups 237952 passed 10 trials 52 op 77267779
+top t=3 N=72 options=50,150,150 before=77268223 target 1125000
+groups N=72 22 x 33 x 33 op 77268223
+none N=72 groups 23958 passed 0 trials 0 op 77268223
+top t=3 N=72 options=65,195,150 before=77268666 target 1901250
+groups N=72 42 x 70 x 33 op 77268666
+none N=72 groups 97020 passed 0 trials 0 op 77314871
+top t=3 N=69 options=42,126,114 before=77321219 target 603288
+groups N=69 22 x 33 x 54 op 77321219
+none N=69 groups 39204 passed 0 trials 0 op 77323022
+top t=3 N=66 options=34,102,6 before=77324796 target 20808
+groups N=66 14 x 21 x 6 op 77324796
+none N=66 groups 1764 passed 0 trials 0 op 77326953
+top t=3 N=66 options=34,102,42 before=77331192 target 145656
+groups N=66 14 x 21 x 12 op 77331192
+none N=66 groups 3528 passed 0 trials 0 op 77331192
+groups N=60 6 x 9 x 12 op 77332988
+none N=60 groups 648 passed 0 trials 0 op 77334773
+top t=3 N=72 options=65,150,195 before=77335081 target 1901250
+groups N=72 42 x 33 x 70 op 77335081
+none N=72 groups 97020 passed 0 trials 0 op 77336893
+top t=3 N=72 options=50,195,195 before=77336895 target 1901250
+groups N=72 22 x 70 x 70 op 77336895
+none N=72 groups 107800 passed 0 trials 0 op 77336895
+top t=3 N=66 options=34,102,102 before=77341909 target 353736
+groups N=66 14 x 36 x 36 op 77341909
+none N=66 groups 18144 passed 0 trials 0 op 77341909
+top t=3 N=72 options=65,144,120 before=77367486 target 1123200
+groups N=72 42 x 60 x 30 op 77367486
+none N=72 groups 75600 passed 0 trials 0 op 77390300
+top t=3 N=69 options=42,114,126 before=77393366 target 603288
+groups N=69 22 x 54 x 33 op 77393366
+none N=69 groups 39204 passed 0 trials 0 op 77395154
+top t=3 N=66 options=34,90,90 before=77398474 target 275400
+groups N=66 14 x 48 x 48 op 77398474
+none N=66 groups 32256 passed 0 trials 0 op 77398474
+groups N=63 14 x 30 x 6 op 77400357
+none N=63 groups 2520 passed 0 trials 0 op 77401077
+top t=3 N=69 options=55,6,120 before=77403661 target 39600
+groups N=69 32 x 6 x 30 op 77403661
+none N=69 groups 5760 passed 0 trials 0 op 77409325
+top t=3 N=66 options=34,6,102 before=77412407 target 20808
+groups N=66 14 x 6 x 21 op 77412407
+none N=66 groups 1764 passed 0 trials 0 op 77414549
+groups N=63 14 x 6 x 30 op 77416911
+none N=63 groups 2520 passed 0 trials 0 op 77417631
+groups N=60 14 x 6 x 6 op 77417709
+none N=60 groups 504 passed 0 trials 0 op 77417709
+top t=3 N=66 options=34,42,102 before=77440500 target 145656
+groups N=66 14 x 12 x 21 op 77440500
+none N=66 groups 3528 passed 0 trials 0 op 77440500
+groups N=60 6 x 12 x 9 op 77441864
+none N=60 groups 648 passed 0 trials 0 op 77443493
+top t=3 N=78 options=134,334,334 before=77498233 target 14948504
+groups N=78 62 x 67 x 67 op 77498233
+none N=78 groups 278318 passed 90 trials 3974 op 77498647
+top t=3 N=75 options=83,208,249 before=77499087 target 4298736
+groups N=75 52 x 52 x 88 op 77499087
+none N=75 groups 237952 passed 10 trials 52 op 77503366
+top t=3 N=72 options=65,120,144 before=77505112 target 1123200
+groups N=72 42 x 30 x 60 op 77505112
+none N=72 groups 75600 passed 0 trials 0 op 77509151
+top t=3 N=69 options=55,120,6 before=77510023 target 39600
+groups N=69 32 x 30 x 6 op 77510023
+none N=69 groups 5760 passed 0 trials 0 op 77516898
+top t=3 N=72 options=50,195,195 before=77518049 target 1901250
+groups N=72 22 x 70 x 70 op 77518049
+none N=72 groups 107800 passed 0 trials 0 op 77518049
+top t=3 N=72 options=65,150,195 before=77518051 target 1901250
+groups N=72 42 x 33 x 70 op 77518051
+none N=72 groups 97020 passed 0 trials 0 op 77519935
+top t=3 N=75 options=83,249,208 before=77520920 target 4298736
+groups N=75 52 x 88 x 52 op 77520920
+none N=75 groups 237952 passed 10 trials 52 op 77524832
+top t=3 N=72 options=65,195,150 before=77525276 target 1901250
+groups N=72 42 x 70 x 33 op 77525276
+none N=72 groups 97020 passed 0 trials 0 op 77532649
+top t=3 N=72 options=50,150,150 before=77532651 target 1125000
+groups N=72 22 x 33 x 33 op 77532651
+none N=72 groups 23958 passed 0 trials 0 op 77532651
+top t=3 N=69 options=42,126,114 before=77538669 target 603288
+groups N=69 22 x 33 x 54 op 77538669
+none N=69 groups 39204 passed 0 trials 0 op 77540472
+top t=3 N=66 options=34,102,6 before=77542701 target 20808
+groups N=66 14 x 21 x 6 op 77542701
+none N=66 groups 1764 passed 0 trials 0 op 77544858
+top t=3 N=66 options=34,102,42 before=77547030 target 145656
+groups N=66 14 x 21 x 12 op 77547030
+none N=66 groups 3528 passed 0 trials 0 op 77547030
+groups N=60 6 x 9 x 12 op 77551001
+none N=60 groups 648 passed 0 trials 0 op 77552675
+top t=3 N=66 options=34,102,102 before=77558514 target 353736
+groups N=66 14 x 36 x 36 op 77558514
+none N=66 groups 18144 passed 0 trials 0 op 77558514
+top t=3 N=72 options=65,144,120 before=77558578 target 1123200
+groups N=72 42 x 60 x 30 op 77558578
+none N=72 groups 75600 passed 0 trials 0 op 77575167
+top t=3 N=69 options=42,114,126 before=77576914 target 603288
+groups N=69 22 x 54 x 33 op 77576914
+none N=69 groups 39204 passed 0 trials 0 op 77578702
+top t=3 N=66 options=34,90,90 before=77582849 target 275400
+groups N=66 14 x 48 x 48 op 77582849
+none N=66 groups 32256 passed 0 trials 0 op 77582849
+groups N=63 14 x 30 x 6 op 77585215
+none N=63 groups 2520 passed 0 trials 0 op 77585935
+top t=3 N=69 options=55,6,120 before=77590872 target 39600
+groups N=69 32 x 6 x 30 op 77590872
+none N=69 groups 5760 passed 0 trials 0 op 77597588
+top t=3 N=66 options=34,6,102 before=77599335 target 20808
+groups N=66 14 x 6 x 21 op 77599335
+none N=66 groups 1764 passed 0 trials 0 op 77601477
+groups N=63 14 x 6 x 30 op 77604708
+none N=63 groups 2520 passed 0 trials 0 op 77605428
+groups N=60 14 x 6 x 6 op 77606421
+none N=60 groups 504 passed 0 trials 0 op 77606421
+top t=3 N=66 options=34,42,102 before=77609888 target 145656
+groups N=66 14 x 12 x 21 op 77609888
+none N=66 groups 3528 passed 0 trials 0 op 77609888
+groups N=60 6 x 12 x 9 op 77616993
+none N=60 groups 648 passed 0 trials 0 op 77618646
+top t=3 N=75 options=60,120,120 before=77715615 target 864000
+groups N=75 38 x 30 x 30 op 77715615
+none N=75 groups 34200 passed 0 trials 0 op 77765915
+top t=3 N=72 options=48,120,195 before=77797524 target 1123200
+groups N=72 35 x 30 x 70 op 77797524
+none N=72 groups 73500 passed 0 trials 0 op 77868756
+top t=3 N=69 options=40,120,120 before=78462124 target 576000
+groups N=69 27 x 30 x 54 op 78462124
+none N=69 groups 43740 passed 0 trials 0 op 78479716
+top t=3 N=66 options=34,120,6 before=79035870 target 24480
+groups N=66 21 x 30 x 6 op 79035870
+none N=66 groups 3780 passed 0 trials 0 op 79040168
+progress 80000000 time 115.6 stored 929514
+top t=3 N=66 options=34,102,102 before=80007310 target 353736
+groups N=66 21 x 21 x 36 op 80007310
+none N=66 groups 15876 passed 0 trials 0 op 80036342
+top t=3 N=72 options=48,195,120 before=80073193 target 1123200
+groups N=72 34 x 70 x 30 op 80073193
+none N=72 groups 71400 passed 0 trials 0 op 80149994
+top t=3 N=69 options=38,126,126 before=80152668 target 603288
+groups N=69 29 x 33 x 33 op 80152668
+none N=69 groups 31581 passed 0 trials 0 op 80209049
+top t=3 N=66 options=30,102,90 before=80210165 target 275400
+groups N=66 21 x 21 x 48 op 80210165
+none N=66 groups 21168 passed 0 trials 0 op 80218384
+groups N=63 15 x 21 x 6 op 80220981
+none N=63 groups 1890 passed 0 trials 0 op 80243368
+groups N=63 15 x 12 x 12 op 80246488
+none N=63 groups 2160 passed 0 trials 0 op 80247471
+groups N=63 4 x 30 x 12 op 80249353
+none N=63 groups 1440 passed 0 trials 0 op 80257638
+groups N=60 13 x 12 x 3 op 80259164
+none N=60 groups 468 passed 0 trials 0 op 80259433
+groups N=60 4 x 24 x 3 op 80260490
+none N=60 groups 288 passed 0 trials 0 op 80264870
+top t=3 N=69 options=40,120,120 before=80289255 target 576000
+groups N=69 26 x 54 x 30 op 80289255
+none N=69 groups 42120 passed 0 trials 0 op 80313944
+top t=3 N=66 options=34,102,102 before=80341183 target 353736
+groups N=66 20 x 36 x 21 op 80341183
+none N=66 groups 15120 passed 0 trials 0 op 80353126
+top t=3 N=66 options=30,90,102 before=80354291 target 275400
+groups N=66 21 x 48 x 21 op 80354291
+none N=66 groups 21168 passed 0 trials 0 op 80372542
+groups N=63 4 x 12 x 30 op 80373207
+none N=63 groups 1440 passed 0 trials 0 op 80377216
+groups N=63 15 x 30 x 30 op 80378663
+none N=63 groups 13500 passed 0 trials 0 op 80381520
+groups N=60 13 x 24 x 6 op 80382879
+none N=60 groups 1872 passed 0 trials 0 op 80386027
+groups N=60 4 x 12 x 12 op 80390617
+none N=60 groups 576 passed 0 trials 0 op 80394675
+groups N=60 13 x 24 x 12 op 80396379
+none N=60 groups 3744 passed 0 trials 0 op 80400211
+top t=3 N=66 options=34,6,120 before=80947869 target 24480
+groups N=66 20 x 6 x 30 op 80947869
+none N=66 groups 3600 passed 0 trials 0 op 80948868
+groups N=63 15 x 6 x 21 op 80952720
+none N=63 groups 1890 passed 0 trials 0 op 80953461
+groups N=60 13 x 6 x 24 op 80953979
+none N=60 groups 1872 passed 0 trials 0 op 80954065
+groups N=57 13 x 6 x 6 op 80956199
+none N=57 groups 468 passed 0 trials 0 op 80958141
+groups N=60 13 x 3 x 12 op 80986234
+none N=60 groups 468 passed 0 trials 0 op 80986236
+groups N=60 4 x 12 x 12 op 80986259
+none N=60 groups 576 passed 0 trials 0 op 80987968
+groups N=60 4 x 3 x 24 op 80990564
+none N=60 groups 288 passed 0 trials 0 op 80991377
+groups N=60 13 x 12 x 24 op 80991387
+none N=60 groups 3744 passed 0 trials 0 op 80991990
+groups N=57 13 x 12 x 12 op 80993379
+none N=57 groups 1872 passed 0 trials 0 op 80996034
+top t=3 N=75 options=60,120,120 before=81095851 target 864000
+groups N=75 38 x 30 x 30 op 81095851
+none N=75 groups 34200 passed 0 trials 0 op 81142131
+top t=3 N=72 options=48,120,195 before=81171921 target 1123200
+groups N=72 34 x 30 x 70 op 81171921
+none N=72 groups 71400 passed 0 trials 0 op 81232124
+top t=3 N=69 options=40,120,120 before=81241942 target 576000
+groups N=69 26 x 30 x 54 op 81241942
+none N=69 groups 42120 passed 0 trials 0 op 81253558
+top t=3 N=66 options=34,120,6 before=81266115 target 24480
+groups N=66 20 x 30 x 6 op 81266115
+none N=66 groups 3600 passed 0 trials 0 op 81270127
+top t=3 N=72 options=48,195,120 before=81301593 target 1123200
+groups N=72 35 x 70 x 30 op 81301593
+none N=72 groups 73500 passed 0 trials 0 op 81365726
+top t=3 N=69 options=38,126,126 before=81367990 target 603288
+groups N=69 29 x 33 x 33 op 81367990
+none N=69 groups 31581 passed 0 trials 0 op 81404055
+top t=3 N=66 options=30,102,90 before=81404901 target 275400
+groups N=66 21 x 21 x 48 op 81404901
+none N=66 groups 21168 passed 0 trials 0 op 81414354
+groups N=63 15 x 21 x 6 op 81416839
+none N=63 groups 1890 passed 0 trials 0 op 81423310
+top t=3 N=66 options=34,102,102 before=81427249 target 353736
+groups N=66 20 x 21 x 36 op 81427249
+none N=66 groups 15120 passed 0 trials 0 op 81429040
+top t=3 N=69 options=40,120,120 before=81437750 target 576000
+groups N=69 27 x 54 x 30 op 81437750
+none N=69 groups 43740 passed 0 trials 0 op 81458293
+top t=3 N=66 options=30,90,102 before=81459088 target 275400
+groups N=66 21 x 48 x 21 op 81459088
+none N=66 groups 21168 passed 0 trials 0 op 81472585
+top t=3 N=66 options=34,102,102 before=81484703 target 353736
+groups N=66 21 x 36 x 21 op 81484703
+none N=66 groups 15876 passed 0 trials 0 op 81491123
+groups N=63 15 x 30 x 30 op 81493283
+none N=63 groups 13500 passed 0 trials 0 op 81496224
+groups N=63 4 x 12 x 30 op 81498295
+none N=63 groups 1440 passed 0 trials 0 op 81502954
+groups N=60 13 x 24 x 6 op 81504222
+none N=60 groups 1872 passed 0 trials 0 op 81506452
+groups N=60 13 x 24 x 12 op 81508252
+none N=60 groups 3744 passed 0 trials 0 op 81511621
+groups N=60 4 x 12 x 12 op 81512944
+none N=60 groups 576 passed 0 trials 0 op 81516985
+groups N=63 4 x 30 x 12 op 81517720
+none N=63 groups 1440 passed 0 trials 0 op 81522756
+groups N=63 15 x 12 x 12 op 81523275
+none N=63 groups 2160 passed 0 trials 0 op 81523580
+groups N=60 4 x 24 x 3 op 81524673
+none N=60 groups 288 passed 0 trials 0 op 81528135
+groups N=60 13 x 12 x 3 op 81528745
+none N=60 groups 468 passed 0 trials 0 op 81528788
+top t=3 N=66 options=34,6,120 before=81532888 target 24480
+groups N=66 21 x 6 x 30 op 81532888
+none N=66 groups 3780 passed 0 trials 0 op 81533710
+groups N=63 15 x 6 x 21 op 81535374
+none N=63 groups 1890 passed 0 trials 0 op 81536145
+groups N=60 13 x 6 x 24 op 81537520
+none N=60 groups 1872 passed 0 trials 0 op 81537612
+groups N=57 13 x 6 x 6 op 81538398
+none N=57 groups 468 passed 0 trials 0 op 81540270
+groups N=60 13 x 12 x 24 op 81542460
+none N=60 groups 3744 passed 0 trials 0 op 81543027
+groups N=60 4 x 3 x 24 op 81544093
+none N=60 groups 288 passed 0 trials 0 op 81544925
+groups N=57 13 x 12 x 12 op 81545244
+none N=57 groups 1872 passed 0 trials 0 op 81547823
+groups N=60 4 x 12 x 12 op 81550410
+none N=60 groups 576 passed 0 trials 0 op 81551940
+groups N=60 13 x 3 x 12 op 81553065
+none N=60 groups 468 passed 0 trials 0 op 81553065
+top t=3 N=75 options=60,120,120 before=81651893 target 864000
+groups N=75 38 x 30 x 30 op 81651893
+none N=75 groups 34200 passed 0 trials 0 op 81698012
+top t=3 N=72 options=48,120,195 before=81729788 target 1123200
+groups N=72 35 x 30 x 70 op 81729788
+none N=72 groups 73500 passed 0 trials 0 op 81794063
+top t=3 N=69 options=40,120,120 before=81803701 target 576000
+groups N=69 27 x 30 x 54 op 81803701
+none N=69 groups 43740 passed 0 trials 0 op 81817076
+top t=3 N=66 options=34,120,6 before=81829361 target 24480
+groups N=66 21 x 30 x 6 op 81829361
+none N=66 groups 3780 passed 0 trials 0 op 81832700
+top t=3 N=72 options=48,195,120 before=82341527 target 1123200
+groups N=72 34 x 70 x 30 op 82341527
+none N=72 groups 71400 passed 0 trials 0 op 82417859
+top t=3 N=69 options=38,126,126 before=82420492 target 603288
+groups N=69 29 x 33 x 33 op 82420492
+none N=69 groups 31581 passed 0 trials 0 op 82473225
+top t=3 N=66 options=30,102,90 before=82474327 target 275400
+groups N=66 21 x 21 x 48 op 82474327
+none N=66 groups 21168 passed 0 trials 0 op 82481992
+groups N=63 15 x 21 x 6 op 82484418
+none N=63 groups 1890 passed 0 trials 0 op 82509631
+top t=3 N=66 options=34,102,102 before=82509991 target 353736
+groups N=66 21 x 21 x 36 op 82509991
+none N=66 groups 15876 passed 0 trials 0 op 82511371
+groups N=63 15 x 12 x 12 op 82514822
+none N=63 groups 2160 passed 0 trials 0 op 82515740
+groups N=63 4 x 30 x 12 op 82515746
+none N=63 groups 1440 passed 0 trials 0 op 82519898
+groups N=60 13 x 12 x 3 op 82520643
+none N=60 groups 468 passed 0 trials 0 op 82520893
+groups N=60 4 x 24 x 3 op 82521463
+none N=60 groups 288 passed 0 trials 0 op 82524490
+top t=3 N=69 options=40,120,120 before=82533700 target 576000
+groups N=69 26 x 54 x 30 op 82533700
+none N=69 groups 42120 passed 0 trials 0 op 82558270
+top t=3 N=66 options=30,90,102 before=82559413 target 275400
+groups N=66 21 x 48 x 21 op 82559413
+none N=66 groups 21168 passed 0 trials 0 op 82574430
+top t=3 N=66 options=34,102,102 before=82586556 target 353736
+groups N=66 20 x 36 x 21 op 82586556
+none N=66 groups 15120 passed 0 trials 0 op 82598161
+groups N=63 4 x 12 x 30 op 82598393
+none N=63 groups 1440 passed 0 trials 0 op 82602420
+groups N=63 15 x 30 x 30 op 82602428
+none N=63 groups 13500 passed 0 trials 0 op 82604195
+groups N=60 13 x 24 x 6 op 82604242
+none N=60 groups 1872 passed 0 trials 0 op 82607598
+groups N=60 4 x 12 x 12 op 82608559
+none N=60 groups 576 passed 0 trials 0 op 82612381
+groups N=60 13 x 24 x 12 op 82613601
+none N=60 groups 3744 passed 0 trials 0 op 82617149
+top t=3 N=66 options=34,6,120 before=82618998 target 24480
+groups N=66 20 x 6 x 30 op 82618998
+none N=66 groups 3600 passed 0 trials 0 op 82619891
+groups N=63 15 x 6 x 21 op 82622698
+none N=63 groups 1890 passed 0 trials 0 op 82623381
+groups N=60 13 x 6 x 24 op 82623884
+none N=60 groups 1872 passed 0 trials 0 op 82623933
+groups N=57 13 x 6 x 6 op 82624000
+none N=57 groups 468 passed 0 trials 0 op 82625813
+groups N=60 13 x 3 x 12 op 82641142
+none N=60 groups 468 passed 0 trials 0 op 82641146
+groups N=60 4 x 12 x 12 op 82641154
+none N=60 groups 576 passed 0 trials 0 op 82642386
+groups N=60 4 x 3 x 24 op 82643598
+none N=60 groups 288 passed 0 trials 0 op 82644407
+groups N=60 13 x 12 x 24 op 82644411
+none N=60 groups 3744 passed 0 trials 0 op 82644944
+groups N=57 13 x 12 x 12 op 82645547
+none N=57 groups 1872 passed 0 trials 0 op 82647838
+top t=3 N=75 options=60,120,120 before=82742653 target 864000
+groups N=75 38 x 30 x 30 op 82742653
+none N=75 groups 34200 passed 0 trials 0 op 82786822
+top t=3 N=72 options=48,120,195 before=82816753 target 1123200
+groups N=72 34 x 30 x 70 op 82816753
+none N=72 groups 71400 passed 0 trials 0 op 82876478
+top t=3 N=69 options=40,120,120 before=82886294 target 576000
+groups N=69 26 x 30 x 54 op 82886294
+none N=69 groups 42120 passed 0 trials 0 op 82897770
+top t=3 N=66 options=34,120,6 before=82910310 target 24480
+groups N=66 20 x 30 x 6 op 82910310
+none N=66 groups 3600 passed 0 trials 0 op 82914233
+top t=3 N=66 options=34,102,102 before=82914751 target 353736
+groups N=66 20 x 21 x 36 op 82914751
+none N=66 groups 15120 passed 0 trials 0 op 82915824
+top t=3 N=72 options=48,195,120 before=82945781 target 1123200
+groups N=72 35 x 70 x 30 op 82945781
+none N=72 groups 73500 passed 0 trials 0 op 83007861
+top t=3 N=69 options=38,126,126 before=83010085 target 603288
+groups N=69 29 x 33 x 33 op 83010085
+none N=69 groups 31581 passed 0 trials 0 op 83041426
+top t=3 N=66 options=30,102,90 before=83042246 target 275400
+groups N=66 21 x 21 x 48 op 83042246
+none N=66 groups 21168 passed 0 trials 0 op 83047900
+groups N=63 15 x 21 x 6 op 83050327
+none N=63 groups 1890 passed 0 trials 0 op 83057549
+groups N=63 15 x 12 x 12 op 83062287
+none N=63 groups 2160 passed 0 trials 0 op 83062935
+groups N=63 4 x 30 x 12 op 83062941
+none N=63 groups 1440 passed 0 trials 0 op 83066087
+groups N=60 13 x 12 x 3 op 83066256
+none N=60 groups 468 passed 0 trials 0 op 83066512
+groups N=60 4 x 24 x 3 op 83066517
+none N=60 groups 288 passed 0 trials 0 op 83069048
+top t=3 N=69 options=40,120,120 before=83077559 target 576000
+groups N=69 27 x 54 x 30 op 83077559
+none N=69 groups 43740 passed 0 trials 0 op 83097204
+top t=3 N=66 options=34,102,102 before=83109268 target 353736
+groups N=66 21 x 36 x 21 op 83109268
+none N=66 groups 15876 passed 0 trials 0 op 83115395
+top t=3 N=66 options=30,90,102 before=83116152 target 275400
+groups N=66 21 x 48 x 21 op 83116152
+none N=66 groups 21168 passed 0 trials 0 op 83127200
+groups N=63 4 x 12 x 30 op 83127428
+none N=63 groups 1440 passed 0 trials 0 op 83131209
+groups N=63 15 x 30 x 30 op 83131225
+none N=63 groups 13500 passed 0 trials 0 op 83132684
+groups N=60 13 x 24 x 6 op 83133188
+none N=60 groups 1872 passed 0 trials 0 op 83135282
+groups N=60 4 x 12 x 12 op 83135579
+none N=60 groups 576 passed 0 trials 0 op 83139406
+groups N=60 13 x 24 x 12 op 83140510
+none N=60 groups 3744 passed 0 trials 0 op 83143792
+top t=3 N=66 options=34,6,120 before=83146414 target 24480
+groups N=66 21 x 6 x 30 op 83146414
+none N=66 groups 3780 passed 0 trials 0 op 83147228
+groups N=63 15 x 6 x 21 op 83148695
+none N=63 groups 1890 passed 0 trials 0 op 83149358
+groups N=60 13 x 6 x 24 op 83150721
+none N=60 groups 1872 passed 0 trials 0 op 83150758
+groups N=57 13 x 6 x 6 op 83152409
+none N=57 groups 468 passed 0 trials 0 op 83154185
+groups N=60 13 x 3 x 12 op 83156511
+none N=60 groups 468 passed 0 trials 0 op 83156515
+groups N=60 4 x 12 x 12 op 83156523
+none N=60 groups 576 passed 0 trials 0 op 83157817
+groups N=60 4 x 3 x 24 op 83158190
+none N=60 groups 288 passed 0 trials 0 op 83159090
+groups N=60 13 x 12 x 24 op 83159093
+none N=60 groups 3744 passed 0 trials 0 op 83159919
+groups N=57 13 x 12 x 12 op 83160405
+none N=57 groups 1872 passed 0 trials 0 op 83162789
+top t=3 N=72 options=5,120,120 before=83166391 target 72000
+groups N=72 5 x 30 x 30 op 83166391
+none N=72 groups 4500 passed 0 trials 0 op 83192305
+top t=3 N=69 options=4,120,165 before=83192844 target 79200
+groups N=69 4 x 30 x 52 op 83192844
+none N=69 groups 6240 passed 0 trials 0 op 83194017
+top t=3 N=66 options=4,120,102 before=83195360 target 48960
+groups N=66 4 x 30 x 36 op 83195360
+none N=66 groups 4320 passed 0 trials 0 op 83195378
+groups N=63 4 x 30 x 6 op 83746503
+none N=63 groups 720 passed 0 trials 0 op 83746515
+top t=3 N=69 options=4,165,120 before=83748001 target 79200
+groups N=69 4 x 52 x 30 op 83748001
+none N=69 groups 6240 passed 0 trials 0 op 83749105
+top t=3 N=66 options=4,102,102 before=83749172 target 41616
+groups N=66 4 x 21 x 21 op 83749172
+none N=66 groups 1764 passed 0 trials 0 op 83749637
+groups N=63 4 x 21 x 30 op 83749696
+none N=63 groups 2520 passed 0 trials 0 op 83749927
+groups N=60 4 x 21 x 6 op 83751342
+none N=60 groups 504 passed 0 trials 0 op 83751441
+top t=3 N=66 options=4,102,120 before=83752191 target 48960
+groups N=66 4 x 36 x 30 op 83752191
+none N=66 groups 4320 passed 0 trials 0 op 83752203
+groups N=63 4 x 30 x 21 op 83752271
+none N=63 groups 2520 passed 0 trials 0 op 83752271
+groups N=60 4 x 24 x 24 op 83752330
+none N=60 groups 2304 passed 0 trials 0 op 83752330
+groups N=57 4 x 24 x 6 op 83753818
+none N=57 groups 576 passed 0 trials 0 op 83753833
+groups N=63 4 x 6 x 30 op 83755715
+none N=63 groups 720 passed 0 trials 0 op 83755730
+groups N=60 4 x 6 x 21 op 83755823
+none N=60 groups 504 passed 0 trials 0 op 83755829
+groups N=57 4 x 6 x 24 op 83756367
+none N=57 groups 576 passed 0 trials 0 op 83756367
+groups N=54 4 x 6 x 6 op 83756678
+none N=54 groups 144 passed 0 trials 0 op 83756765
+top t=3 N=72 options=5,120,120 before=83780870 target 72000
+groups N=72 5 x 30 x 30 op 83780870
+none N=72 groups 4500 passed 0 trials 0 op 83780870
+top t=3 N=69 options=4,120,165 before=83780888 target 79200
+groups N=69 4 x 30 x 52 op 83780888
+none N=69 groups 6240 passed 0 trials 0 op 83780888
+top t=3 N=66 options=4,120,102 before=83782203 target 48960
+groups N=66 4 x 30 x 36 op 83782203
+none N=66 groups 4320 passed 0 trials 0 op 83782215
+groups N=63 4 x 30 x 6 op 83782663
+none N=63 groups 720 passed 0 trials 0 op 83782675
+top t=3 N=69 options=4,165,120 before=83783121 target 79200
+groups N=69 4 x 52 x 30 op 83783121
+none N=69 groups 6240 passed 0 trials 0 op 83783121
+top t=3 N=66 options=4,102,102 before=83783140 target 41616
+groups N=66 4 x 21 x 21 op 83783140
+none N=66 groups 1764 passed 0 trials 0 op 83783140
+groups N=63 4 x 21 x 30 op 83783171
+none N=63 groups 2520 passed 0 trials 0 op 83783171
+groups N=60 4 x 21 x 6 op 83784500
+none N=60 groups 504 passed 0 trials 0 op 83784500
+top t=3 N=66 options=4,102,120 before=83784949 target 48960
+groups N=66 4 x 36 x 30 op 83784949
+none N=66 groups 4320 passed 0 trials 0 op 83784955
+groups N=63 4 x 30 x 21 op 83784980
+none N=63 groups 2520 passed 0 trials 0 op 83784980
+groups N=60 4 x 24 x 24 op 83785009
+none N=60 groups 2304 passed 0 trials 0 op 83785009
+groups N=57 4 x 24 x 6 op 83786442
+none N=57 groups 576 passed 0 trials 0 op 83786442
+groups N=63 4 x 6 x 30 op 83787280
+none N=63 groups 720 passed 0 trials 0 op 83787289
+groups N=60 4 x 6 x 21 op 83787332
+none N=60 groups 504 passed 0 trials 0 op 83787332
+groups N=57 4 x 6 x 24 op 83787387
+none N=57 groups 576 passed 0 trials 0 op 83787387
+groups N=54 4 x 6 x 6 op 83787472
+none N=54 groups 144 passed 0 trials 0 op 83787472
+top t=3 N=72 options=5,120,120 before=83798098 target 72000
+groups N=72 5 x 30 x 30 op 83798098
+none N=72 groups 4500 passed 0 trials 0 op 83823787
+top t=3 N=69 options=4,120,165 before=83934660 target 79200
+groups N=69 4 x 30 x 52 op 83934660
+none N=69 groups 6240 passed 0 trials 0 op 83935566
+top t=3 N=66 options=4,120,102 before=83936056 target 48960
+groups N=66 4 x 30 x 36 op 83936056
+none N=66 groups 4320 passed 0 trials 0 op 83936074
+groups N=63 4 x 30 x 6 op 83936188
+none N=63 groups 720 passed 0 trials 0 op 83936206
+top t=3 N=69 options=4,165,120 before=84033109 target 79200
+groups N=69 4 x 52 x 30 op 84033109
+none N=69 groups 6240 passed 0 trials 0 op 84034024
+top t=3 N=66 options=4,102,102 before=84034076 target 41616
+groups N=66 4 x 21 x 21 op 84034076
+none N=66 groups 1764 passed 0 trials 0 op 84034370
+groups N=63 4 x 21 x 30 op 84034431
+none N=63 groups 2520 passed 0 trials 0 op 84034464
+groups N=60 4 x 21 x 6 op 84036292
+none N=60 groups 504 passed 0 trials 0 op 84036394
+top t=3 N=66 options=4,102,120 before=84038252 target 48960
+groups N=66 4 x 36 x 30 op 84038252
+none N=66 groups 4320 passed 0 trials 0 op 84038264
+groups N=63 4 x 30 x 21 op 84038312
+none N=63 groups 2520 passed 0 trials 0 op 84038312
+groups N=60 4 x 24 x 24 op 84038376
+none N=60 groups 2304 passed 0 trials 0 op 84038376
+groups N=57 4 x 24 x 6 op 84039805
+none N=57 groups 576 passed 0 trials 0 op 84039811
+groups N=63 4 x 6 x 30 op 84040610
+none N=63 groups 720 passed 0 trials 0 op 84040631
+groups N=60 4 x 6 x 21 op 84040718
+none N=60 groups 504 passed 0 trials 0 op 84040724
+groups N=57 4 x 6 x 24 op 84041334
+none N=57 groups 576 passed 0 trials 0 op 84041334
+groups N=54 4 x 6 x 6 op 84041560
+none N=54 groups 144 passed 0 trials 0 op 84041650
+top t=3 N=72 options=5,120,120 before=84050015 target 72000
+groups N=72 5 x 30 x 30 op 84050015
+none N=72 groups 4500 passed 0 trials 0 op 84050015
+top t=3 N=69 options=4,120,165 before=84052645 target 79200
+groups N=69 4 x 30 x 52 op 84052645
+none N=69 groups 6240 passed 0 trials 0 op 84052645
+top t=3 N=66 options=4,120,102 before=84053103 target 48960
+groups N=66 4 x 30 x 36 op 84053103
+none N=66 groups 4320 passed 0 trials 0 op 84053115
+groups N=63 4 x 30 x 6 op 84053203
+none N=63 groups 720 passed 0 trials 0 op 84053221
+top t=3 N=69 options=4,165,120 before=84056642 target 79200
+groups N=69 4 x 52 x 30 op 84056642
+none N=69 groups 6240 passed 0 trials 0 op 84056642
+top t=3 N=66 options=4,102,102 before=84056674 target 41616
+groups N=66 4 x 21 x 21 op 84056674
+none N=66 groups 1764 passed 0 trials 0 op 84056674
+groups N=63 4 x 21 x 30 op 84056697
+none N=63 groups 2520 passed 0 trials 0 op 84056697
+groups N=60 4 x 21 x 6 op 84058024
+none N=60 groups 504 passed 0 trials 0 op 84058024
+top t=3 N=66 options=4,102,120 before=84059312 target 48960
+groups N=66 4 x 36 x 30 op 84059312
+none N=66 groups 4320 passed 0 trials 0 op 84059318
+groups N=63 4 x 30 x 21 op 84059360
+none N=63 groups 2520 passed 0 trials 0 op 84059360
+groups N=60 4 x 24 x 24 op 84059386
+none N=60 groups 2304 passed 0 trials 0 op 84059386
+groups N=57 4 x 24 x 6 op 84060790
+none N=57 groups 576 passed 0 trials 0 op 84060790
+groups N=63 4 x 6 x 30 op 84061226
+none N=63 groups 720 passed 0 trials 0 op 84061241
+groups N=60 4 x 6 x 21 op 84061306
+none N=60 groups 504 passed 0 trials 0 op 84061306
+groups N=57 4 x 6 x 24 op 84061384
+none N=57 groups 576 passed 0 trials 0 op 84061384
+groups N=54 4 x 6 x 6 op 84061463
+none N=54 groups 144 passed 0 trials 0 op 84061463
+top t=3 N=69 options=7,24,24 before=84066176 target 4032
+groups N=69 7 x 12 x 12 op 84066176
+none N=69 groups 1008 passed 0 trials 0 op 84067949
+top t=3 N=72 options=22,120,120 before=84108940 target 316800
+groups N=72 11 x 30 x 30 op 84108940
+none N=72 groups 9900 passed 0 trials 0 op 84138589
+top t=3 N=66 options=14,102,102 before=84138805 target 145656
+groups N=66 7 x 21 x 21 op 84138805
+none N=66 groups 3087 passed 0 trials 0 op 84139543
+groups N=60 7 x 24 x 24 op 84139971
+none N=60 groups 4032 passed 0 trials 0 op 84140028
+groups N=57 7 x 24 x 12 op 84145896
+none N=57 groups 2016 passed 0 trials 0 op 84146091
+groups N=60 7 x 12 x 12 op 84150639
+none N=60 groups 1008 passed 0 trials 0 op 84150639
+groups N=57 7 x 12 x 24 op 84153406
+none N=57 groups 2016 passed 0 trials 0 op 84153409
+groups N=54 7 x 12 x 12 op 84153592
+none N=54 groups 1008 passed 0 trials 0 op 84153955
+top t=3 N=72 options=22,120,120 before=84161191 target 316800
+groups N=72 15 x 30 x 30 op 84161191
+none N=72 groups 13500 passed 0 trials 0 op 84189427
+top t=3 N=66 options=14,102,102 before=84190247 target 145656
+groups N=66 8 x 21 x 21 op 84190247
+none N=66 groups 3528 passed 0 trials 0 op 84191540
+groups N=60 8 x 12 x 12 op 84191641
+none N=60 groups 1152 passed 0 trials 0 op 84191695
+groups N=60 8 x 24 x 24 op 84200058
+none N=60 groups 4608 passed 0 trials 0 op 84200328
+groups N=57 8 x 24 x 12 op 84200453
+none N=57 groups 2304 passed 0 trials 0 op 84200717
+groups N=57 8 x 12 x 24 op 84203200
+none N=57 groups 2304 passed 0 trials 0 op 84203200
+groups N=54 8 x 12 x 12 op 84203357
+none N=54 groups 1152 passed 0 trials 0 op 84203685
+top t=3 N=69 options=1,24,24 before=84224869 target 576
+top t=3 N=69 options=7,24,24 before=84244455 target 4032
+groups N=69 5 x 12 x 12 op 84244455
+none N=69 groups 720 passed 0 trials 0 op 84246090
+top t=3 N=69 options=1,24,24 before=84256543 target 576
+top t=3 N=69 options=7,24,24 before=84263019 target 4032
+groups N=69 7 x 12 x 12 op 84263019
+none N=69 groups 1008 passed 0 trials 0 op 84263019
+top t=3 N=72 options=22,120,120 before=84273911 target 316800
+groups N=72 15 x 30 x 30 op 84273911
+none N=72 groups 13500 passed 0 trials 0 op 84301964
+top t=3 N=66 options=14,102,102 before=84302623 target 145656
+groups N=66 8 x 21 x 21 op 84302623
+none N=66 groups 3528 passed 0 trials 0 op 84303736
+groups N=60 8 x 12 x 12 op 84304223
+none N=60 groups 1152 passed 0 trials 0 op 84304286
+groups N=60 8 x 24 x 24 op 84311743
+none N=60 groups 4608 passed 0 trials 0 op 84311824
+groups N=57 8 x 24 x 12 op 84311953
+none N=57 groups 2304 passed 0 trials 0 op 84312145
+groups N=57 8 x 12 x 24 op 84314860
+none N=57 groups 2304 passed 0 trials 0 op 84314860
+groups N=54 8 x 12 x 12 op 84315012
+none N=54 groups 1152 passed 0 trials 0 op 84315298
+top t=3 N=72 options=22,120,120 before=84315844 target 316800
+groups N=72 11 x 30 x 30 op 84315844
+none N=72 groups 9900 passed 0 trials 0 op 84321838
+top t=3 N=66 options=14,102,102 before=84322203 target 145656
+groups N=66 7 x 21 x 21 op 84322203
+none N=66 groups 3087 passed 0 trials 0 op 84322713
+groups N=60 7 x 24 x 24 op 84323081
+none N=60 groups 4032 passed 0 trials 0 op 84323081
+groups N=57 7 x 24 x 12 op 84325564
+none N=57 groups 2016 passed 0 trials 0 op 84325732
+groups N=60 7 x 12 x 12 op 84327668
+none N=60 groups 1008 passed 0 trials 0 op 84327668
+groups N=57 7 x 12 x 24 op 84330277
+none N=57 groups 2016 passed 0 trials 0 op 84330277
+groups N=54 7 x 12 x 12 op 84330431
+none N=54 groups 1008 passed 0 trials 0 op 84330713
+top t=3 N=72 options=22,120,120 before=84337568 target 316800
+groups N=72 11 x 30 x 30 op 84337568
+none N=72 groups 9900 passed 0 trials 0 op 84364772
+top t=3 N=66 options=14,102,102 before=84365203 target 145656
+groups N=66 7 x 21 x 21 op 84365203
+none N=66 groups 3087 passed 0 trials 0 op 84366289
+groups N=60 7 x 24 x 24 op 84366709
+none N=60 groups 4032 passed 0 trials 0 op 84366949
+groups N=57 7 x 24 x 12 op 84369422
+none N=57 groups 2016 passed 0 trials 0 op 84369614
+groups N=60 7 x 12 x 12 op 84372011
+none N=60 groups 1008 passed 0 trials 0 op 84372011
+groups N=57 7 x 12 x 24 op 84373993
+none N=57 groups 2016 passed 0 trials 0 op 84373993
+groups N=54 7 x 12 x 12 op 84374128
+none N=54 groups 1008 passed 0 trials 0 op 84374347
+top t=3 N=69 options=1,24,24 before=84376231 target 576
+top t=3 N=72 options=22,120,120 before=84386148 target 316800
+groups N=72 15 x 30 x 30 op 84386148
+none N=72 groups 13500 passed 0 trials 0 op 84414200
+top t=3 N=66 options=14,102,102 before=84414675 target 145656
+groups N=66 8 x 21 x 21 op 84414675
+none N=66 groups 3528 passed 0 trials 0 op 84415707
+groups N=60 8 x 12 x 12 op 84416020
+none N=60 groups 1152 passed 0 trials 0 op 84416083
+groups N=60 8 x 24 x 24 op 84421313
+none N=60 groups 4608 passed 0 trials 0 op 84421376
+groups N=57 8 x 24 x 12 op 84421490
+none N=57 groups 2304 passed 0 trials 0 op 84421682
+groups N=57 8 x 12 x 24 op 84423491
+none N=57 groups 2304 passed 0 trials 0 op 84423491
+groups N=54 8 x 12 x 12 op 84423637
+none N=54 groups 1152 passed 0 trials 0 op 84423915
+frontier 2 N81 100000 18,6,3 6,18,3 15,0,12
+top t=3 N=69 options=1,24,24 before=84428824 target 576
+top t=3 N=69 options=7,24,24 before=84438094 target 4032
+groups N=69 5 x 12 x 12 op 84438094
+none N=69 groups 720 passed 0 trials 0 op 84438094
+top t=3 N=66 options=9,24,24 before=84443415 target 5184
+groups N=66 6 x 12 x 12 op 84443415
+none N=66 groups 864 passed 4 trials 6 op 84446825
+top t=3 N=66 options=3,24,24 before=84487078 target 1728
+groups N=66 3 x 12 x 12 op 84487078
+none N=66 groups 432 passed 4 trials 4 op 84488043
+groups N=60 5 x 9 x 9 op 84488118
+none N=60 groups 405 passed 0 trials 0 op 84490185
+top t=3 N=66 options=3,24,24 before=84496050 target 1728
+groups N=66 3 x 12 x 12 op 84496050
+none N=66 groups 432 passed 4 trials 4 op 84496620
+top t=3 N=66 options=9,24,24 before=84496745 target 5184
+groups N=66 6 x 12 x 12 op 84496745
+none N=66 groups 864 passed 4 trials 6 op 84498294
+groups N=60 5 x 9 x 9 op 84498622
+none N=60 groups 405 passed 0 trials 0 op 84499307
+top t=3 N=66 options=3,24,24 before=84503617 target 1728
+groups N=66 3 x 12 x 12 op 84503617
+none N=66 groups 432 passed 4 trials 4 op 84504015
+top t=3 N=66 options=9,24,24 before=84504133 target 5184
+groups N=66 9 x 12 x 12 op 84504133
+none N=66 groups 1296 passed 6 trials 6 op 84505903
+groups N=60 7 x 9 x 9 op 84506798
+none N=60 groups 567 passed 0 trials 0 op 84507525
+top t=3 N=66 options=9,24,24 before=84513854 target 5184
+groups N=66 6 x 12 x 12 op 84513854
+none N=66 groups 864 passed 4 trials 6 op 84515794
+groups N=60 5 x 9 x 9 op 84515986
+none N=60 groups 405 passed 0 trials 0 op 84516169
+top t=3 N=66 options=3,24,24 before=84522493 target 1728
+groups N=66 3 x 12 x 12 op 84522493
+none N=66 groups 432 passed 4 trials 4 op 84522891
+top t=3 N=66 options=9,24,24 before=84522984 target 5184
+groups N=66 9 x 12 x 12 op 84522984
+none N=66 groups 1296 passed 6 trials 6 op 84524642
+groups N=60 7 x 9 x 9 op 84525045
+none N=60 groups 567 passed 0 trials 0 op 84525647
+top t=3 N=66 options=9,24,24 before=84530946 target 5184
+groups N=66 9 x 12 x 12 op 84530946
+none N=66 groups 1296 passed 6 trials 6 op 84532665
+top t=3 N=66 options=3,24,24 before=84532737 target 1728
+groups N=66 3 x 12 x 12 op 84532737
+none N=66 groups 432 passed 4 trials 4 op 84532737
+groups N=60 7 x 9 x 9 op 84533945
+none N=60 groups 567 passed 0 trials 0 op 84535689
+top t=2 N=72 options=9,15,9 before=84544370 target 1215
+top t=3 N=72 options=72,108,51 before=84568580 target 396576
+groups N=72 42 x 63 x 28 op 84568580
+none N=72 groups 74088 passed 100 trials 112 op 85191868
+groups N=63 18 x 9 x 22 op 85197757
+none N=63 groups 3564 passed 2 trials 2 op 85375401
+groups N=63 18 x 9 x 22 op 85379358
+none N=63 groups 3564 passed 2 trials 2 op 85468856
+groups N=60 8 x 15 x 6 op 85470628
+none N=60 groups 720 passed 0 trials 0 op 85472696
+groups N=60 8 x 15 x 6 op 85474383
+none N=60 groups 720 passed 0 trials 0 op 85474765
+groups N=63 5 x 30 x 22 op 85476587
+none N=63 groups 3300 passed 2 trials 2 op 85544273
+groups N=54 4 x 6 x 6 op 85547054
+none N=54 groups 144 passed 0 trials 0 op 85547090
+groups N=54 4 x 6 x 22 op 85547452
+none N=54 groups 528 passed 0 trials 0 op 85547675
+groups N=63 5 x 30 x 22 op 85550961
+none N=63 groups 3300 passed 2 trials 2 op 85612082
+groups N=54 4 x 6 x 22 op 85612409
+none N=54 groups 528 passed 0 trials 0 op 85612612
+groups N=54 4 x 6 x 6 op 85612879
+none N=54 groups 144 passed 0 trials 0 op 85612909
+groups N=63 5 x 30 x 22 op 85613435
+none N=63 groups 3300 passed 2 trials 2 op 85613435
+groups N=54 4 x 6 x 6 op 85613582
+none N=54 groups 144 passed 0 trials 0 op 85613582
+groups N=54 4 x 6 x 22 op 85613657
+none N=54 groups 528 passed 0 trials 0 op 85613845
+groups N=63 5 x 30 x 22 op 85614764
+none N=63 groups 3300 passed 2 trials 2 op 85614764
+groups N=54 4 x 6 x 6 op 85614879
+none N=54 groups 144 passed 0 trials 0 op 85614879
+groups N=54 4 x 6 x 22 op 85614996
+none N=54 groups 528 passed 0 trials 0 op 85615168
+groups N=60 7 x 12 x 6 op 85617251
+none N=60 groups 504 passed 0 trials 0 op 85623086
+groups N=60 5 x 12 x 6 op 85626739
+none N=60 groups 360 passed 0 trials 0 op 85632612
+groups N=60 7 x 12 x 6 op 85633605
+none N=60 groups 504 passed 0 trials 0 op 85633605
+groups N=60 5 x 12 x 6 op 85635041
+none N=60 groups 360 passed 0 trials 0 op 85635041
+top t=2 N=72 options=9,15,9 before=85636866 target 1215
+top t=3 N=72 options=72,108,51 before=85645650 target 396576
+groups N=72 42 x 63 x 28 op 85645650
+none N=72 groups 74088 passed 100 trials 112 op 85645650
+groups N=63 18 x 9 x 22 op 85648116
+none N=63 groups 3564 passed 2 trials 2 op 85648116
+groups N=63 18 x 9 x 22 op 85649439
+none N=63 groups 3564 passed 2 trials 2 op 85649439
+groups N=60 8 x 15 x 6 op 85650785
+none N=60 groups 720 passed 0 trials 0 op 85650785
+groups N=60 8 x 15 x 6 op 85652090
+none N=60 groups 720 passed 0 trials 0 op 85652090
+groups N=63 5 x 30 x 22 op 85653855
+none N=63 groups 3300 passed 2 trials 2 op 85653855
+groups N=54 4 x 6 x 6 op 85655758
+none N=54 groups 144 passed 0 trials 0 op 85655758
+groups N=54 4 x 6 x 22 op 85655951
+none N=54 groups 528 passed 0 trials 0 op 85655951
+groups N=63 5 x 30 x 22 op 85658382
+none N=63 groups 3300 passed 2 trials 2 op 85658382
+groups N=54 4 x 6 x 22 op 85658657
+none N=54 groups 528 passed 0 trials 0 op 85658657
+groups N=54 4 x 6 x 6 op 85658798
+none N=54 groups 144 passed 0 trials 0 op 85658798
+groups N=63 5 x 30 x 22 op 85659142
+none N=63 groups 3300 passed 2 trials 2 op 85659142
+groups N=54 4 x 6 x 6 op 85659266
+none N=54 groups 144 passed 0 trials 0 op 85659266
+groups N=54 4 x 6 x 22 op 85659323
+none N=54 groups 528 passed 0 trials 0 op 85659323
+groups N=63 5 x 30 x 22 op 85659744
+none N=63 groups 3300 passed 2 trials 2 op 85659744
+groups N=54 4 x 6 x 6 op 85659832
+none N=54 groups 144 passed 0 trials 0 op 85659832
+groups N=54 4 x 6 x 22 op 85659922
+none N=54 groups 528 passed 0 trials 0 op 85659922
+groups N=60 7 x 12 x 6 op 85661991
+none N=60 groups 504 passed 0 trials 0 op 85661991
+groups N=60 5 x 12 x 6 op 85664705
+none N=60 groups 360 passed 0 trials 0 op 85664705
+groups N=60 7 x 12 x 6 op 85665363
+none N=60 groups 504 passed 0 trials 0 op 85665363
+groups N=60 5 x 12 x 6 op 85666190
+none N=60 groups 360 passed 0 trials 0 op 85666190
+top t=2 N=72 options=9,9,15 before=85667722 target 1215
+top t=3 N=72 options=72,51,108 before=85668007 target 396576
+groups N=72 42 x 28 x 63 op 85668007
+none N=72 groups 74088 passed 100 trials 112 op 85776593
+groups N=63 18 x 22 x 9 op 85776618
+none N=63 groups 3564 passed 2 trials 2 op 86079053
+groups N=63 18 x 22 x 9 op 86079055
+none N=63 groups 3564 passed 2 trials 2 op 86093476
+groups N=60 8 x 6 x 15 op 86093524
+none N=60 groups 720 passed 0 trials 0 op 86093741
+groups N=60 8 x 6 x 15 op 86093743
+none N=60 groups 720 passed 0 trials 0 op 86093924
+groups N=63 5 x 22 x 30 op 86094159
+none N=63 groups 3300 passed 2 trials 2 op 86100279
+groups N=54 4 x 6 x 6 op 86100282
+none N=54 groups 144 passed 0 trials 0 op 86100285
+groups N=54 4 x 22 x 6 op 86100324
+none N=54 groups 528 passed 0 trials 0 op 86100324
+groups N=63 5 x 22 x 30 op 86100779
+none N=63 groups 3300 passed 2 trials 2 op 86100863
+groups N=54 4 x 22 x 6 op 86100878
+none N=54 groups 528 passed 0 trials 0 op 86100878
+groups N=54 4 x 6 x 6 op 86100880
+none N=54 groups 144 passed 0 trials 0 op 86100880
+groups N=63 5 x 22 x 30 op 86101189
+none N=63 groups 3300 passed 2 trials 2 op 86101189
+groups N=54 4 x 6 x 6 op 86101193
+none N=54 groups 144 passed 0 trials 0 op 86101193
+groups N=54 4 x 22 x 6 op 86101195
+none N=54 groups 528 passed 0 trials 0 op 86101195
+groups N=63 5 x 22 x 30 op 86101505
+none N=63 groups 3300 passed 2 trials 2 op 86101505
+groups N=54 4 x 6 x 6 op 86101509
+none N=54 groups 144 passed 0 trials 0 op 86101509
+groups N=54 4 x 22 x 6 op 86101511
+none N=54 groups 528 passed 0 trials 0 op 86101511
+groups N=60 7 x 6 x 12 op 86101645
+none N=60 groups 504 passed 0 trials 0 op 86101705
+groups N=60 5 x 6 x 12 op 86102323
+none N=60 groups 360 passed 0 trials 0 op 86102323
+groups N=60 7 x 6 x 12 op 86102680
+none N=60 groups 504 passed 0 trials 0 op 86102680
+groups N=60 5 x 6 x 12 op 86103233
+none N=60 groups 360 passed 0 trials 0 op 86103233
+top t=2 N=72 options=9,9,15 before=86106744 target 1215
+top t=3 N=72 options=72,51,108 before=86107029 target 396576
+groups N=72 42 x 28 x 63 op 86107029
+none N=72 groups 74088 passed 100 trials 112 op 86107029
+groups N=63 18 x 22 x 9 op 86107054
+none N=63 groups 3564 passed 2 trials 2 op 86107054
+groups N=63 18 x 22 x 9 op 86107056
+none N=63 groups 3564 passed 2 trials 2 op 86107056
+groups N=60 8 x 6 x 15 op 86107104
+none N=60 groups 720 passed 0 trials 0 op 86107104
+groups N=60 8 x 6 x 15 op 86107106
+none N=60 groups 720 passed 0 trials 0 op 86107106
+groups N=63 5 x 22 x 30 op 86107269
+none N=63 groups 3300 passed 2 trials 2 op 86107269
+groups N=54 4 x 6 x 6 op 86107272
+none N=54 groups 144 passed 0 trials 0 op 86107272
+groups N=54 4 x 22 x 6 op 86107301
+none N=54 groups 528 passed 0 trials 0 op 86107301
+groups N=63 5 x 22 x 30 op 86107705
+none N=63 groups 3300 passed 2 trials 2 op 86107705
+groups N=54 4 x 22 x 6 op 86107710
+none N=54 groups 528 passed 0 trials 0 op 86107710
+groups N=54 4 x 6 x 6 op 86107712
+none N=54 groups 144 passed 0 trials 0 op 86107712
+groups N=63 5 x 22 x 30 op 86107970
+none N=63 groups 3300 passed 2 trials 2 op 86107970
+groups N=54 4 x 6 x 6 op 86107974
+none N=54 groups 144 passed 0 trials 0 op 86107974
+groups N=54 4 x 22 x 6 op 86107976
+none N=54 groups 528 passed 0 trials 0 op 86107976
+groups N=63 5 x 22 x 30 op 86108272
+none N=63 groups 3300 passed 2 trials 2 op 86108272
+groups N=54 4 x 6 x 6 op 86108276
+none N=54 groups 144 passed 0 trials 0 op 86108276
+groups N=54 4 x 22 x 6 op 86108278
+none N=54 groups 528 passed 0 trials 0 op 86108278
+groups N=60 7 x 6 x 12 op 86108403
+none N=60 groups 504 passed 0 trials 0 op 86108403
+groups N=60 5 x 6 x 12 op 86109002
+none N=60 groups 360 passed 0 trials 0 op 86109002
+groups N=60 7 x 6 x 12 op 86109331
+none N=60 groups 504 passed 0 trials 0 op 86109331
+groups N=60 5 x 6 x 12 op 86109887
+none N=60 groups 360 passed 0 trials 0 op 86109887
+top t=2 N=72 options=3,15,15 before=86110768 target 675
+top t=3 N=72 options=31,108,108 before=86111989 target 361584
+groups N=72 21 x 63 x 63 op 86111989
+none N=72 groups 83349 passed 78 trials 92 op 86162746
+groups N=63 17 x 30 x 9 op 86163227
+none N=63 groups 4590 passed 2 trials 2 op 86175869
+groups N=63 17 x 30 x 9 op 86176358
+none N=63 groups 4590 passed 2 trials 2 op 86188911
+groups N=60 4 x 12 x 15 op 86188953
+none N=60 groups 720 passed 0 trials 0 op 86189559
+groups N=60 4 x 12 x 15 op 86189599
+none N=60 groups 720 passed 0 trials 0 op 86190124
+groups N=63 17 x 9 x 30 op 86190229
+none N=63 groups 4590 passed 2 trials 2 op 86191993
+groups N=54 17 x 6 x 6 op 86192085
+none N=54 groups 612 passed 0 trials 0 op 86195528
+groups N=54 4 x 6 x 6 op 86195563
+none N=54 groups 144 passed 0 trials 0 op 86195590
+groups N=63 17 x 9 x 30 op 86195683
+none N=63 groups 4590 passed 2 trials 2 op 86196644
+groups N=54 4 x 6 x 6 op 86196681
+none N=54 groups 144 passed 0 trials 0 op 86196681
+groups N=54 17 x 6 x 6 op 86196692
+none N=54 groups 612 passed 0 trials 0 op 86196729
+groups N=60 4 x 15 x 12 op 86196852
+none N=60 groups 720 passed 0 trials 0 op 86196852
+groups N=60 4 x 15 x 12 op 86196999
+none N=60 groups 720 passed 0 trials 0 op 86196999
+top t=2 N=72 options=3,15,15 before=86200568 target 675
+top t=3 N=72 options=31,108,108 before=86210729 target 361584
+groups N=72 21 x 63 x 63 op 86210729
+none N=72 groups 83349 passed 78 trials 92 op 86282657
+groups N=63 17 x 30 x 9 op 86284221
+none N=63 groups 4590 passed 2 trials 2 op 86304516
+groups N=63 17 x 30 x 9 op 86306068
+none N=63 groups 4590 passed 2 trials 2 op 86316118
+groups N=60 4 x 12 x 15 op 86316152
+none N=60 groups 720 passed 0 trials 0 op 86316584
+groups N=60 4 x 12 x 15 op 86316616
+none N=60 groups 720 passed 0 trials 0 op 86317066
+groups N=63 17 x 9 x 30 op 86317162
+none N=63 groups 4590 passed 2 trials 2 op 86320057
+groups N=54 17 x 6 x 6 op 86320146
+none N=54 groups 612 passed 0 trials 0 op 86322250
+groups N=54 4 x 6 x 6 op 86322276
+none N=54 groups 144 passed 0 trials 0 op 86322276
+groups N=63 17 x 9 x 30 op 86322357
+none N=63 groups 4590 passed 2 trials 2 op 86323088
+groups N=54 4 x 6 x 6 op 86323116
+none N=54 groups 144 passed 0 trials 0 op 86323116
+groups N=54 17 x 6 x 6 op 86323127
+none N=54 groups 612 passed 0 trials 0 op 86323127
+groups N=60 4 x 15 x 12 op 86323250
+none N=60 groups 720 passed 0 trials 0 op 86323250
+groups N=60 4 x 15 x 12 op 86323364
+none N=60 groups 720 passed 0 trials 0 op 86323364
+top t=2 N=72 options=3,15,15 before=86324383 target 675
+top t=3 N=72 options=31,108,108 before=86324581 target 361584
+groups N=72 21 x 63 x 63 op 86324581
+none N=72 groups 83349 passed 78 trials 92 op 86324581
+groups N=63 17 x 30 x 9 op 86324639
+none N=63 groups 4590 passed 2 trials 2 op 86324639
+groups N=63 17 x 30 x 9 op 86324695
+none N=63 groups 4590 passed 2 trials 2 op 86324695
+groups N=60 4 x 12 x 15 op 86324732
+none N=60 groups 720 passed 0 trials 0 op 86324732
+groups N=60 4 x 12 x 15 op 86324767
+none N=60 groups 720 passed 0 trials 0 op 86324767
+groups N=63 17 x 9 x 30 op 86324848
+none N=63 groups 4590 passed 2 trials 2 op 86324848
+groups N=54 17 x 6 x 6 op 86324906
+none N=54 groups 612 passed 0 trials 0 op 86324906
+groups N=54 4 x 6 x 6 op 86324941
+none N=54 groups 144 passed 0 trials 0 op 86324941
+groups N=63 17 x 9 x 30 op 86324965
+none N=63 groups 4590 passed 2 trials 2 op 86324965
+groups N=54 4 x 6 x 6 op 86325002
+none N=54 groups 144 passed 0 trials 0 op 86325002
+groups N=54 17 x 6 x 6 op 86325004
+none N=54 groups 612 passed 0 trials 0 op 86325004
+groups N=60 4 x 15 x 12 op 86325058
+none N=60 groups 720 passed 0 trials 0 op 86325058
+groups N=60 4 x 15 x 12 op 86325088
+none N=60 groups 720 passed 0 trials 0 op 86325088
+top t=2 N=72 options=3,15,15 before=86326167 target 675
+top t=3 N=72 options=31,108,108 before=86326461 target 361584
+groups N=72 21 x 63 x 63 op 86326461
+none N=72 groups 83349 passed 78 trials 92 op 86326461
+groups N=63 17 x 30 x 9 op 86326510
+none N=63 groups 4590 passed 2 trials 2 op 86326510
+groups N=63 17 x 30 x 9 op 86326557
+none N=63 groups 4590 passed 2 trials 2 op 86326557
+groups N=60 4 x 12 x 15 op 86326585
+none N=60 groups 720 passed 0 trials 0 op 86326585
+groups N=60 4 x 12 x 15 op 86326611
+none N=60 groups 720 passed 0 trials 0 op 86326611
+groups N=63 17 x 9 x 30 op 86326683
+none N=63 groups 4590 passed 2 trials 2 op 86326683
+groups N=54 17 x 6 x 6 op 86326732
+none N=54 groups 612 passed 0 trials 0 op 86326732
+groups N=54 4 x 6 x 6 op 86326758
+none N=54 groups 144 passed 0 trials 0 op 86326758
+groups N=63 17 x 9 x 30 op 86326782
+none N=63 groups 4590 passed 2 trials 2 op 86326782
+groups N=54 4 x 6 x 6 op 86326810
+none N=54 groups 144 passed 0 trials 0 op 86326810
+groups N=54 17 x 6 x 6 op 86326812
+none N=54 groups 612 passed 0 trials 0 op 86326812
+groups N=60 4 x 15 x 12 op 86326866
+none N=60 groups 720 passed 0 trials 0 op 86326866
+groups N=60 4 x 15 x 12 op 86326896
+none N=60 groups 720 passed 0 trials 0 op 86326896
+start 1 survived 0 after 118.78 seconds
+0/1 calls 1 cache 1 combinations 405 survive 0
+0/2 calls 131 cache 118 combinations 141342 survive 13
+0/3 calls 20778 cache 16977 combinations 38041 survive 965
+0/4 calls 1104307 cache 1061579 combinations 0 survive 0
+1/1 calls 0 cache 0 combinations 36 survive 28
+1/2 calls 50 cache 14 combinations 7697 survive 514
+1/3 calls 6214 cache 932 combinations 30801042 survive 58773
+1/4 calls 3461915 cache 975102 combinations 16017623 survive 393553
+1/5 calls 4455640 cache 1200000 combinations 36241885 survive 168389
+2/2 calls 66 cache 3 combinations 1405 survive 325
+2/3 calls 1082 cache 111 combinations 412249 survive 33955
+2/4 calls 196954 cache 2833 combinations 1793339 survive 316933
+2/5 calls 2579953 cache 7442 combinations 764128 survive 149332
+2/6 calls 28736069 cache 12901 combinations 108403 survive 8441
+3/3 calls 1942 cache 0 combinations 0 survive 0
+3/4 calls 90539 cache 0 combinations 0 survive 0
+3/5 calls 769016 cache 0 combinations 0 survive 0
+3/6 calls 29989230 cache 0 combinations 0 survive 0
+3/7 calls 16385 cache 0 combinations 0 survive 0

@@ -1,0 +1,32 @@
+import TorusFiveArborLastUniversal
+open Torus.Chain.Canopy.Last Torus.Chain.Canopy.Last.Three
+
+#print axioms asTogether
+#print axioms Good.start
+#print axioms Good.deep
+#print axioms slot_put
+#print axioms paint_put
+#print axioms Good.up
+#print axioms Good.step
+#print axioms quiet_prefix
+#print axioms split_slot
+#print axioms single
+#print axioms single_zoom
+#print axioms branch_eq
+#print axioms single_cut
+#print axioms guaranteed
+#print axioms Rich.down
+#print axioms Rich.live
+#print axioms one
+#print axioms carry
+#print axioms carry_one
+#print axioms carry_all
+#print axioms full_branch
+#print axioms enough
+#print axioms payout
+#print axioms blocks
+#print axioms spread_in
+#print axioms nest
+#print axioms Good.zoom
+#print axioms higher
+#print axioms universal

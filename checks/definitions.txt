@@ -1,0 +1,42 @@
+Recheck of definitions and core modules using compiled dependencies
+Checking TorusBase.lean
+Checking TorusDigits.lean
+Checking TorusPlaneLine.lean
+Checking TorusLabels.lean
+Checking TorusRows.lean
+Checking TorusSets.lean
+Checking Torus.lean
+'Torus.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.effective_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusCRT.lean
+Checking TorusPeriod.lean
+Checking TorusPlane.lean
+Checking TorusArc.lean
+Checking TorusTransition.lean
+Checking TorusExact.lean
+'Torus.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.exact_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.exact_set_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.width669' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusFormula.lean
+'Torus.formula_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusClosed.lean
+'Torus.detFormula_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusFiveHeights.lean
+'Torus.Pencil.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Lifts/TorusFiveArborRectJoin.lean
+Checking proofs/Geometry/TorusFiveArborRepairPeriod.lean
+'Torus.Compression.Repair.lifts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Compression.Repair.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Compression.Repair.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Compression.Repair.period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Lifts/TorusFiveArborChordCode.lean
+Checking proofs/Lifts/TorusFiveArborChordEdge.lean
+Checking proofs/Factors/TorusFiveWaveWindow.lean
+'Torus.Bridge.outside_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Bridge.fixed_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Bridge.outside_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Bridge.outside_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+All selected sources checked.

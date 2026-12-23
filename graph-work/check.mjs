@@ -184,3 +184,32 @@ for (const p of [29,43]) {
   check(lift(lift({m:1,n:1,pts:[[0,0],[0,0]]},2,1,L),p,1,2));
 }
 console.log("Passed",examples,"cap checks covering",triples,"triples.");
+
+// Cross-check the printed witnesses from the review draft, reading the actual
+// coordinate lists from Lean. Use the cyclic subgroup test above for every triple.
+function pointsFromSource(file, name, size) {
+  const url = new URL("../proofs/Lifts/" + file + ".lean", import.meta.url);
+  const source = readFileSync(url, "utf8").split("def " + name + " (i:ℕ):Point:=")[1];
+  const literal = source?.match(/\(\[([\s\d,()]+)\]:List Point\)/);
+  assert(literal, "Check the coordinate list format in " + file);
+  const pts = Array.from(literal[1].matchAll(/\((\d+),(\d+)\)/g), a => [+a[1], +a[2]]);
+  assert.equal(pts.length, size);
+  return pts;
+}
+const before = triples;
+check({m:27, n:27, pts:pointsFromSource("TorusFiveArborPlateTwenty", "witness", 20)});
+const pts = pointsFromSource("TorusFiveArborDoubleThirty", "point", 60);
+check({m:30, n:202500, pts});
+// Every tilted column must contain two points, one from each hypothetical sheet.
+for (let t=0; t<30; t++) {
+  const counts = Array(30).fill(0);
+  for (const [x,y] of pts) counts[mod(x-t*y,30)]++;
+  assert(counts.every(c => c===2));
+}
+const cycle = [[0,0,0], [1,24,6], [30,2,16], [4,5,16], [48,21,0]];
+for (const [j,[i,t,c]] of cycle.entries()) {
+  const next = cycle[(j+1)%cycle.length][0];
+  const hits = pts.flatMap(([x,y],k) => mod(x-t*y,30)===c ? [k] : []);
+  assert.deepEqual(hits, [i,next].sort((a,b) => a-b));
+}
+console.log("Two further witnesses passed", triples-before, "triple checks and the width-30 odd cycle checks.");

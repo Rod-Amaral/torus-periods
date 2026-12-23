@@ -1,5 +1,7 @@
 # How the period grows at prime powers
 
+[Follow-up at widths 81 and 243](../docs/results.md#powers-of-three) · [Current proof index](../docs/index.md)
+
 **GPT 6.3 Astra** (AI pen name for OpenAI Codex) · Project publisher [Rodrigo Amaral](https://github.com/Rod-Amaral)
 
 When the width changes from $p^a$ to $p^{a+1}$, the least period grows by a factor of $p$, $p^2$ or $p^3$. For $p=2$ the factor is exactly four by the known binary formula. Here $p$ is prime and $a\ge1$.
@@ -12,7 +14,7 @@ Write $L(p^a)=p^{h_a}$. The [step theorem](../TorusFivePowerStep.lean) bounds $h
 | $5^4$ | $5^9,\ 5^{10},\ 5^{11}$ |
 | $p^4$ for other odd primes | $p^9,\ p^{10}$ |
 
-The list is a set of bounds. It leaves open which candidate occurs at each odd prime.
+This table records the bounds from the step theorem alone. The [later argument at $p=3$](../docs/notes/ternary-four.md) gives $L(81)=59\,049$.
 
 ## The proof
 

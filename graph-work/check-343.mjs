@@ -62,7 +62,9 @@ if (process.argv[2] === "--csv") {
   const cli = fileURLToPath(new URL("../cap.mjs", import.meta.url));
   for (const [width,least] of [[9,243],[25,3125],[49,16807],[58,26912],[343,823543],[669,36252441]]) {
     const output = execFileSync(process.execPath,[cli,String(width)],{encoding:"utf8"});
-    assert(output.includes("Least period = " + least + " "));
+    const match = output.match(/^Least period = (\d+)\.$/m);
+    assert.ok(match, output);
+    assert.equal(Number(match[1]), least, String(width));
   }
   console.log("Matched all 49 Lean table entries and six calculator results.");
   console.log("Checked",points.length,"points on",m,"x",n,"against",directions,"directions.");

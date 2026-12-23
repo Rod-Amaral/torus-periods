@@ -1,0 +1,40 @@
+import TorusFiveArborZipFull
+open Torus.Chain.Canopy.Interleave
+
+#print axioms Torus.Chain.Canopy.Interleave.strike
+#print axioms Torus.Chain.Canopy.Interleave.preserve
+#print axioms Torus.Chain.Canopy.Interleave.scale
+#print axioms Torus.Chain.Canopy.Interleave.apart
+#print axioms Torus.Chain.Canopy.Interleave.order
+#print axioms Torus.Chain.Canopy.Interleave.low_two
+#print axioms Torus.Chain.Canopy.Interleave.next_two
+#print axioms Torus.Chain.Canopy.Interleave.split_two
+#print axioms Torus.Chain.Canopy.Interleave.exact_two
+#print axioms Torus.Chain.Canopy.Interleave.write_same
+#print axioms Torus.Chain.Canopy.Interleave.write_order
+#print axioms Torus.Chain.Canopy.Interleave.bound_diff
+#print axioms Torus.Chain.Canopy.Interleave.base_zero
+#print axioms Torus.Chain.Canopy.Interleave.base_order
+#print axioms Torus.Chain.Canopy.Interleave.shifted
+#print axioms Torus.Chain.Canopy.Interleave.shift_even
+#print axioms Torus.Chain.Canopy.Interleave.unlike
+#print axioms Torus.Chain.Canopy.Interleave.line_cost
+#print axioms Torus.Chain.Canopy.Interleave.near
+#print axioms Torus.Chain.Canopy.Interleave.fixed
+#print axioms Torus.Chain.Canopy.Interleave.crimson
+#print axioms Torus.Chain.Canopy.Interleave.deeper
+#print axioms Torus.Chain.Canopy.Interleave.red_pair
+#print axioms Torus.Chain.Canopy.Interleave.red_three
+#print axioms Torus.Chain.Canopy.Interleave.Fork.more
+#print axioms Torus.Chain.Canopy.Interleave.fork
+#print axioms Torus.Chain.Canopy.Interleave.turn
+#print axioms Torus.Chain.Canopy.Interleave.Joint.cycle
+#print axioms Torus.Chain.Canopy.Interleave.Joint.fixed_bits
+#print axioms Torus.Chain.Canopy.Interleave.Joint.no_near
+#print axioms Torus.Chain.Canopy.Interleave.Joint.no_fork
+#print axioms Torus.Chain.Canopy.Interleave.Joint.not_same
+#print axioms Torus.Chain.Canopy.Interleave.Joint.no_line
+#print axioms Torus.Chain.Canopy.Interleave.points
+#print axioms Torus.Chain.Canopy.Interleave.full
+#print axioms Torus.Chain.Canopy.Interleave.full_set
+#print axioms Torus.Chain.Canopy.Interleave.first_full

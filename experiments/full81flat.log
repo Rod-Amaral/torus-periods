@@ -1,0 +1,141 @@
+top t=1 N=81 options=5,9,9 before=3733 target 405
+top t=2 N=72 options=3,15,15 before=818887 target 675
+top t=3 N=72 options=31,108,108 before=1132658 target 361584
+groups N=72 21 x 63 x 63 op 1132658
+none N=72 groups 83349 passed 78 trials 92 op 4482871
+top t=2 N=72 options=3,15,15 before=4519281 target 675
+top t=3 N=72 options=31,108,108 before=4548509 target 361584
+groups N=72 21 x 63 x 63 op 4548509
+none N=72 groups 83349 passed 78 trials 92 op 4606958
+top t=2 N=72 options=3,15,15 before=4608517 target 675
+top t=3 N=72 options=31,108,108 before=4613009 target 361584
+groups N=72 21 x 63 x 63 op 4613009
+none N=72 groups 83349 passed 78 trials 92 op 4613009
+top t=2 N=72 options=3,15,15 before=4614412 target 675
+top t=3 N=72 options=31,108,108 before=4618400 target 361584
+groups N=72 21 x 63 x 63 op 4618400
+none N=72 groups 83349 passed 78 trials 92 op 4618400
+top t=2 N=72 options=9,9,15 before=4618454 target 1215
+top t=3 N=72 options=72,51,108 before=4804848 target 396576
+groups N=72 42 x 28 x 63 op 4804848
+none N=72 groups 74088 passed 100 trials 112 op 5474515
+top t=2 N=72 options=9,9,15 before=5474539 target 1215
+top t=3 N=72 options=72,51,108 before=5486551 target 396576
+groups N=72 42 x 28 x 63 op 5486551
+none N=72 groups 74088 passed 100 trials 112 op 5486551
+top t=2 N=72 options=9,15,9 before=5488034 target 1215
+top t=3 N=72 options=72,108,51 before=5906128 target 396576
+groups N=72 42 x 63 x 28 op 5906128
+none N=72 groups 74088 passed 100 trials 112 op 9318001
+top t=2 N=72 options=9,15,9 before=9318003 target 1215
+top t=3 N=72 options=72,108,51 before=9325210 target 396576
+groups N=72 42 x 63 x 28 op 9325210
+none N=72 groups 74088 passed 100 trials 112 op 9325210
+progress 10000000 time 2.6 stored 323341
+top t=2 N=81 options=41,57,57 before=10028269 target 133209
+progress 20000000 time 5.0 stored 381987
+frontier 2 N81 100000 18,9,0 12,15,0 12,15,0
+progress 30000000 time 7.5 stored 474023
+progress 40000000 time 11.4 stored 661308
+top t=3 N=75 options=83,249,208 before=40817403 target 4298736
+groups N=75 52 x 88 x 52 op 40817403
+none N=75 groups 237952 passed 10 trials 52 op 41059914
+top t=3 N=75 options=83,208,249 before=42436006 target 4298736
+groups N=75 52 x 52 x 88 op 42436006
+none N=75 groups 237952 passed 10 trials 52 op 42716395
+top t=3 N=78 options=134,334,334 before=47418425 target 14948504
+groups N=78 62 x 67 x 67 op 47418425
+none N=78 groups 278318 passed 90 trials 3974 op 48224643
+top t=3 N=75 options=83,249,208 before=49248903 target 4298736
+groups N=75 52 x 88 x 52 op 49248903
+none N=75 groups 237952 passed 10 trials 52 op 49393129
+top t=3 N=75 options=83,208,249 before=49820494 target 4298736
+groups N=75 52 x 52 x 88 op 49820494
+none N=75 groups 237952 passed 10 trials 52 op 49939477
+progress 50000000 time 15.8 stored 971677
+top t=3 N=78 options=134,334,334 before=50542130 target 14948504
+groups N=78 62 x 67 x 67 op 50542130
+none N=78 groups 278318 passed 90 trials 3974 op 51085201
+top t=3 N=75 options=83,249,208 before=52069803 target 4298736
+groups N=75 52 x 88 x 52 op 52069803
+none N=75 groups 237952 passed 10 trials 52 op 52098926
+top t=3 N=75 options=83,208,249 before=52298216 target 4298736
+groups N=75 52 x 52 x 88 op 52298216
+none N=75 groups 237952 passed 10 trials 52 op 52308125
+top t=3 N=78 options=134,334,334 before=52410952 target 14948504
+groups N=78 62 x 67 x 67 op 52410952
+none N=78 groups 278318 passed 90 trials 3974 op 52452492
+top t=3 N=75 options=83,249,208 before=52586214 target 4298736
+groups N=75 52 x 88 x 52 op 52586214
+none N=75 groups 237952 passed 10 trials 52 op 52592892
+top t=3 N=75 options=83,208,249 before=53029324 target 4298736
+groups N=75 52 x 52 x 88 op 53029324
+none N=75 groups 237952 passed 10 trials 52 op 53031434
+top t=3 N=78 options=134,334,334 before=53075693 target 14948504
+groups N=78 62 x 67 x 67 op 53075693
+none N=78 groups 278318 passed 90 trials 3974 op 53075693
+top t=3 N=75 options=154,249,249 before=53148961 target 9548154
+groups N=75 31 x 88 x 88 op 53148961
+none N=75 groups 240064 passed 10 trials 100 op 53485144
+top t=3 N=78 options=280,402,334 before=53485152 target 37595040
+groups N=78 46 x 94 x 67 op 53485152
+none N=78 groups 289708 passed 181 trials 10616 op 54035967
+top t=3 N=75 options=154,249,249 before=54057347 target 9548154
+groups N=75 31 x 88 x 88 op 54057347
+none N=75 groups 240064 passed 10 trials 100 op 54069426
+top t=3 N=78 options=280,402,334 before=54069431 target 37595040
+groups N=78 46 x 94 x 67 op 54069431
+none N=78 groups 289708 passed 181 trials 10616 op 54286853
+top t=3 N=78 options=280,334,402 before=54569766 target 37595040
+groups N=78 46 x 67 x 94 op 54569766
+none N=78 groups 289708 passed 181 trials 10616 op 54817424
+top t=3 N=78 options=280,334,402 before=54817427 target 37595040
+groups N=78 46 x 67 x 94 op 54817427
+none N=78 groups 289708 passed 181 trials 10616 op 54858281
+progress 60000000 time 21.7 stored 1158878
+progress 70000000 time 27.0 stored 1162883
+top t=3 N=81 options=1609,1837,1837 before=71858058 target 5429681521
+groups N=81 146 x 196 x 196 op 71858058
+slots 24457 profiles 53522 combos 26341381
+progress N=81 groups 3545 passed 186 trials 100000 op 72188890
+slots 26309 profiles 55329 combos 57407617
+progress N=81 groups 387297 passed 777 trials 200000 op 73336152
+slots 26972 profiles 56526 combos 59030857
+progress N=81 groups 465129 passed 1472 trials 300000 op 73893285
+slots 27660 profiles 57490 combos 61322005
+progress N=81 groups 578799 passed 2228 trials 400000 op 74294431
+slots 28054 profiles 58374 combos 63788077
+progress N=81 groups 618837 passed 2675 trials 500000 op 74473262
+slots 29497 profiles 59837 combos 72939493
+progress N=81 groups 691505 passed 3092 trials 600000 op 75023062
+slots 29736 profiles 60606 combos 79105213
+progress N=81 groups 732322 passed 3472 trials 700000 op 75133600
+slots 29873 profiles 61222 combos 84770317
+progress N=81 groups 771663 passed 3857 trials 800000 op 75241920
+slots 29993 profiles 61710 combos 91260901
+progress N=81 groups 810482 passed 4220 trials 900000 op 75352054
+slots 30380 profiles 62786 combos 95170285
+progress N=81 groups 2500961 passed 5155 trials 1000000 op 79266007
+progress 80000000 time 35.6 stored 1339990
+progress 90000000 time 38.7 stored 1441282
+none N=81 groups 5608736 passed 5893 trials 1021561 op 90546739
+start 1 survived 0 after 38.85 seconds
+0/1 calls 1 cache 1 combinations 405 survive 0
+0/2 calls 174 cache 143 combinations 141656 survive 30
+0/3 calls 24243 cache 19641 combinations 1657806 survive 2341
+0/4 calls 2147344 cache 1200000 combinations 0 survive 0
+1/1 calls 0 cache 0 combinations 36 survive 28
+1/2 calls 243 cache 74 combinations 6096 survive 495
+1/3 calls 35685 cache 7137 combinations 22232340 survive 57967
+1/4 calls 7657871 cache 822515 combinations 15556530 survive 539600
+1/5 calls 3627082 cache 1087895 combinations 46778653 survive 233405
+2/2 calls 144 cache 12 combinations 1324 survive 316
+2/3 calls 2383 cache 168 combinations 480918 survive 35717
+2/4 calls 388714 cache 2350 combinations 1900336 survive 331558
+2/5 calls 2819558 cache 8723 combinations 1668584 survive 405494
+2/6 calls 31504029 cache 14580 combinations 122055 survive 9080
+3/3 calls 6824 cache 0 combinations 0 survive 0
+3/4 calls 130083 cache 0 combinations 0 survive 0
+3/5 calls 814675 cache 0 combinations 0 survive 0
+3/6 calls 30374724 cache 0 combinations 0 survive 0
+3/7 calls 17727 cache 0 combinations 0 survive 0

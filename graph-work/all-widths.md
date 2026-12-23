@@ -1,9 +1,11 @@
-# Least periods of the toroidal no-three-in-line sequence
+# A finite test for least periods on the torus
 
 Let $\tau(m,n)$ be the maximum size of a set of distinct points of
 $\mathbb Z/m\times\mathbb Z/n$ containing no three points on a projected lattice line.
 Equivalently, no three lie in a translate of a cyclic subgroup.
 We use positive widths and heights, and require a period to work starting at height one.
+
+**Scope.** [Henriksson, Theorem 4](https://zenodo.org/records/24969680/files/Torus-Periods.pdf#page=4) gives the prime-power product construction behind the general upper period. [Corollary 6](https://zenodo.org/records/24969680/files/Torus-Periods.pdf#page=7) finds each exponent of the least period from changes in a finite table of maxima. The test here instead asks whether attainable sizes can be multiplied by a prime power. We express that question by an exhaustive inclusion-exclusion count. The short formulas for particular families use extra geometric arguments.
 
 **Theorem.** For $m>1$, every positive period is a multiple of the following integer $L(m)$ and every positive multiple of $L(m)$ is a period. In particular
 
@@ -42,7 +44,7 @@ p^{\,F_p+\sum_{b=F_p}^{B_p-1}[D_{p,b}>0]}.}
 $$
 
 The only remaining expression $C$ is an integer sum of determinants and gcds.
-In particular the formula requires no maximum cap sizes as inputs.
+Testing whether these sums are positive recovers the attainable sizes on the relevant grids.
 
 ### The integer sum
 
@@ -70,9 +72,7 @@ absolute values, and choices with repeated rows contribute zero.
 See [the determinant expression](../TorusClosed.lean) and [the equivalent elimination formula](../TorusFormula.lean).
 Both are finite expressions in $m$. The number of terms in $C$ is exponential
 in the number of rows. Already $C(6,6,6)$ uses $20\cdot24=480$ rows,
-giving $2^{480}$ terms before simplification. The formula resolves the
-mathematical question of exact determination, while efficient evaluation
-on arbitrary mixed widths remains a separate problem.
+giving $2^{480}$ terms before simplification. This is an exact finite characterization. Finding a simple formula for arbitrary widths remains open in this project.
 
 ### Short evaluations
 

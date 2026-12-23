@@ -1,0 +1,40 @@
+Historical kernel replay of the earlier review draft
+
+For the subsequent full source build see checks/build.txt. The only difference
+in the inventoried Lean files between that draft and this one is the wording
+of two comments in TorusClosed.lean. The package version also changed.
+This transcript retains the earlier hash.
+
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+Entry point compiled 2026-12-22T21:17:40+00:00
+Replay output recorded 2026-12-22T22:12:34+00:00
+
+Command
+leanchecker --fresh -v TorusReview
+
+Output
+replaying TorusReview with --fresh
+
+Process exit status 0
+
+Scope
+The checker replays declarations in the imported compiled environment into
+an empty kernel environment. The new combined entry point imported previously
+compiled modules. This run did not re-elaborate all sources from scratch.
+
+The local proof sources for the compiled dependencies matched the earlier review tree
+after normalizing line endings and removing trailing spaces in 14 modules.
+Those 14 modules were individually re-elaborated after formatting. See
+checks/formatting.txt, checks/definitions.txt and checks/selected-modules.txt
+for the separate source checks.
+
+SHA-256 of checks/proofs.sha256 in the earlier review tree, LF line endings
+739fc20001dcc8a5f8493f0e87873c12b352f4aecf620ed1623aac6170260e62
+
+SHA-256 of the local TorusReview.olean used for this run
+524669a92f41bdbacc3b6ee2b9de75f95a778c55d5e4984b6f987289fa9c7b96
+
+Compiled artifacts are omitted. See docs/verification.md for source build
+instructions. A local transcript records the run and is not an independent
+verification of source-to-binary correspondence.

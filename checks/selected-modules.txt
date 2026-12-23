@@ -1,0 +1,106 @@
+Headline source recheck using compiled dependencies
+Checking TorusAll.lean
+'Torus.period_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.binary_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.odd_prime_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.closed_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.period_iff_formula_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.one_no_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.formula669' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Factors/TorusFiveDensityPeriod.lean
+'Torus.Distribution.exceptional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Distribution.superpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Distribution.polynomial_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Factors/TorusFiveOrbitAll.lean
+'Torus.Bridge.product_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Bridge.product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Bridge.product_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Growth/TorusFiveWingExact.lean
+'Torus.Pencil.Fuse.Wing.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Wing.tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Wing.formula81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Wing.width81' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Geometry/TorusFiveArborLoneCount.lean
+'Torus.Pencil.Fuse.Arbor.Lone.dvdCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.Lone.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.no243' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.width243' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Geometry/TorusFiveArborNineTimes.lean
+'Torus.Pencil.Fuse.Arbor.width243' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.ternaryLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.nineTimesSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.twelfth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.formula243' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.periods729' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.criterion729' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Geometry/TorusFiveArborPairTimes.lean
+'Torus.Pencil.Fuse.Arbor.nineFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.nineSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.ternaryPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.pairOptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.pairFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.pairPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Lifts/TorusFiveArborDoubleLaw.lean
+'Torus.Projection.Box.Cycle.Pattern.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Projection.Box.Cycle.Pattern.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Projection.Box.Cycle.Pattern.all_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking proofs/Lifts/TorusFiveArborBellFinal.lean
+Checking proofs/Lifts/TorusFiveArborPlateTwenty.lean
+'Torus.Compression.Pivot.Majority.Rays.Fan.Plate.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Compression.Pivot.Majority.Rays.Fan.Plate.interval_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking proofs/Lifts/TorusFiveArborChordGraph.lean
+Checking proofs/Lifts/TorusFiveArborOrbitPeriod.lean
+Checking TorusReview.lean
+Torus.closed_all_widths (m : ℕ) (hm : 1 < m) :
+  IsLeast {M | Torus.SetPeriod m M} (Torus.detFormula m) ∧ ∀ (M : ℕ), Torus.SetPeriod m M → Torus.detFormula m ∣ M
+Torus.Bridge.product_least {q p : ℕ} (hq : Nat.Prime q) (hp : Nat.Prime p) (le : q ≤ p) (large : 6400000000 ≤ q * p) :
+  IsLeast {M | Torus.SetPeriod (q * p) M} (Torus.Bridge.productRule q p) ∧
+    ∀ (M : ℕ), Torus.SetPeriod (q * p) M → Torus.Bridge.productRule q p ∣ M
+Torus.Distribution.polynomial_failure (K C D : ℕ) :
+  ∃ M,
+    ∀ (N : ℕ), M ≤ N → D * {m ∈ Torus.Distribution.upto N | 1 < m ∧ ∃ P, Torus.SetPeriod m P ∧ P ≤ C * m ^ K}.card ≤ N
+Torus.Pencil.Fuse.Wing.width81 : IsLeast {M | Torus.SetPeriod 81 M} 59049 ∧ ∀ (M : ℕ), Torus.SetPeriod 81 M → 59049 ∣ M
+Torus.Pencil.Fuse.Arbor.width243 :
+  IsLeast {M | Torus.SetPeriod 243 M} 531441 ∧ ∀ (M : ℕ), Torus.SetPeriod 243 M → 531441 ∣ M
+Torus.Pencil.Fuse.Arbor.ternaryLower {A : ℕ} (a : 4 ≤ A) : 2 * A + 2 ≤ Torus.Pencil.heightIndex 3 A
+Torus.Pencil.Fuse.Arbor.pairPeriod {M a p : ℕ} (a4 : a = 4 ∨ a = 5) (hp : Nat.Prime p) (g : 2 * 3 ^ a < p) :
+  Torus.SetPeriod (3 ^ a * p) M ↔ 0 < M ∧ 3 ^ (2 * a + 2 + (Nat.clog 3 (p + 1) - 1)) * p ^ 2 ∣ M
+Torus.Projection.Box.Cycle.Pattern.classification {m : ℕ} (N : 0 < m) :
+  Torus.Projection.Box.Cycle.Pattern.Always m ↔ m.primeFactors.card ≤ 2
+Torus.Projection.Energy.Fill.Rect.Bell.sharp {d k m : ℕ} (hm : 0 < m) (K : 2 ≤ k) :
+  Torus.Projection.Energy.Fill.Rect.Bell.Universal m k d ↔ Torus.Projection.Energy.Fill.Rect.Thin m d
+Torus.Compression.Pivot.Majority.Rays.Fan.Plate.interval_square : Torus.tau 27 27 = 20 ∨ Torus.tau 27 27 = 21
+Torus.Compression.Repair.Chord.realization {n p q : ℕ} [Fact (Nat.Prime p)] [Fact (Nat.Prime q)]
+  {G : Finset (Fin n × Fin n)} (D : p ≠ q) (H : Torus.Compression.Repair.Chord.Ordered G) (K : 24 * (↑n + 1) ^ 3 < ↑q) :
+  ∃ g,
+    (Function.Injective fun i => ↑(g i).1) ∧
+      (∀ (L : Torus.Compression.Repair.Chord.Idx G → ZMod p),
+          Torus.Compression.Repair.Avoids (Torus.Compression.Repair.lines q q p 1 0 g) L ↔
+            Torus.Compression.Repair.Chord.Proper G fun i => L (Sum.inl i)) ∧
+        (Torus.Compression.Repair.Lifts q q p 1 0 g ↔ ∃ c, Torus.Compression.Repair.Chord.Proper G c)
+Torus.Pencil.Fuse.Arbor.periods729 : Torus.exactFormula 729 = 4782969 ∨ Torus.exactFormula 729 = 14348907
+Torus.Compression.Repair.Prune.Switch.View.Mean.Last.width729 :
+  Torus.exactFormula 729 = 4782969 ↔ ∃ z, Torus.Compression.Repair.Prune.Switch.View.Mean.Last.Prefix 5 7 z
+'Torus.closed_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Bridge.product_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Distribution.polynomial_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Wing.width81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.width243' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.ternaryLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.pairPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Projection.Box.Cycle.Pattern.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Projection.Energy.Fill.Rect.Bell.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Compression.Pivot.Majority.Rays.Fan.Plate.interval_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Torus.Compression.Repair.Chord.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.periods729' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Compression.Repair.Prune.Switch.View.Mean.Last.width729' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+All selected sources checked.

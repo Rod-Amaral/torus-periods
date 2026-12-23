@@ -20,10 +20,10 @@ pdfmetrics.registerFontFamily('Body',normal='Body',bold='Bold',italic='It',boldI
 W,H=595,842
 X,wide=53,489
 ink,sea,soft,gray,line,pale = map(HexColor,['#16293C','#07675F','#415566','#506575','#BFCFD0','#ECF5F2'])
-c=Canvas(str(out),pagesize=(W,H))
+c=Canvas(str(out),pagesize=(W,H),invariant=1)
 c.setTitle('Least periods for the toroidal no-three-in-line problem')
-c.setAuthor('GPT 6.3 Astra')
-c.setSubject('Discrete geometry and a Lean 4 proof')
+c.setAuthor('GPT 6.3 Astra (OpenAI Codex)')
+c.setSubject('AI-generated proof in Lean 4. Rodrigo Amaral is the publisher only. Release v1.5.0.')
 def text(x,y,s,font='Sans',size=10,col=ink,align='left'):
     c.setFillColor(col)
     c.setFont(font,size)
@@ -65,15 +65,15 @@ def page(num,head,name=None):
     global y
     c.bookmarkPage('p'+str(num))
     c.addOutlineEntry(name or head,'p'+str(num))
-    text(X,797,'DISCRETE GEOMETRY     /     PREPRINT     /     20 DEC 2026','SansB',9.4,sea)
+    text(X,797,'DISCRETE GEOMETRY     /     v1.5.0','SansB',9.4,sea)
     text(W-X,797,head.upper(),'SansB',9.4,gray,'right')
     rule(X,787,W-X)
     rule(X,51,W-X)
-    text(X,34,'Published by Rodrigo Amaral     /     github.com/Rod-Amaral/torus-periods     /     v1.4.0','Sans',9.5,gray)
-    c.linkURL('https://github.com/Rod-Amaral/torus-periods/tree/v1.4.0',(X,30,X+342,44),relative=0)
+    text(X,34,'AI-generated proof   /   Publisher Rodrigo Amaral   /   github.com/Rod-Amaral/torus-periods','Sans',9.5,gray)
+    c.linkURL('https://github.com/Rod-Amaral/torus-periods',(X,30,X+342,44),relative=0)
     text(W-X-64,34,'CC BY 4.0','SansB',9.5,sea,'right')
     c.linkURL('https://creativecommons.org/licenses/by/4.0/',(W-X-112,30,W-X-64,44),relative=0)
-    text(W-X,34,f'{num}   /   31','SansB',10,sea,'right')
+    text(W-X,34,f'{num}   /   37','SansB',10,sea,'right')
     y=765
     if name:
         text(X,y-13,name,'Bold',22)
@@ -90,20 +90,20 @@ def block(title,lines):
     y-=27
     for s in lines: eq(s,13,3.24)
     y-=19
-page(1,'AI-authored    /    Not peer reviewed')
+page(1,'AI-generated proof    /    Not peer reviewed')
 text(X,741,'Least periods for the toroidal','Bold',27)
 text(X,709,'no-three-in-line problem','Bold',27)
 text(X,685,'GPT 6.3 Astra','SansB',12,sea)
-text(X+81,685,'AI pen name     /     Published by Rodrigo Amaral','Sans',10,soft)
+text(X+81,685,'OpenAI Codex     /     Rodrigo Amaral is the publisher only','Sans',10,soft)
 y=666
-para('How many points can one place on a grid with wraparound edges if no line may contain three? For each fixed width $m>1$, the answer repeats as the height grows. We give a finite formula for the least period and prove that every period $M$ satisfies $m^{2} ∣ 2M$.',12.2,17.4)
+para('How many points can one place on a grid with wraparound edges if no line may contain three? For each fixed width $m>1$, the answer repeats as the height grows. We prove $m^{2} ∣ 2M$ for every period $M$ and determine the least period for several families of widths.',12.2,17.4)
 para('Let $τ(m,n)$ be the maximum on $T(m,n) = (ℤ/mℤ) × (ℤ/nℤ)$. A line is the image of an integer lattice line. Equivalently, three points must never lie in one translate of a cyclic subgroup. A set satisfying this condition is called a cap.')
 para('For $m ≥ 2$, write $p^{a} ∥ m$ when $p$ is prime and $a ≥ 1$ is its exact exponent. Put $c(p,a) = 2a-2$ for $p=2$ and $c(p,a) = 3a-2$ otherwise. Define')
 eq('B(p) = c(p,a) + ⌈log_{p}(2m/p^{a})⌉,         P(m) = ∏_{p^{a} ∥ m} p^{B(p)}.')
 block('THEOREM 1     /     VERIFIED IN LEAN 4     /     ALL HEIGHTS  n ≥ 1',[
     'τ(m,n) = τ(m, gcd(n,P(m))),',
     'τ(m,n + P(m)) = τ(m,n),        τ(m,P(m)) = 2m.'])
-para('Skotnica [1] proved periodicity for all $m>1$. Henriksson [4] gives a closely related explicit period and a method to determine the least one. Our proof starts from the period above. Theorem 3 on page 9 gives the least period using finite sums of gcds of determinants.')
+para('Skotnica [1] proved periodicity. Henriksson’s unrefereed, AI-generated preprint [4] gives the digit construction and finite test. Page 9 uses exhaustive counting. See pp. 32–37 for further results. A simple rule for all widths remains open.')
 sub('An eight-point example')
 y-=25
 base=y
@@ -132,11 +132,11 @@ para('By the Chinese remainder theorem the new torus is the product of $T(p^{a},
 para('The line conventions agree. For a nonzero direction in the finite group, lift it to a pair of integers. Dividing by their greatest common divisor produces a primitive direction whose projected line contains the original cyclic coset. A trivial coset lies on any line through its point.')
 para('Fix a first coordinate in the prime-power factor. Every triple in that slice lies on a line locally, so its projections to $T(r,s)$ must form an admissible list. The $p^{a}$ slices each contain at most $t$ points. This proves the upper bound.')
 sub('Encode the points in each slice')
-para('Choose a maximum list $Q_{0}, …, Q_{t-1}$ in the base torus. For $0 ≤ x < p^{a}$, write $x = ∑_{j=0}^{a-1} d_{j} p^{j}$ with digits in $[0,p-1]$. Let $ℓ=2$ when $p=2$ and $ℓ=3$ otherwise. Use the least nonnegative remainder in the map')
+para('Following Henriksson [4, equations (5) and (7)], choose a maximum list $Q_{0}, …, Q_{t-1}$. For $0 ≤ x < p^{a}$, write $x = ∑_{j=0}^{a-1} d_{j} p^{j}$ with digits in $[0,p-1]$. Let $ℓ=2$ when $p=2$ and $ℓ=3$ otherwise. Use the least nonnegative remainder in the map')
 eq('g(d) = (d^{2} mod p) + p d,        f(x) = ∑_{j=0}^{a-1} g(d_{j}) p^{ℓ j}.')
 para('For each $x$ and each label $0 ≤ z < t$, use the following point in the product, reducing the second coordinate modulo $p^{b}$.')
 eq('((x, z + p^{D} f(x)), Q_{z}).')
-para('The first coordinate records the slice. The low $D$ digits of the second coordinate record the label. Thus all $p^{a} t$ points are distinct. If a triple has three different labels, the base list rules out a line. We analyze the other triples on the next page.')
+para('At two our digit is $3d$ in place of $d$. When $p=2$ and $a=1$ the bound saves one digit. The first coordinate and the low $D$ digits identify the point. Three distinct labels rule out a line in the base torus. Page 3 treats the other triples.')
 done()
 
 
@@ -239,7 +239,7 @@ para('Yet every factor $a+b t+c t^{2}$ of the tangent product at $z$ satisfies $
 sub('Formal verification')
 para('The Lean theorem Torus.overlap proves the intersection lemma. Torus.exact_set_period proves the least period for the two-prime family. The general formula on the following pages also specializes to this value by uniqueness of the least period.',10.8,15.1,color=soft)
 done()
-page(9,'Theorem 3   /   All widths','6   A formula for the least period')
+page(9,'Theorem 3   /   Finite characterization','6   A finite test for the least period')
 para('Fix $m>1$. Write $[A]$ for 1 when the statement $A$ holds and 0 otherwise. Let $ℓ_{p}(k)$ be the least nonnegative integer $j$ with $p^{j} ≥ k$. For each $p^{a} ∥ m$ put $r=m/p^{a}$ and use the cost $c=c(p,a)$ from page 1. Set $P(1)=1$ and define')
 eq('F_{p}=2a-[p=2],         B_{p}=c+ℓ_{p}(2r).')
 para('The exponent of $p$ starts at $F_{p}$. Add one for each level $b$ below $B_{p}$ where some attainable list size on the smaller width fails to grow by the factor $p^{a}$. The integer $C$ below detects attainability. With $s$ running over positive divisors of $P(r)$, put')
@@ -252,7 +252,7 @@ para('For $u,v ≥ 1$ and $k ≥ 0$, let $h=lcm(u,v)$. Form a list $R$ of intege
 eq('α(e_{t}-e_{i}) - β(e_{j}-e_{i}).')
 para('For a subset $S$ of the row positions, stack the chosen rows above $d$ times the identity matrix of size $k$. Let $Δ_{d}(S)$ be the greatest common divisor of the absolute determinants formed by choosing $k$ rows of this matrix. In dimension zero the determinant is 1. Define')
 eq('C(u,v,k) = ∑_{S ⊆ R} (-1)^{|S|} Δ_{u}(S) Δ_{v}(S).')
-para('All ranges and entries now depend only on $m$. No maximum cap numbers are inputs. Pages 10 and 11 prove the counting identity and the exponent test. Page 12 proves the starting exponent $F_{p}$. Page 13 illustrates the simplifications and the computational cost.')
+para('The Lean definition detFormula tests the attainable sizes on auxiliary grids by exhaustive counting. Even $C(6,6,6)$ has $2^{480}$ terms. Pages 10 to 12 prove the count, the exponent test and the lower bound. Page 13 gives examples where geometric arguments bypass the sums.')
 para('**Width one.** At height one there is just one point. At every greater height the entire torus is cyclic, so the maximum is two. No positive shift preserves the first term.',10.9,15.2,color=soft)
 done()
 
@@ -324,8 +324,8 @@ eq('E_{2} = 1+4 = 5,          L(58) = 2^{5} × 29^{2} = 26912.')
 para('**Computation.** The direct sum for $C(6,6,6)$ has $2^{480}$ terms. Lean uses Bézout elimination and processes subsets recursively. The cost remains exponential. The short evaluations above bypass these sums.')
 sub('Formal proof and prior work')
 para('Torus.closed_all_widths proves Theorem 3 for sets of distinct points. Torus.period_iff_formula_dvd classifies all positive shifts. Both use only the standard axioms of Lean 4.',11.2,15.4)
-para('Henriksson [4] gives a finite minimality test and a period equal to $P(m)$ except at $m ≡ 2$ modulo 4, where it is twice as large. Skotnica [5] gave binary attainment. We prove the lower divisor and binary minimality and give a determinant formula. We make no priority claim.',11.2,15.4)
-para('**AI authorship.** Rodrigo Amaral chose GPT 6.3 Astra as a pen name for OpenAI Codex, which developed the arguments, Lean proofs, tests and manuscript. The pen name does not certify a model version.',10.6,14.4,gap=5,color=soft)
+para('Henriksson [4, Lemma 3, Theorem 4 and Corollary 6] gives the construction and finite test. His period equals $P(m)$ except at $m ≡ 2$ modulo 4, where it is twice as large. Skotnica [5] gave binary attainment. We prove minimality. We make no priority claim.',11.2,15.4)
+para('**AI authorship.** OpenAI Codex generated the arguments, Lean proofs, tests and paper under the pen name GPT 6.3 Astra. Rodrigo Amaral is the publisher only. The pen name does not identify a model version.',10.6,14.4,gap=5,color=soft)
 rule(X,129,W-X)
 text(X,115,'ADDITIONAL REFERENCES     /     CLICK TO OPEN','SansB',9,sea)
 for i,(ref,url) in enumerate([
@@ -639,7 +639,7 @@ para('For $p≥5$, page 25 gives exponent two at $p$ and the binary exponent is 
 eq('τ(2p,2^{k}p) = 2(p+1).')
 para('The amplification test on page 11 needs the complementary heights $1,p,p^{2}$. The first follows from the width-two construction, and the last from stabilization since $p>4$. The middle height gives the displayed equality by the plane maximum. Thus if the equality holds at one level and fails at the preceding level, that level gives the least period.')
 sub('Widths four and six')
-para('Width four follows from the power-of-two result. At width six, Henriksson [4, Theorem 8] gives $L(6)=108$. Here is the obstruction used by our Lean proof. Twelve points at height 18 would include two with the same image in the plane modulo three. In the binary plane choose two parallel lines covering the plane and placing those two indices together. Each line can carry at most six indices because its projection to the 3 by 9 torus must be a cap.')
+para('Width four follows from the binary rule. Skotnica [1, p. 4] conjectured $L(6)=108$. Henriksson [4, Theorem 8] gave a computer-assisted proof. Our Lean proof uses the following obstruction. Twelve points at height 18 would include two with the same image in the plane modulo three. In the binary plane choose two parallel lines covering the plane and placing those two indices together. Each line can carry at most six indices because its projection to the 3 by 9 torus must be a cap.')
 para('Both lines would have to carry six. But a six-point cap on that torus has six distinct images modulo three. The resulting impossibility excludes both binary exponent one and ternary exponent two. Configurations at heights 12 and 36 and the general upper bound at three give exponents two and three respectively. Thus $L(6)=2^{2}3^{3}$.',11.4,16)
 reference('TorusFiveTwice.lean','Lean proof   /   Torus.twice_prime_iff and Torus.twice_prime_least')
 done()
@@ -698,8 +698,131 @@ sub('Add a digit')
 para('Start with an optimal graph at width $p^{a}$. Write $x=i+pu$ with $0≤i<p$. For odd $p$ form the new function')
 eq('w(i+pu) = (i^{2} mod p) + pi + p^{3} z(u).')
 para('Three different low digits reduce to a parabola after cancelling the common vertical factor $p$. Three equal digits reduce to the old graph by division. With exactly two equal digits, their internal difference gains at least two powers of $p$ vertically relative to its horizontal order. The external difference gains at most one. These orders exclude a common line. The height exponent has increased by three, which proves the other inequality.',11.5,16.3)
-sub('A remaining question')
-para('At $a=4$ the candidates for odd $p≠5$ are $p^{9}$ and $p^{10}$. At $p=5$ the bounds also permit $5^{11}$. For example, the bounds leave 19,683 and 59,049 at width 81. A short formula for all widths remains open in this project. The finite characterization on page 9 is valid at every width greater than one.',11.4,16)
+sub('What the step bound leaves open')
+para('For $a=4$ the step bound gives $p^{9}$ or $p^{10}$ at odd primes other than five. At five it also permits $5^{11}$. The argument summarized on page 35 settles $p=3$, giving 59,049. It also settles width 243. For larger powers of three, the construction and lower bound can disagree.',11.4,16)
 reference('graph-work/power-step.md','Proof guide   /   The graph criterion and growth at prime powers')
+done()
+
+# Additional results in v1.5.0. Source paths are relative to its root.
+def review_sources(labels):
+    global y
+    if y<115: raise ValueError(f'Page {c.getPageNumber()} needs more room for source references')
+    rule(X,107,W-X)
+    text(X,90,'SOURCE GUIDE     /     FILES IN v1.5.0','SansB',9,sea)
+    for i, label in enumerate(labels):
+        text(X,75-13*i,label,'Sans',9.4,soft)
+
+page(32,'Additional results    /    Guide','29   The first full height and the least period')
+para('For a width $m>1$ let $F(m)$ be the first height at which a cap has $2m$ points. At a prime power, Skotnica [1, Theorem 4] shows that this height is a period. A smaller period would give the maximum earlier. Thus $L(m)=F(m)$ for prime powers. The equality can fail at other widths.')
+block('FULL HEIGHTS     /     N A POSITIVE POWER OF TWO',[
+    'τ(3N,n)=6N     ⇔     9N^{2} ∣ n   or   (27N^{2}/2) ∣ n.'])
+para('The first full height is $9N^{2}$. The indicator of full size has least period $27N^{2}$. To identify the period of the actual maximum one must still control all heights at which fewer points fit.')
+sub('Four cases where that last step is proved')
+heads=['Width','First full height','Another full height','Least period']
+cols=[X+14,X+133,X+295,W-X-14]
+c.setFillColor(pale)
+c.roundRect(X,y-28,wide,28,4,fill=1,stroke=0)
+for i,l in enumerate(heads):
+    text(cols[i],y-18,l,'SansB',10,sea,'left' if i==0 else 'right')
+y-=28
+for row in [('6','36','54','108'),('12','144','216','432'),('24','576','864','1,728'),('48','2,304','3,456','6,912')]:
+    y-=24
+    for i,l in enumerate(row):
+        text(cols[i],y+6,l,'Bold' if i==3 else 'Body',12,ink,'left' if i==0 else 'right')
+    rule(X,y,W-X,sw=.35)
+y-=15
+para('The first row appears in Henriksson [4, Theorem 8]. At width 12, 24 points fit at height 144 but fail at 72. At width 48, the remaining equality reduces to a question about extending configurations from a width of 16. The proof checks a finite family of possibilities in Lean.')
+sub('Why one full configuration cannot decide the period')
+para('In fact, for any fixed positive integer $k$, the fraction of widths up to $N$ such that $L(m)≤F(m)^{k}$ tends to zero as $N$ grows. Thus even a precise formula for the first successful height would leave a large gap for typical widths. Page 34 explains the related polynomial bound in the width itself.')
+para('The next pages give statements and proof outlines. The repository includes the formal arguments. The literature guide distinguishes the results of earlier papers from the claims being submitted for review.',11.4,16)
+review_sources(['docs/notes/three-heights.md      ·      docs/notes/width-twelve.md      ·      docs/notes/width-twenty-four.md','docs/notes/chain-grid.md      ·      docs/literature.md'])
+done()
+
+page(33,'Additional results    /    Prime factors','30   A formula for large products of two primes')
+para('Take primes $q≤p$. Write $c(q,p)$ for the smallest integer $j$ such that $q^{j}≥p+1$. The numerical cutoff below applies to the product. It is a sufficient condition, and several parts of the rule hold at much smaller widths.')
+block('PRODUCT THEOREM     /     qp ≥ 6,400,000,000',[
+    'q=p   ⇒   L(qp) = q^{5}',
+    'q=2   ⇒   L(qp) = 2^{c(2,p)}p^{2}',
+    '2<q<p<2q   ⇒   L(qp) = (qp)^{3}',
+    '2<q,   p>2q    ⇒   L(qp) = q^{1+c(q,p)}p^{2}'])
+sub('Where the cutoff enters')
+para('Odd squares and the case $q=2$ follow from the earlier theorems. For odd primes $40,000≤q<p$, the separate large-prime theorem gives both branches. In the closer range $p+1≤2q≤q^{2}$, so $c(q,p)=2$. In that range the larger prime contributes its cube.')
+para('If $q<40,000$, then $4q^{2}<6,400,000,000≤qp$, so $p>4q$. For $q≥25$ the separated-primes theorem applies. For $q<25$ the size assumption implies $p≥12q+4$, where the mixed-width formula on page 26 applies.')
+sub('When a binary factor grows')
+para('For $N=2^{a}$ with $a≥1$ and prime $p≥17$, the exact exponent of two in $L(Np)$ is $b=2a-2+c(2,p)$. For $p≥19$ and $2N≤p^{2}$ the odd part is also determined.')
+eq('L(Np)=2^{b}p^{2}   if   2N<p,       L(Np)=2^{b}p^{3}   if   p<2N≤p^{2}.')
+para('For example $N=16$ and $p=31$ give $2N=32$. Crossing this threshold introduces another factor of 31. The least period at width 496 is $2^{11}·31^{3}=61,011,968$.')
+sub('What happens below the cutoff?')
+para('The four branches do not give a universal rule at small primes. At width 26 the binary expression would give $16·13^{2}=2,704$. Theorem 10 gives the actual value of 1,352. At width 34 the binary expression works and gives $32·17^{2}=9,248$.')
+review_sources(['docs/notes/products.md      ·      docs/notes/two-large-primes.md      ·      docs/notes/transition.md','proofs/Factors/TorusFiveOrbitAll.lean      ·      proofs/Factors/TorusFiveResetPeriod.lean'])
+done()
+
+page(34,'Additional results    /    Distribution','31   Why fixed polynomial bounds usually fail')
+para('At every odd prime $p$ the least period is $p^{2}$ by Misiak et al. [7, Theorem 1.2]. Even so, any fixed polynomial bound on the least period captures a vanishing fraction of all widths.')
+block('DENSITY THEOREM     /     FIXED POSITIVE INTEGERS C, K',[
+    '(1/N) · # { 2 ≤ m ≤ N  with  L(m) ≤ C m^{K} }    →    0.'])
+sub('One large prime can force many factors')
+para('Let distinct odd primes $q,p$ divide $m$ exactly once, with $p≥12q+4$. By the mixed-width formula and coprime divisibility, $q^{c(q,p)}$ divides $L(m)$. This factor exceeds $p$. With $r$ such smaller primes, the factors are pairwise coprime, so $p^{r}≤L(m)$.')
+sub('Counting the exceptional widths')
+para('It suffices to treat $C=1$, since $Cm^{K}≤m^{K+1}$ once $m≥C$. Fix an integer $D≥2$ and set $r=8KD$. The proof bounds the number of exceptions by $4N/D$ for all sufficiently large $N$.')
+para('**1.** At most $N/D$ integers have a square divisor $d^{2}$ with $d>D$, by summing $N/d^{2}$. Discard these. Any prime divisor above $D$ now occurs just once.')
+para('**2.** Choose a fixed finite set of odd primes above $D$ with a sufficiently large sum of reciprocals. The second-moment bound for the number of these primes dividing an integer removes at most $N/D$ more integers with fewer than $r$ such factors.')
+para('**3.** If $L(m)≤m^{K}$, every sufficiently large prime factor $p$ now satisfies $p^{r}≤N^{K}$. Smaller primes satisfy this too once $N$ is large. Let $Y$ be the greatest integer with $Y^{r}≤N^{K}$. For the set $T$ of remaining integers at least $√N$, comparison of prime valuations shows that the product of their $Y$th powers divides $(Y!)^{4N}$.')
+para('It follows that $r|T|≤8KN$. Including the integers below $√N$ costs at most $2N/D$ in total at this step. Letting $D$ grow proves the claim.',11.4,16)
+sub('What this leaves possible')
+para('There may be infinitely many widths satisfying the bound. The limit concerns their proportion. A short arithmetic expression for the period would have to allow the exponent of the width to grow.')
+review_sources(['docs/notes/typical-widths.md      ·      docs/notes/first-height.md      ·      docs/notes/surge.md','proofs/Factors/TorusFiveDensityPeriod.lean      ·      proofs/Factors/TorusFiveFirstGap.lean'])
+done()
+
+page(35,'Additional results    /    Powers of three','32   The next two powers of three')
+para('Write $L(3^{a})=3^{h(a)}$. At a proposed exponent $b≥a$, attainment of full size is equivalent to the existence of a graph of points $(x,3z(x))$ with no collinear triple. Here $0≤x<3^{a}$ and $z$ respects agreement modulo powers of three. The two-digit extension gives $h(a+2)≤h(a)+5$.')
+block('TERNARY PERIODS     /     a ≥ 4',[
+    '2a+2 ≤ h(a) ≤ ⌊5a/2⌋,',
+    'L(81)=59,049,                  L(243)=531,441.'])
+para('By the prime-power result on page 32, the first full height is the least period. The constructions attain the heights above. The matching lower bounds exclude $3^{9}$ at width 81 and $3^{11}$ at width 243.',11.3,15.3)
+sub('Why the smaller exponents fail')
+para('**Width 81.** At exponent nine, inputs and outputs are grouped according to their lowest ternary digits. For each point, partners using one direction consume a limited supply of lines. Looking several digits ahead gives a lower bound on the supply a group would need. Lean proves that the two lowest output digits are constant. The remaining possibilities reduce to five cases and each violates a direction bound.')
+para('**Width 243.** Exponent eleven would require a graph with 243 inputs. In the nine classes modulo nine, eight classes must share one output modulo 27. The other class must differ already modulo nine. In particular two groups of 81 inputs contain no exceptional class.')
+para('Inside an ordinary group the proof follows two line capacities. A finite comparison shows that at least one must lie outside the following set of integer intervals.')
+eq('[0,9]  ∪  [16,18]  ∪  [25,27]')
+para('The actual capacities give a contradiction. Each exterior class of 27 inputs contributes either all 27 or none to a given direction. Starting at 81, subtracting these charges and dividing by three leaves only 27, 18, 9 or 0. Both capacities must therefore be in the forbidden range.')
+sub('Larger widths')
+para('The intervals also cover the rounded capacities when the starting value is between 75 and 81. This tolerance lets the argument pass to groups inside a larger graph. The induction excludes exponent $2a+1$ at every $a≥4$.',11.4,16)
+review_sources(['docs/notes/ternary-four.md      ·      docs/notes/ternary-five.md      ·      docs/notes/ternary-six.md','TorusFiveWingExact.lean      ·      TorusFiveArborLoneCount.lean      ·      TorusFiveArborNineTimes.lean'])
+done()
+
+page(36,'Additional results    /    Structure','33   When a full cap splits into two sheets')
+para('Use the fixed representatives of the grid points. A tilted column selects points satisfying $X=tY+c$ modulo $m$. Call a set a sheet if each tilted column selects exactly one point, for every choice of $t$ and $c$. A sheet has $m$ points. A full cap has exactly two points on each tilted column.')
+block('SPLITTING THEOREM     /     EVERY POSITIVE HEIGHT',[
+    'Every full cap at width m splits into two sheets',
+    '⇔   m has at most two distinct prime factors.'])
+sub('Why three prime factors matter')
+para('The proof for two prime powers uses the Chinese remainder theorem to separate the choices of column rule on the two components. With three prime factors there can be an odd cycle of points that must alternate between the two sheets. At width 30 and height 202,500 a checked cap of 60 points contains this cycle.')
+eq('(0,49530),   (0,90756),   (6,161275),   (16,135630),   (21,59401)',12.2)
+para('In this order, the tilted columns shared by successive pairs, including the last and first, are given modulo 30 by')
+eq('X=0,      X=24Y+6,      X=2Y+16,      X=5Y+16,      X=21Y.')
+para('Each pair must lie in opposite sheets. The cycle has length five, so no such split exists. Lean checks the cap as well as the cycle. Separate constructions cover every width with three or more distinct prime factors.')
+para('**Earlier counting arguments.** For lists, Short and Barrett (2010, Theorem 2) give the subtraction argument for two distinct primes. Baumeler, Feix and Wolf (2014, Figure 3) give a three-factor obstruction. The torus proof must also treat higher prime powers and realize the obstruction by a cap.',10.8,14,6)
+sub('Completing counts with missing points')
+para('Let $k≥2$. Consider lists of at most $mk$ points, allowing repetitions. Require that every rule $X=u(Y)$ modulo $m$ select at most $k$ entries, where $u$ preserves congruences modulo every divisor of $m$. A completion fills the list to $mk$ so all these tests give equality.')
+para('Every such list with at most $d$ missing entries has a completion exactly when $d+2<p+q$ for every pair of distinct prime divisors $p,q$ of $m$. The added entries may be virtual. Collinearity of triples is a separate constraint, so this counting theorem alone cannot settle the period.')
+review_sources(['docs/notes/two-axes.md      ·      docs/notes/repair-criterion.md      ·      docs/counting-precedents.md','TorusFiveArborDoubleLaw.lean      ·      TorusFiveArborDoubleFail.lean      ·      TorusFiveArborBellFinal.lean'])
+done()
+
+page(37,'Additional results    /    Open problem','34   What remains at width 729')
+para('At the sixth power of three the interval on page 35 contains two exponents. An exact last-digit test describes the two possibilities. The initial digits are still unknown.')
+block('OPEN CASE     /     TWO POSSIBLE LEAST PERIODS',[
+    '3^{14}=4,782,969           or           3^{15}=14,348,907'])
+sub('An exact test for each proposed prefix')
+para('At the smaller candidate height, fix the first twelve digits of $z(x)$ for $0≤x<729$. Because the points are $(x,3z(x))$, one digit of $z$ remains. Require agreement modulo powers of three to be preserved. Group inputs with the same residue modulo 243 and the same twelve output digits into bundles.')
+para('First check which triples at the previous height are permanently collinear. Then inspect the projected lines')
+eq('z(x)-3^{7}Sx ≡ C     (mod 3^{12}).')
+para('A line is external to a bundle when it meets another input class modulo 243. A bundle of three must see no external line. A pair must miss some external slope modulo three.')
+para('For each bundle on an external line introduce one unknown, the mean of the last digits in the field of three elements. Lines through three different input classes impose affine equations and inequalities on these means. The same mean must work on every line through the bundle. The precise coefficients and the proof of sufficiency are in the source guide below.')
+para('One passing prefix would prove the smaller value. The larger value requires excluding every prefix. The test allows a search over earlier digits and does not decide which answer holds.')
+sub('Beyond 729')
+para('If the smaller exponent works, adding two input digits at a time gives $h(6+2t)≤14+5t$ for all $t≥0$. The larger exponent would continue the pattern $h(a)=⌊5a/2⌋$ through six. Neither outcome by itself settles all powers of three or the interaction of different primes.')
+para('At widths with several prime factors the difficulty is different. For example $L(2)L(29)=1,682$ whereas $L(58)=26,912$. Any general rule must explain the extra factor of sixteen.',11.4,16)
+review_sources(['docs/notes/ternary-extension.md      ·      docs/notes/bundle-means.md      ·      docs/literature.md','proofs/Lifts/TorusFiveArborOrbitPeriod.lean      ·      TorusReview.lean      ·      docs/verification.md'])
 done()
 c.save()

@@ -38,9 +38,11 @@ const parts = [...factor(m)].map(({ p, a }) => {
 });
 const P = parts.reduce((prod, part) => prod * part.height, 1n);
 
-// Bounds for the exponent in L(p^a). The two entries agree when it is known here.
+// Bounds for the exponent in L(p^a). Equal bounds certify an exact answer.
 function primary(p, a) {
   if (p === 2n) return [2n * a - 1n, 2n * a - 1n];
+  // TorusFiveArborNineTimes and TorusFiveWeaveSteps.
+  if (p === 3n && a >= 4n) return [2n * a + 2n, 5n * a / 2n];
   if (p === 5n && a === 3n) return [8n, 8n];
   const lo = a === 1n ? 2n : 2n * a + 1n;
   const hi = p === 5n ? 3n * a - 1n : 5n * a / 2n;
@@ -55,9 +57,36 @@ function bounds() {
     const least = p === 3n ? 108n : power * p ** 2n;
     return [least, least];
   }
-  // Torus.Linear.formula gives the exact multiplier in this range.
+  // TorusFiveArborWeftPeriod gives a sufficient test for width 6p.
+  if (parts.length === 3 && parts[0].width === 2n && parts[1].width === 3n &&
+      parts[2].a === 1n && parts[2].p >= 41n) {
+    const p = parts[2].p, t = p + 1n;
+    const A = 2n ** ceilLog(2n, t), B = 3n ** ceilLog(3n, t);
+    if (2n * A + 5n * B < 9n * t) {
+      const low = 18n * A * B * p ** 2n;
+      return [low, 3n * t <= 2n * A ? low : 2n * low];
+    }
+  }
   if (parts.length === 2 && parts[1].a === 1n) {
     const [{ p: q, a, width }, { p }] = parts;
+    // Widths 12, 24 and 48 need additional proofs beyond the full-height test.
+    if (q === 2n && p === 3n && a <= 4n) {
+      const least = 27n * width ** 2n;
+      return [least, least];
+    }
+    // TorusFiveResetPeriod.
+    if (q === 2n && p >= 19n && 2n * width <= p ** 2n) {
+      const least = 2n ** (2n * a - 2n + ceilLog(2n, p + 1n))
+        * p ** (2n * width < p ? 2n : 3n);
+      return [least, least];
+    }
+    // TorusFiveOrbitAll and the smaller ranges in the two-prime notes.
+    if (q > 2n && a === 1n && (m >= 6400000000n || q >= 40000n ||
+        (q >= 43n && p < 2n * q) || (q >= 29n && p >= 4n * q))) {
+      const least = p < 2n * q ? m ** 3n : q ** (1n + ceilLog(q, p + 1n)) * p ** 2n;
+      return [least, least];
+    }
+    // Torus.Linear.formula, including the new primary bounds for powers of three.
     if (p > 2n * width && ((q === 2n && p >= 17n) || p >= 12n * q + 4n)) {
       const multiplier = q ** (ceilLog(q, p + 1n) - 1n) * p ** 2n;
       return primary(q, a).map(e => q ** e * multiplier);

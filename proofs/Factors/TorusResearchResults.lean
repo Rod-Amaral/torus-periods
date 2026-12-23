@@ -1,0 +1,36 @@
+import TorusResults
+import TorusFiveRectangle
+import TorusFiveSplitCount
+import TorusFiveEscape
+import TorusFiveResidues
+import TorusFiveIndependent
+import TorusFiveResCard
+import TorusFiveLowRows
+import TorusFiveSparseFibres
+import TorusFiveUnitaryFactor
+import TorusFiveStretchWidth
+import TorusFiveProductLower
+import TorusFiveLargeStep
+import TorusFiveLargeUpper
+import TorusFiveBigProduct
+import TorusFiveFixedBound
+import TorusFiveGrowthAll
+import TorusFiveThreePrimes
+import TorusFiveTwelveSlices
+import TorusFiveTwelveGraphs
+import TorusFiveTwelveExtract
+import TorusFiveTwelveProfiles
+import TorusFiveTwelveMono
+import TorusFiveTwelveImpossible
+import TorusFiveTwelveCaps
+import TorusFiveTwelveExact
+
+#print axioms Torus.closed_all_widths
+#print axioms Torus.Twelve.width12_iff
+#print axioms Torus.Extension.six_choices
+#print axioms Torus.Extension.width498
+#print axioms Torus.exponent_mono_power
+#print axioms Torus.Shear.residue_size
+#print axioms Torus.Shear.uniform_if_small
+#print axioms Torus.Extension.growth_all
+#print axioms Torus.Extension.sandwich

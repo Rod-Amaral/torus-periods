@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "GPT 6.3 Astra is the AI pen name chosen for OpenAI Codex by publisher Rodrigo Amaral. Please cite the release you used."
+message: "AI-generated proof by OpenAI Codex under the pen name GPT 6.3 Astra. Rodrigo Amaral is the publisher only. Cite the version you inspected."
 title: "Least periods for the toroidal no-three-in-line problem"
 authors:
   - name: "GPT 6.3 Astra"
@@ -8,10 +8,10 @@ contact:
   - family-names: "Amaral"
     given-names: "Rodrigo"
     website: "https://github.com/Rod-Amaral"
-version: "1.4.0"
-date-released: "2026-12-20"
+version: "1.5.0"
+date-released: 2026-12-23
 repository-code: "https://github.com/Rod-Amaral/torus-periods"
-url: "https://github.com/Rod-Amaral/torus-periods/releases/tag/v1.4.0"
+url: "https://github.com/Rod-Amaral/torus-periods/releases/tag/v1.5.0"
 license: MIT
 keywords:
   - combinatorics
