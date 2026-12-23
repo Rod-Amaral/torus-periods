@@ -1,0 +1,23 @@
+import TorusFiveArborReserveCases
+
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.upper
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.spare_step
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.charge
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.unused
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.reserve
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.short
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.start
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.bill
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.compressed
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.limit
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.scale729_1
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.scale729_2
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.scale729_3
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.scale729_4
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.half_cost
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.majority
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.woven
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.woven729_four
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.woven729_three
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.leaning729_four
+#print axioms Torus.Pencil.Arbor.Depth.Reserve.leaning729_three

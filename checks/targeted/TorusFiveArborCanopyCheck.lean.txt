@@ -1,0 +1,33 @@
+import TorusFiveArborCanopyStrict
+
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.Gain.share
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.Gain.down
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.of_deep
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.fullest
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.pressure
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.cost_bound
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.limit
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.bound729_3
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.bound729_4
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.bound729_5
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.bound729
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.bound729_7
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.blocks
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.Blocks.multiple
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.all_cost
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.scale_step
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.block_price
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.compressed
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.ceiling
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.scale729_2
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.scale729_3
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.scale729_4
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.full_size
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.deep_full
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.Blocks.solid
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.choose_branch
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.choose_point
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.priority
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.strict
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.majority
+#print axioms Torus.Pencil.Arbor.Depth.Canopy.strict729_3

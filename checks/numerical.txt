@@ -1,0 +1,62 @@
+Torus.Duplex.Ridge.Lock.width2874 : Torus.exactFormula 2874 = 1541491098624 ∨ Torus.exactFormula 2874 = 3082982197248
+Torus.Duplex.Ridge.Mosaic.width2994 : Torus.exactFormula 2994 = 1672904254464 ∨ Torus.exactFormula 2994 = 3345808508928
+Torus.Duplex.Ridge.Mosaic.width3786 : IsLeast {M | Torus.SetPeriod 3786 M} 5350060689408
+Torus.High.width4098 : IsLeast {r | Torus.SetPeriod 4098 r} 6268179105792
+Torus.Duplex.Ridge.Lock.width31818 : IsLeast {M | Torus.SetPeriod 31818 M} 27206692038918144
+Torus.Duplex.Ridge.Lock.width31854 : IsLeast {M | Torus.SetPeriod 31854 M} 27268292076650496
+Torus.Duplex.Ridge.Lock.width31938 : IsLeast {M | Torus.SetPeriod 31938 M} 27412296386494464
+Torus.Duplex.Ridge.Mosaic.width31998 : IsLeast {M | Torus.SetPeriod 31998 M} 27515388797927424
+Torus.High.width32826 : IsLeast {r | Torus.SetPeriod 32826 r} 28957823454560256
+Torus.Duplex.Partial.width118194 :
+  IsLeast {L | Torus.SetPeriod 118194 L} 4505075699898580992 ∧
+    ∀ (L : ℕ), Torus.SetPeriod 118194 L → 4505075699898580992 ∣ L
+Torus.Duplex.Partial.width118254 :
+  IsLeast {L | Torus.SetPeriod 118254 L} 4509650773941092352 ∧
+    ∀ (L : ℕ), Torus.SetPeriod 118254 L → 4509650773941092352 ∣ L
+Torus.Duplex.Ridge.Palette.width2840258 :
+  IsLeast {M | Torus.SetPeriod 2840258 M} 353249199743949521027072 ∧
+    ∀ (M : ℕ), Torus.SetPeriod 2840258 M → 353249199743949521027072 ∣ M
+Torus.Duplex.Partial.width3189282 :
+  IsLeast {L | Torus.SetPeriod 3189282 L} 2834071598074508127240192 ∧
+    ∀ (L : ℕ), Torus.SetPeriod 3189282 L → 2834071598074508127240192 ∣ L
+Torus.Duplex.Ridge.Palette.width4952806 :
+  IsLeast {M | Torus.SetPeriod 4952806 M} 3352099886504363589369856 ∧
+    ∀ (M : ℕ), Torus.SetPeriod 4952806 M → 3352099886504363589369856 ∣ M
+Torus.Duplex.Partial.width28697826 :
+  IsLeast {L | Torus.SetPeriod 28697826 L} 16521727953572188676450942976 ∧
+    ∀ (L : ℕ), Torus.SetPeriod 28697826 L → 16521727953572188676450942976 ∣ L
+Torus.Duplex.Partial.width28699674 :
+  IsLeast {L | Torus.SetPeriod 28699674 L} 16523855859450429417745022976 ∧
+    ∀ (L : ℕ), Torus.SetPeriod 28699674 L → 16523855859450429417745022976 ∣ L
+Torus.Indicator.rising_formula {m u : ℕ} (hm : 1 < m) (H : Torus.IsPeriod m u) (S : Torus.Indicator.Supported m u) :
+  Torus.exactFormula m = Torus.Indicator.rad m * (Torus.Indicator.rising m u).lcm id
+Torus.Indicator.rises_iff {m T : ℕ} (hm : 1 < m) :
+  Torus.Indicator.Returns (Torus.Indicator.Rises m) T ↔ Torus.SetPeriod m T
+Torus.Duplex.Dusk.least {q p a b : ℕ} (Q : 2 ^ 100 ≤ q) (F₀ : Torus.Duplex.Ridge.Palette.SeamData q p a b)
+  (I :
+    q * (p + 1) ≤
+      2 ^ (a + 1) + ((q - 1) * (q ^ b - (p + 1)) + Torus.Duplex.Dusk.bonus q * ((q ^ b - (p + 1)) / (q - 1)))) :
+  IsLeast {r | Torus.SetPeriod (2 * q * p) r} (p ^ 2 * (2 ^ (a + 1) * q ^ (b + 2))) ∧
+    ∀ (r : ℕ), Torus.SetPeriod (2 * q * p) r → p ^ 2 * (2 ^ (a + 1) * q ^ (b + 2)) ∣ r
+Torus.Pencil.Arbor.Depth.BranchRay.Forest.solid27 {z : ℕ → ℤ} {f : ℕ → ZMod 3} (H : Torus.Pencil.Feasible 3 6 14 z)
+  (T : Torus.Pencil.Tint 3 6 4 z f) : Torus.Pencil.Arbor.Depth.BranchRay.Scaled.ConstantClass 6 3 f
+'Torus.Duplex.Ridge.Lock.width2874' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Ridge.Mosaic.width2994' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Ridge.Mosaic.width3786' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.High.width4098' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Ridge.Lock.width31818' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Ridge.Lock.width31854' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Ridge.Lock.width31938' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Ridge.Mosaic.width31998' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.High.width32826' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Partial.width118194' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Partial.width118254' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Ridge.Palette.width2840258' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Partial.width3189282' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Ridge.Palette.width4952806' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Partial.width28697826' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Partial.width28699674' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Indicator.rising_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Indicator.rises_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Dusk.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Forest.solid27' depends on axioms: [propext, Classical.choice, Quot.sound]

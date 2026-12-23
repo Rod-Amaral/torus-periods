@@ -1,0 +1,24 @@
+import TorusFiveArborTransversalStrict
+
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.shifted
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.shift_total
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.handshaking
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.AllEven.total
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.impossible
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.unique_end
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.filled
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.decompose
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.reduce_fit
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.symmetric
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.Full.pairs
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.partner_even
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.divide
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.pass
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.projected_even
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.deficit
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.hole
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.late_hole
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.late_strict
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.strict_uniform
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.strict_binary
+#print axioms Torus.Pencil.Arbor.Depth.Transversal.excludes729_three

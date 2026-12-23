@@ -1,0 +1,27 @@
+import TorusFiveArborPassageCounts
+
+#print axioms Torus.Pencil.Arbor.Depth.Passage.charge
+#print axioms Torus.Pencil.Arbor.Depth.Passage.descend
+#print axioms Torus.Pencil.Arbor.Depth.Passage.fee
+#print axioms Torus.Pencil.Arbor.Depth.Passage.fresh
+#print axioms Torus.Pencil.Arbor.Depth.Passage.line
+#print axioms Torus.Pencil.Arbor.Depth.Passage.extra
+#print axioms Torus.Pencil.Arbor.Depth.Passage.site
+#print axioms Torus.Pencil.Arbor.Depth.Passage.varies
+#print axioms Torus.Pencil.Arbor.Depth.Passage.pair
+#print axioms Torus.Pencil.Arbor.Depth.Passage.pinch
+#print axioms Torus.Pencil.Arbor.Depth.Passage.combined
+#print axioms Torus.Pencil.Arbor.Depth.Passage.tight
+#print axioms Torus.Pencil.Arbor.Depth.Passage.full_sums
+#print axioms Torus.Pencil.Arbor.Depth.Passage.portion
+#print axioms Torus.Pencil.Arbor.Depth.Passage.frame_deviant
+#print axioms Torus.Pencil.Arbor.Depth.Passage.frame_reach
+#print axioms Torus.Pencil.Arbor.Depth.Passage.frame_finish
+#print axioms Torus.Pencil.Arbor.Depth.Passage.frame_scattered
+#print axioms Torus.Pencil.Arbor.Depth.Passage.frame_aligned
+#print axioms Torus.Pencil.Arbor.Depth.Passage.uniform
+#print axioms Torus.Pencil.Arbor.Depth.Passage.several
+#print axioms Torus.Pencil.Arbor.Depth.Passage.nonzero_small
+#print axioms Torus.Pencil.Arbor.Depth.Passage.triangle
+#print axioms Torus.Pencil.Arbor.Depth.Passage.single_half
+#print axioms Torus.Pencil.Arbor.Depth.Passage.exterior

@@ -1,14 +1,11 @@
-Historical kernel replay of the earlier review draft
-
-For the subsequent full source build see checks/build.txt. The only difference
-in the inventoried Lean files between that draft and this one is the wording
-of two comments in TorusClosed.lean. The package version also changed.
-This transcript retains the earlier hash.
+Fresh kernel replay of the v1.6.0 proof collection
 
 Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
-Entry point compiled 2026-12-22T21:17:40+00:00
-Replay output recorded 2026-12-22T22:12:34+00:00
+Source build started 2026-12-23 17:23:25 UTC
+Source build finished 2026-12-23 19:38:15 UTC
+Replay started 2026-12-23 19:38:15 UTC
+Replay finished 2026-12-23 21:08:10 UTC
 
 Command
 leanchecker --fresh -v TorusReview
@@ -19,22 +16,20 @@ replaying TorusReview with --fresh
 Process exit status 0
 
 Scope
-The checker replays declarations in the imported compiled environment into
-an empty kernel environment. The new combined entry point imported previously
-compiled modules. This run did not re-elaborate all sources from scratch.
+The checker started from the newly compiled TorusReview entry point.
+All 5,466 project modules were compiled from source during this check,
+in two stages. The second stage kept only the 5,169 successful modules
+whose sources and dependency closure were verified against both inventories.
+The replay used one combined set of objects and no development cache.
+See checks/build.txt and docs/verification.md for the two stages and
+checks/audit.txt for the full axiom audit.
 
-The local proof sources for the compiled dependencies matched the earlier review tree
-after normalizing line endings and removing trailing spaces in 14 modules.
-Those 14 modules were individually re-elaborated after formatting. See
-checks/formatting.txt, checks/definitions.txt and checks/selected-modules.txt
-for the separate source checks.
+SHA-256 of checks/proofs.sha256 with LF endings
+9e22a89929e058ade6b12288f7600cfd47c4f84057ef7ed34677c5f0a3178ff9
 
-SHA-256 of checks/proofs.sha256 in the earlier review tree, LF line endings
-739fc20001dcc8a5f8493f0e87873c12b352f4aecf620ed1623aac6170260e62
+SHA-256 of TorusReview.olean used for this replay
+fdd6741c06e03898f53e9d8234623937e7cbfba3196fe59b65332c94238cf350
 
-SHA-256 of the local TorusReview.olean used for this run
-524669a92f41bdbacc3b6ee2b9de75f95a778c55d5e4984b6f987289fa9c7b96
-
-Compiled artifacts are omitted. See docs/verification.md for source build
-instructions. A local transcript records the run and is not an independent
-verification of source-to-binary correspondence.
+Compiled objects are omitted. See docs/verification.md to repeat the run.
+This local record is supplied by the project and has not been independently
+audited.

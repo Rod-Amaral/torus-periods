@@ -1,0 +1,22 @@
+import TorusFiveArborOrchardPredict
+
+#print axioms Torus.Pencil.Arbor.Depth.ThinAt.solid
+#print axioms Torus.Pencil.Arbor.Depth.ThinAt.down
+#print axioms Torus.Pencil.Arbor.Depth.zero_solid
+#print axioms Torus.Pencil.Arbor.Depth.ThinAt.reject
+#print axioms Torus.Pencil.Arbor.Depth.away_sum
+#print axioms Torus.Pencil.Arbor.Depth.away_near
+#print axioms Torus.Pencil.Arbor.Depth.away_step
+#print axioms Torus.Pencil.Arbor.Depth.every_major
+#print axioms Torus.Pencil.Arbor.Depth.one_near
+#print axioms Torus.Pencil.Arbor.Depth.near_canopy
+#print axioms Torus.Pencil.Arbor.Depth.match_canopy
+#print axioms Torus.Pencil.Arbor.Depth.near_rows
+#print axioms Torus.Pencil.Arbor.Depth.child_present
+#print axioms Torus.Pencil.Arbor.Depth.AllPairs.down
+#print axioms Torus.Pencil.Arbor.Depth.AllPairs.agree
+#print axioms Torus.Pencil.Arbor.Depth.Predicted.down
+#print axioms Torus.Pencil.Arbor.Depth.Predicted.merge
+#print axioms Torus.Pencil.Arbor.Depth.unique_prediction
+#print axioms Torus.Pencil.Arbor.Depth.prediction_cost
+#print axioms Torus.Pencil.Arbor.Depth.predictions_three

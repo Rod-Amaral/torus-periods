@@ -1,0 +1,45 @@
+import TorusFiveArborPrismMatch
+namespace Torus.Chain.Canopy.Prism
+
+#print axioms squares
+#print axioms split
+#print axioms cluster_iff
+#print axioms agree
+#print axioms refine_cell
+#print axioms projection
+#print axioms raw_pay
+#print axioms raw_bound
+#print axioms deficit_bound
+#print axioms chart_contact
+#print axioms spent_eq
+#print axioms cost_bound
+#print axioms quiet
+#print axioms shrink
+#print axioms delay
+#print axioms wt_monotone
+#print axioms front_monotone
+#print axioms last
+#print axioms wait_le
+#print axioms wait_sum
+#print axioms alone_wait
+#print axioms earlier
+#print axioms wait_tail
+#print axioms last_share
+#print axioms first_appearance
+#print axioms slice_raw
+#print axioms slice_deficit
+#print axioms spent_slice
+#print axioms slice
+#print axioms inside_mono
+#print axioms early_mass
+#print axioms shorten
+#print axioms trim
+#print axioms trimmed
+#print axioms empty
+#print axioms independence
+#print axioms early_pairs
+#print axioms all_orders
+#print axioms test729
+#print axioms subset729
+
+end Torus.Chain.Canopy.Prism

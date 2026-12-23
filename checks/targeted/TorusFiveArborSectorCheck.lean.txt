@@ -1,0 +1,37 @@
+import TorusFiveArborSectorHeight
+
+#print axioms Torus.Pencil.Arbor.Depth.Sector.extend
+#print axioms Torus.Pencil.Arbor.Depth.Sector.adjust
+#print axioms Torus.Pencil.Arbor.Depth.Sector.precise
+#print axioms Torus.Pencil.Arbor.Depth.Sector.shorten
+#print axioms Torus.Pencil.Arbor.Depth.Sector.exterior
+#print axioms Torus.Pencil.Arbor.Depth.Sector.projection
+#print axioms Torus.Pencil.Arbor.Depth.Sector.put_injective
+#print axioms Torus.Pencil.Arbor.Depth.Sector.transfer
+#print axioms Torus.Pencil.Arbor.Depth.Sector.aim
+#print axioms Torus.Pencil.Arbor.Depth.Sector.Visible.of_common
+#print axioms Torus.Pencil.Arbor.Depth.Sector.Shield.down
+#print axioms Torus.Pencil.Arbor.Depth.Sector.band_card
+#print axioms Torus.Pencil.Arbor.Depth.Sector.band_subset
+#print axioms Torus.Pencil.Arbor.Depth.Sector.band_sep
+#print axioms Torus.Pencil.Arbor.Depth.Sector.band_slope
+#print axioms Torus.Pencil.Arbor.Depth.Sector.collision
+#print axioms Torus.Pencil.Arbor.Depth.Sector.together
+#print axioms Torus.Pencil.Arbor.Depth.Sector.Uniform.down
+#print axioms Torus.Pencil.Arbor.Depth.Sector.Uniform.count
+#print axioms Torus.Pencil.Arbor.Depth.Sector.Uniform.find
+#print axioms Torus.Pencil.Arbor.Depth.Sector.Uniform.other
+#print axioms Torus.Pencil.Arbor.Depth.Sector.Uniform.outside
+#print axioms Torus.Pencil.Arbor.Depth.Sector.Uniform.visible
+#print axioms Torus.Pencil.Arbor.Depth.Sector.solid
+#print axioms Torus.Pencil.Arbor.Depth.Sector.dense
+#print axioms Torus.Pencil.Arbor.Depth.Sector.assemble
+#print axioms Torus.Pencil.Arbor.Depth.Sector.Uniform.lit
+#print axioms Torus.Pencil.Arbor.Depth.Sector.finish
+#print axioms Torus.Pencil.Arbor.Depth.Sector.base_child
+#print axioms Torus.Pencil.Arbor.Depth.Sector.align
+#print axioms Torus.Pencil.Arbor.Depth.Sector.price
+#print axioms Torus.Pencil.Arbor.Depth.Sector.lit_height
+#print axioms Torus.Pencil.Arbor.Depth.Sector.height
+#print axioms Torus.Pencil.Arbor.Depth.Sector.excludes729_five
+#print axioms Torus.Pencil.Arbor.Depth.Sector.excludes729_four

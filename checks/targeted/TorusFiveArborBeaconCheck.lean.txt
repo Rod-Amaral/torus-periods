@@ -1,0 +1,17 @@
+import TorusFiveArborBeaconCost
+
+#print axioms Torus.Pencil.Arbor.Depth.Sealed.not_solid
+#print axioms Torus.Pencil.Arbor.Depth.Sealed.next
+#print axioms Torus.Pencil.Arbor.Depth.Sealed.out
+#print axioms Torus.Pencil.Arbor.Depth.Sealed.step
+#print axioms Torus.Pencil.Arbor.Depth.Forced.base
+#print axioms Torus.Pencil.Arbor.Depth.Forced.step
+#print axioms Torus.Pencil.Arbor.Depth.Forced.high
+#print axioms Torus.Pencil.Arbor.Depth.binary_outside
+#print axioms Torus.Pencil.Arbor.Depth.row_excludes
+#print axioms Torus.Pencil.Arbor.Depth.ternary_outside
+#print axioms Torus.Pencil.Arbor.Depth.row_high
+#print axioms Torus.Pencil.Arbor.Depth.outside_high
+#print axioms Torus.Pencil.Arbor.Depth.different_count
+#print axioms Torus.Pencil.Arbor.Depth.exceptions_cost
+#print axioms Torus.Pencil.Arbor.Depth.ternary_exceptions

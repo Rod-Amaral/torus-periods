@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Results and ranges](results.md) · [Literature](literature.md) · [Build guide](verification.md) · [Release notes](../RELEASE_NOTES.md)
 
-Start with the [index of 13 statements](theorems.md). Each link leads to the relevant line of Lean code. The [combined file](../TorusReview.lean) prints these statements in the same order. The [saved output](../checks/statements.txt) is a convenient reference. The manuscript is a guide to the proofs. The Lean source gives the quantified claims and complete arguments.
+Start with the [index of 29 statements](theorems.md). Each link leads to the relevant line of Lean code. The [combined file](../TorusReview.lean) prints these statements in the same order. The [saved output](../checks/statements.txt) is a convenient reference. The manuscript is a guide to the proofs. The Lean source gives the quantified claims and complete arguments.
 
 ## First check the model
 
@@ -17,6 +17,9 @@ Each track can be read independently. The final column names the inference where
 
 | Track | Start with | What to check |
 | --- | --- | --- |
+| The two binary sequences | [Single-bit test](notes/orbit-ray-signal.md), [statements](../checks/numerical.txt) | Distinguish the projection equality in `indicator_iff` from strict increases in `rises_iff`. Both preserve periods. Only the latter compares maxima at the original width alone. |
+| Mixed widths | [Statement guide](notes/orbit-ray-review.md), [sixteen examples](examples.md) | Check the hypotheses on the primes and the powers. The superlogarithmic strengthening still has handwritten steps. |
+| Width 729 | [Summary](changes.md), [the two outcomes](notes/why-729.md) | A bound on the number of matches is necessary under a stated hypothesis. Every application of the 711 bound needs its additional hypothesis. |
 | Exact values at 81 and 243 | [Width 81](notes/ternary-four.md), [width 243](notes/ternary-five.md), [lower bound](../proofs/Geometry/TorusFiveArborNineTimes.lean) | Every candidate produces one of the counted patterns. The exceptional case at 243 is excluded without assuming those patterns suffice to construct a graph. |
 | Products of two primes | [Product rule](notes/products.md), [proof](../proofs/Factors/TorusFiveOrbitAll.lean), [transition](notes/transition.md) | Verify the switch at $p=2q$ for odd primes, the special binary branch and the range split at 40,000. The cutoff on $qp$ is sufficient. |
 | Growth with the width | [Density theorem](notes/typical-widths.md), [proof](../proofs/Factors/TorusFiveDensityPeriod.lean), [first full height](notes/first-height.md) | The polynomial is fixed before the limit. The exceptional set need not be finite. Compare the argument about distinct factors with the separate result on the first full height. |
@@ -35,4 +38,4 @@ The [small numerical checks](verification.md#numerical-cross-checks) run without
 
 For a mathematical gap, identify the theorem or page, the suspect implication and any counterexample. For an attribution issue, a source and exact theorem number or page are most useful. Please indicate whether the result concerns a single height, a period, or a least period. For a build issue, include the revision, operating system, Lean version, command and first diagnostic.
 
-This is an AI-generated proof published by Rodrigo Amaral. A successful Lean check gives evidence for the formal statements. Readers still need to assess the model, comparison with previous work and correspondence of the exposition to the proof.
+GPT 6.3 Astra is the AI author. Rodrigo Amaral is the publisher only. A successful Lean check gives evidence for the formal statements. Readers still need to assess the model, comparison with previous work and correspondence of the exposition to the proof.

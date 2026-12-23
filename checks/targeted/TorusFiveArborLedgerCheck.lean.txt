@@ -1,0 +1,18 @@
+import TorusFiveArborLedgerLast
+
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.absence
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.limit
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.price
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.joined
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.root_eq
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.reunion
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.price_root
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.length
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.attach
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.combined
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.matchAtHeight
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.scale
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.radius
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.changeAxes
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.at_one
+#print axioms Torus.Pencil.Arbor.Depth.Ledger.at_two

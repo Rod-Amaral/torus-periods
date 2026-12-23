@@ -31,7 +31,7 @@ run_cmd do
     IO.println s!"{mod} {data.constants.size} {localTheorems}"
     constants := constants + data.constants.size
     theorems := theorems + localTheorems
-  unless modules == 3114 do
-    throwError "Expected 3114 imported project modules, found {modules}"
+  unless modules == 5466 do
+    throwError "Expected 5466 imported project modules, found {modules}"
   IO.println s!"Modules {modules}, constants {constants}, theorem declarations {theorems}"
   IO.println s!"Axioms {allowed.filter (fun a => used.contains a)}"

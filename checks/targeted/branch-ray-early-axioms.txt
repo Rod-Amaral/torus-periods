@@ -1,0 +1,6 @@
+'Torus.Pencil.Arbor.Depth.BranchRay.Early.account_waste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Early.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Early.initial_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Early.row_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Early.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Early.live' depends on axioms: [propext, Classical.choice, Quot.sound]

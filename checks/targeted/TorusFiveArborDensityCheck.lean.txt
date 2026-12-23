@@ -1,0 +1,35 @@
+import TorusFiveArborDensityAll
+
+#print axioms Torus.Pencil.Arbor.Depth.Density.single
+#print axioms Torus.Pencil.Arbor.Depth.Density.double
+#print axioms Torus.Pencil.Arbor.Depth.Density.slots
+#print axioms Torus.Pencil.Arbor.Depth.Density.unique
+#print axioms Torus.Pencil.Arbor.Depth.Density.count
+#print axioms Torus.Pencil.Arbor.Depth.Density.descend
+#print axioms Torus.Pencil.Arbor.Depth.Density.Settled.down
+#print axioms Torus.Pencil.Arbor.Depth.Density.peak
+#print axioms Torus.Pencil.Arbor.Depth.Density.scale
+#print axioms Torus.Pencil.Arbor.Depth.Density.basic
+#print axioms Torus.Pencil.Arbor.Depth.Density.full
+#print axioms Torus.Pencil.Arbor.Depth.Density.limit
+#print axioms Torus.Pencil.Arbor.Depth.Density.price
+#print axioms Torus.Pencil.Arbor.Depth.Density.below
+#print axioms Torus.Pencil.Arbor.Depth.Density.member
+#print axioms Torus.Pencil.Arbor.Depth.Density.trit
+#print axioms Torus.Pencil.Arbor.Depth.Density.line
+#print axioms Torus.Pencil.Arbor.Depth.Density.compare
+#print axioms Torus.Pencil.Arbor.Depth.Density.threshold
+#print axioms Torus.Pencil.Arbor.Depth.Density.align
+#print axioms Torus.Pencil.Arbor.Depth.Density.agree
+#print axioms Torus.Pencil.Arbor.Depth.Density.combined
+#print axioms Torus.Pencil.Arbor.Depth.Density.envelope
+#print axioms Torus.Pencil.Arbor.Depth.Density.on_row
+#print axioms Torus.Pencil.Arbor.Depth.Density.off_row
+#print axioms Torus.Pencil.Arbor.Depth.Density.projection
+#print axioms Torus.Pencil.Arbor.Depth.Density.projected_bound
+#print axioms Torus.Pencil.Arbor.Depth.Density.odd
+#print axioms Torus.Pencil.Arbor.Depth.Density.three
+#print axioms Torus.Pencil.Arbor.Depth.Density.strict
+#print axioms Torus.Pencil.Arbor.Depth.Density.support
+#print axioms Torus.Pencil.Arbor.Depth.Density.footprint
+#print axioms Torus.Pencil.Arbor.Depth.Density.every

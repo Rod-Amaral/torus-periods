@@ -28,6 +28,63 @@ Torus.Compression.Repair.Chord.realization {n p q : ℕ} [Fact (Nat.Prime p)] [F
 Torus.Pencil.Fuse.Arbor.periods729 : Torus.exactFormula 729 = 4782969 ∨ Torus.exactFormula 729 = 14348907
 Torus.Compression.Repair.Prune.Switch.View.Mean.Last.width729 :
   Torus.exactFormula 729 = 4782969 ↔ ∃ z, Torus.Compression.Repair.Prune.Switch.View.Mean.Last.Prefix 5 7 z
+Torus.Indicator.indicator_iff {m T : ℕ} (hm : 1 < m) : Torus.Indicator.Repeats m T ↔ Torus.SetPeriod m T
+Torus.Indicator.indicator_least {m : ℕ} (hm : 1 < m) :
+  IsLeast {r | Torus.Indicator.Repeats m r} (Torus.exactFormula m) ∧
+    ∀ (r : ℕ), Torus.Indicator.Repeats m r ↔ 0 < r ∧ Torus.exactFormula m ∣ r
+Torus.Duplex.Partial.width118254 :
+  IsLeast {L | Torus.SetPeriod 118254 L} 4509650773941092352 ∧
+    ∀ (L : ℕ), Torus.SetPeriod 118254 L → 4509650773941092352 ∣ L
+Torus.Duplex.Partial.width28699674 :
+  IsLeast {L | Torus.SetPeriod 28699674 L} 16523855859450429417745022976 ∧
+    ∀ (L : ℕ), Torus.SetPeriod 28699674 L → 16523855859450429417745022976 ∣ L
+Torus.Duplex.Dusk.unbounded (C N : ℕ) :
+  ∃ q,
+    Nat.Prime q ∧
+      N < q ∧
+        ∃ a b S,
+          S.card = N ∧
+            ∀ p ∈ S,
+              N < p ∧
+                Torus.Duplex.Ridge.Palette.SeamData q p a b ∧
+                  2 ^ (a + 1) + (q - 1) * (q ^ b - (p + 1)) + C * ((q ^ b - (p + 1)) / (q - 1)) + N < q * (p + 1) ∧
+                    IsLeast {r | Torus.SetPeriod (2 * q * p) r} (p ^ 2 * (2 ^ (a + 1) * q ^ (b + 2))) ∧
+                      ∀ (r : ℕ), Torus.SetPeriod (2 * q * p) r → p ^ 2 * (2 ^ (a + 1) * q ^ (b + 2)) ∣ r
+Torus.Pencil.Arbor.Depth.Horizon.three {p m : ℕ} [Fact (Nat.Prime p)] {z : ℕ → ℤ} (O : 5 ≤ p)
+  (H : Torus.Pencil.Feasible p (m + 2) (2 * (m + 2) + 1) z) (K : Torus.Pencil.Prefix p (m + 2) (m + 1) z)
+  (A B : ZMod p) :
+  ∃ x < p ^ (m + 2), Torus.Chain.Canopy.Last.tint p (m + 1) z x ≠ A ∧ Torus.Chain.Canopy.Last.tint p (m + 1) z x ≠ B
+Torus.Pencil.Arbor.Depth.BranchRay.Frostline.no_five {z : ℕ → ℤ} (H : Torus.Pencil.Feasible 3 6 14 z)
+  (P : Torus.Pencil.Prefix 3 6 5 z) : False
+Torus.Pencil.Arbor.Depth.BranchRay.Gate.high729 {z : ℕ → ℤ} {f : ℕ → ZMod 3} (H : Torus.Pencil.Feasible 3 6 14 z)
+  (T : Torus.Pencil.Tint 3 6 4 z f) : ∃ A, 315 ≤ Torus.Pencil.groupSize 3 6 f A
+Torus.Pencil.Arbor.Depth.BranchRay.Harbor.mass675 {z : ℕ → ℤ} {i A : ZMod 3} {f : ℕ → ZMod 3}
+  (H : Torus.Pencil.Feasible 3 6 14 z) (T : Torus.Pencil.Tint 3 6 4 z f)
+  (S : Torus.Pencil.Solid 3 5 (f ∘ Torus.Tree.put i) A) : 675 ≤ Torus.Pencil.groupSize 3 6 f A
+Torus.Pencil.Arbor.Depth.BranchRay.Horizon.varies {z : ℕ → ℤ} {i A : ZMod 3} {f : ℕ → ZMod 3}
+  (H : Torus.Pencil.Feasible 3 6 14 z) (T : Torus.Pencil.Tint 3 6 4 z f)
+  (S : Torus.Pencil.Solid 3 5 (f ∘ Torus.Tree.put i) A) : Torus.Pencil.Arbor.Depth.Passage.Vary z f i A
+Torus.Pencil.Arbor.Depth.BranchRay.Inlet.gap729 {z : ℕ → ℤ} {i A : ZMod 3} {f g : ℕ → ZMod 3}
+  (H : Torus.Pencil.Feasible 3 6 14 z) (T : Torus.Pencil.Tint 3 6 4 z f)
+  (S : Torus.Pencil.Solid 3 5 (f ∘ Torus.Tree.put i) A) (Q : Torus.Pencil.Tint 3 5 4 (Torus.Tree.child z i) g)
+  (l u : ZMod 3) :
+  Torus.Pencil.Arbor.Depth.BranchRay.Matrix.matrix g 4 l u ≤ 54 ∨
+    75 ≤ Torus.Pencil.Arbor.Depth.BranchRay.Matrix.matrix g 4 l u
+Torus.Pencil.Arbor.Depth.BranchRay.Isle.exceptional {z : ℕ → ℤ} {i A : ZMod 3} {f g : ℕ → ZMod 3}
+  (H : Torus.Pencil.Feasible 3 6 14 z) (T : Torus.Pencil.Tint 3 6 4 z f)
+  (S : Torus.Pencil.Solid 3 5 (f ∘ Torus.Tree.put i) A) (Q : Torus.Pencil.Tint 3 5 4 (Torus.Tree.child z i) g)
+  (L : ¬Torus.Pencil.Arbor.Depth.BranchRay.Fern.OpenTips 4 g) :
+  711 ≤ Torus.Pencil.groupSize 3 6 f A ∧
+    ∀ (l B : ZMod 3), i ≠ l → A ≠ B → Torus.Pencil.Arbor.Depth.BranchRay.Matrix.matrix f 5 l B ≤ 9
+Torus.Pencil.Arbor.Depth.AnchorPair.twoHundredSixteen {z : ℕ → ℤ} {i l : ZMod 3} (H : Torus.Pencil.Feasible 3 6 14 z)
+  (M : Torus.Tree.Active (Torus.Tree.root 3 z)) (N : l ≠ i) (E : Torus.Tree.root 3 z l = Torus.Tree.root 3 z i) :
+  Torus.Pencil.Arbor.Depth.AnchorPair.Nearly z i ∨ Torus.Pencil.Arbor.Depth.AnchorPair.Nearly z l
+Torus.Pencil.Arbor.Depth.DeltaSix.mixed {q : ℕ} (P : Nat.Prime q) (Q : 1458 < q) :
+  Torus.exactFormula (729 * q) = Torus.exactFormula 729 * 3 ^ (Nat.clog 3 (q + 1) - 1) * q ^ 2
+Torus.Pencil.Arbor.Depth.DeltaSix.low (H : Torus.exactFormula 729 = 4782969) (k : ℕ) :
+  Torus.Pencil.heightIndex 3 (6 + 2 * k) ≤ 14 + 5 * k
+Torus.Pencil.Arbor.Depth.DeltaSix.upper {z : ℕ → ℤ} (H : Torus.exactFormula 729 = 14348907)
+  (Z : Torus.Pencil.Feasible 3 5 12 z) (r : ZMod 3) : ∃ x < 243, 0 < Torus.Tree.load 5 6 r z x
 'Torus.closed_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Bridge.product_least' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Torus.Distribution.polynomial_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -45,3 +102,19 @@ Torus.Compression.Repair.Prune.Switch.View.Mean.Last.width729 :
 'Torus.Compression.Repair.Prune.Switch.View.Mean.Last.width729' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Torus.Indicator.indicator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Indicator.indicator_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Partial.width118254' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Partial.width28699674' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Duplex.Dusk.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.Horizon.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Frostline.no_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Gate.high729' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Harbor.mass675' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Horizon.varies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Inlet.gap729' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Isle.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.AnchorPair.twoHundredSixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.DeltaSix.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.DeltaSix.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.DeltaSix.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

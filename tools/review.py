@@ -7,6 +7,7 @@ source, then ask Lean to replay that entry point in a fresh environment.
 from __future__ import annotations
 
 import argparse
+import csv
 from graphlib import TopologicalSorter
 from hashlib import sha256
 from pathlib import Path
@@ -70,7 +71,9 @@ def inventory():
     if len(set(n.lower() for n in by_name)) != len(by_name):
         fail("Module names collide on case-insensitive file systems")
     graph = {}
-    forbidden = re.compile(r"\b(?:sorry|admit|sorryAx|axiom|axioms|native_decide|unsafe|partial|implemented_by)\b")
+    # Block.partial and WindowA.partial are theorem names. A declaration
+    # modifier, as in "partial def", is a separate keyword.
+    forbidden = re.compile(r"\b(?:sorry|admit|sorryAx|axiom|axioms|native_decide|unsafe|(?<!\.)partial|implemented_by)\b")
     for name, path in by_name.items():
         raw = path.read_text("utf-8-sig")
         text = uncomment(raw)
@@ -108,15 +111,45 @@ def clean_reports(graph):
     """Match the recorded build and audit to each project module."""
     transcript = Path("checks/build.txt").read_text("utf8")
     inventory_bytes = Path("checks/proofs.sha256").read_bytes().replace(b"\r\n", b"\n")
-    # Finalizing the package version changes the inventory's Lake metadata.
-    # Reconstruct that one line and require a match to the original build.
-    lake = Path("lakefile.toml").read_bytes().replace(b"\r\n", b"\n")
-    draft = lake.replace(b'version = "1.5.0"', b'version = "1.5.0-review"', 1)
-    def lake_record(contents):
-        return sha256(contents).hexdigest().encode() + b"  lakefile.toml"
-    original = inventory_bytes.replace(lake_record(lake), lake_record(draft))
-    if "proofs.sha256 " + sha256(original).hexdigest() not in transcript:
+    digest = sha256(inventory_bytes).hexdigest()
+    if "proofs.sha256 " + digest not in transcript:
         fail("Clean build was recorded for a different source inventory")
+    # Check the interrupted run against both manifests. No completed proof
+    # can depend on a new file, a changed source or an uncompleted module.
+    previous = Path("checks/first.sha256").read_bytes().replace(b"\r\n", b"\n")
+    original = Path("checks/interrupted.txt").read_text("utf8").splitlines()
+    before = sha256(previous).hexdigest()
+    if (original[2] != "proofs.sha256 " + before
+            or not re.fullmatch(r"\S+ TorusFiveArborTangentAssign 1 [0-9.]+s", original[-1])
+            or transcript.splitlines()[:len(original)-1] != original[:-1]):
+        fail("The first stage does not match the recorded compilation history")
+    def manifest_map(contents):
+        return {file: sha for sha, file in
+                (s.split("  ", 1) for s in contents.decode("utf8").splitlines())}
+    old = manifest_map(previous)
+    final = manifest_map(inventory_bytes)
+    edits = {f for f in old.keys() | final.keys() if old.get(f) != final.get(f)}
+    if edits != {"lakefile.toml", "proofs/Depth/TorusFiveArborTangentTagPair.lean",
+                 "proofs/Depth/TorusFiveArborTangentHeightBound.lean",
+                 "proofs/Depth/TorusFiveArborTangentAssign.lean",
+                 "proofs/Depth/TorusFiveArborTangentKraft.lean"}:
+        fail("Unexpected change between build stages")
+    same = {Path(f).stem for f in final if f.endswith(".lean") and f not in edits}
+    carried = set()
+    for row in original[5:-1]:
+        match = re.fullmatch(r"\S+ (Torus\w*) 0 [0-9.]+s", row)
+        if not match or match[1] not in same or not set(graph[match[1]]) <= carried:
+            fail(f"Inspect first-stage compilation {row}")
+        carried.add(match[1])
+    if len(carried) != 5169 or len(graph) - len(carried) != 297:
+        fail("Incorrect number of modules in the two build stages")
+    replay = Path("checks/replay.txt").read_text("utf8")
+    if (digest not in replay or "Process exit status 0" not in replay
+            or "leanchecker --fresh -v TorusReview" not in replay
+            or "replaying TorusReview with --fresh" not in replay
+            or not re.search(r"^\S+ starting leanchecker --fresh -v TorusReview$", transcript, re.M)
+            or not re.search(r"^\S+ kernel replay exit 0$", transcript, re.M)):
+        fail("Missing or inconsistent record of the fresh kernel replay")
     completed = set()
     for name, code in re.findall(r"^\S+ (Torus\w*) (\d+) [0-9.]+s$", transcript, re.M):
         if code != "0" or name in completed or name not in graph:
@@ -136,7 +169,7 @@ def clean_reports(graph):
     summary = f"Modules {len(graph)}, constants {constants}, theorem declarations {theorems}"
     if summary not in audit or "Axioms #[propext, Classical.choice, Quot.sound]" not in audit:
         fail("Inspect the recorded axiom audit")
-    print(f"Build and audit records cover {len(graph)} modules and {constants} declarations")
+    print(f"Build, replay and audit records cover {len(graph)} modules and {constants} declarations")
 
 
 def reports():
@@ -153,6 +186,7 @@ def reports():
     combined = re.findall(pattern, output)
     if [name for name, _ in combined] != selected:
         fail("Combined axiom report does not match the selected names")
+    # The archived transcripts predate the sixteen additions to the index.
     targeted = []
     checked = []
     for stem in ("selected-modules", "definitions", "formatting"):
@@ -167,7 +201,7 @@ def reports():
         if not {a.strip() for a in axioms.split(",")} <= standard:
             fail(f"Inspect recorded axioms for {name}")
     names = {name for name, _ in targeted}
-    if not set(selected).issubset(names) or (len(targeted), len(names)) != (76, 65):
+    if not set(selected[:13]).issubset(names) or (len(targeted), len(names)) != (76, 65):
         fail("Check counts or missing statements in the targeted transcripts")
     index = Path("docs/theorems.md")
     text = index.read_text("utf8")
@@ -186,7 +220,47 @@ def reports():
     rows = re.findall(r"^\| \[`(\w+)`\]", text, re.M)
     if rows != [name.rsplit(".", 1)[-1] for name in selected]:
         fail("Theorem index is out of sync with TorusReview.lean")
-    print(f"{len(selected)} statements and {len(names)} recorded axiom lists matched the review documents")
+    if len(selected) != 29:
+        fail("Expected 29 selected statements")
+    print(f"{len(selected)} statements and axiom lists matched the index")
+    numerical = Path("checks/numerical.txt").read_text("utf8")
+    commands = Path("tools/examples.lean").read_text("utf8")
+    names = re.findall(r"^#check (\S+)$", commands, re.M)
+    lists = re.findall(pattern, numerical)
+    if (len(names) != 20 or len(set(names)) != len(names)
+            or names != re.findall(r"^#print axioms (\S+)$", commands, re.M)
+            or names != re.findall(r"^(Torus\.[\w.]+)(?=\s)", numerical, re.M)
+            or names != [n for n, _ in lists]):
+        fail("Additional examples and saved output differ")
+    for name, axioms in lists:
+        if not {a.strip() for a in axioms.split(",")} <= standard:
+            fail(f"Inspect recorded axioms for {name}")
+    with Path("checks/period-cases.csv").open(newline="", encoding="utf8") as f:
+        cases = {int(w): (int(a), int(b)) for w, a, b in list(csv.reader(f))[1:]}
+    table = Path("docs/examples.md").read_text("utf8")
+    blocks = dict(re.findall(r"^(Torus\.[\w.]+\.width\d+) :\s*(.+?)(?=^Torus\.|^')",
+                             numerical, re.M | re.S))
+    if list(blocks) != names[:16]:
+        fail("Expected the sixteen numerical cases")
+    for name, statement in blocks.items():
+        w = int(name.rsplit("width", 1)[1])
+        a, b = cases[w]
+        if a == b:
+            ok = re.match(r"IsLeast \{(\w+) \| Torus.SetPeriod " + str(w)
+                          + r" \1\} " + str(a) + r"\b", statement)
+        else:
+            ok = statement.strip() == f"Torus.exactFormula {w} = {a} ∨ Torus.exactFormula {w} = {b}"
+        display = f"{a:,}" if a == b else f"{a:,} or {b:,}"
+        row = f"| {w:,} | {display} | [\u0060{name}\u0060]("
+        if not ok or table.count(row) != 1:
+            fail(f"Check numerical statement for {w}")
+        ref = table.split(row, 1)[1].split(")", 1)[0]
+        path, line = ref.split("#L")
+        src = (Path("docs") / path).resolve()
+        if not src.is_relative_to(ROOT) or not re.match(
+                r"^theorem width" + str(w) + r"\b", src.read_text("utf8").splitlines()[int(line)-1]):
+            fail(f"Inspect declaration link for {w}")
+    print("Sixteen calculator cases matched the Lean statements and the numerical table")
 
 
 def links():

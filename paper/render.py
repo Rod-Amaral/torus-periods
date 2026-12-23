@@ -23,7 +23,8 @@ ink,sea,soft,gray,line,pale = map(HexColor,['#16293C','#07675F','#415566','#5065
 c=Canvas(str(out),pagesize=(W,H),invariant=1)
 c.setTitle('Least periods for the toroidal no-three-in-line problem')
 c.setAuthor('GPT 6.3 Astra (OpenAI Codex)')
-c.setSubject('AI-generated proof in Lean 4. Rodrigo Amaral is the publisher only. Release v1.5.0.')
+c.setCreator('GPT 6.3 Astra (OpenAI Codex)')
+c.setSubject('AI-generated proof by GPT 6.3 Astra in Lean 4. Rodrigo Amaral is the publisher only. Version 1.6.0.')
 def text(x,y,s,font='Sans',size=10,col=ink,align='left'):
     c.setFillColor(col)
     c.setFont(font,size)
@@ -65,7 +66,7 @@ def page(num,head,name=None):
     global y
     c.bookmarkPage('p'+str(num))
     c.addOutlineEntry(name or head,'p'+str(num))
-    text(X,797,'DISCRETE GEOMETRY     /     v1.5.0','SansB',9.4,sea)
+    text(X,797,'DISCRETE GEOMETRY     /     v1.6.0','SansB',9.4,sea)
     text(W-X,797,head.upper(),'SansB',9.4,gray,'right')
     rule(X,787,W-X)
     rule(X,51,W-X)
@@ -73,7 +74,7 @@ def page(num,head,name=None):
     c.linkURL('https://github.com/Rod-Amaral/torus-periods',(X,30,X+342,44),relative=0)
     text(W-X-64,34,'CC BY 4.0','SansB',9.5,sea,'right')
     c.linkURL('https://creativecommons.org/licenses/by/4.0/',(W-X-112,30,W-X-64,44),relative=0)
-    text(W-X,34,f'{num}   /   37','SansB',10,sea,'right')
+    text(W-X,34,f'{num}   /   41','SansB',10,sea,'right')
     y=765
     if name:
         text(X,y-13,name,'Bold',22)
@@ -94,7 +95,7 @@ page(1,'AI-generated proof    /    Not peer reviewed')
 text(X,741,'Least periods for the toroidal','Bold',27)
 text(X,709,'no-three-in-line problem','Bold',27)
 text(X,685,'GPT 6.3 Astra','SansB',12,sea)
-text(X+81,685,'OpenAI Codex     /     Rodrigo Amaral is the publisher only','Sans',10,soft)
+text(X+81,685,'AI author (OpenAI Codex)     /     Rodrigo Amaral is the publisher only','Sans',10,soft)
 y=666
 para('How many points can one place on a grid with wraparound edges if no line may contain three? For each fixed width $m>1$, the answer repeats as the height grows. We prove $m^{2} ∣ 2M$ for every period $M$ and determine the least period for several families of widths.',12.2,17.4)
 para('Let $τ(m,n)$ be the maximum on $T(m,n) = (ℤ/mℤ) × (ℤ/nℤ)$. A line is the image of an integer lattice line. Equivalently, three points must never lie in one translate of a cyclic subgroup. A set satisfying this condition is called a cap.')
@@ -103,7 +104,7 @@ eq('B(p) = c(p,a) + ⌈log_{p}(2m/p^{a})⌉,         P(m) = ∏_{p^{a} ∥ m} p^
 block('THEOREM 1     /     VERIFIED IN LEAN 4     /     ALL HEIGHTS  n ≥ 1',[
     'τ(m,n) = τ(m, gcd(n,P(m))),',
     'τ(m,n + P(m)) = τ(m,n),        τ(m,P(m)) = 2m.'])
-para('Skotnica [1] proved periodicity. Henriksson’s unrefereed, AI-generated preprint [4] gives the digit construction and finite test. Page 9 uses exhaustive counting. See pp. 32–37 for further results. A simple rule for all widths remains open.')
+para('Skotnica [1] proved periodicity. Henriksson’s unrefereed, AI-generated preprint [4] gives the digit construction and finite test. Page 9 uses exhaustive counting. Pages 32 to 41 give further results. A simple rule for all widths remains open.')
 sub('An eight-point example')
 y-=25
 base=y
@@ -703,14 +704,14 @@ para('For $a=4$ the step bound gives $p^{9}$ or $p^{10}$ at odd primes other tha
 reference('graph-work/power-step.md','Proof guide   /   The graph criterion and growth at prime powers')
 done()
 
-# Additional results in v1.5.0. Source paths are relative to its root.
+# Additional results in v1.6.0. Source paths are relative to its root.
 def review_sources(labels):
     global y
     if y<115: raise ValueError(f'Page {c.getPageNumber()} needs more room for source references')
     rule(X,107,W-X)
-    text(X,90,'SOURCE GUIDE     /     FILES IN v1.5.0','SansB',9,sea)
+    text(X,90,'SOURCE GUIDE     /     FILES IN v1.6.0','SansB',9,sea)
     for i, label in enumerate(labels):
-        text(X,75-13*i,label,'Sans',9.4,soft)
+        text(X,75-13*i,label,'Sans',min(9.4, 9.4*wide/max(1,pdfmetrics.stringWidth(label,'Sans',9.4))),soft)
 
 page(32,'Additional results    /    Guide','29   The first full height and the least period')
 para('For a width $m>1$ let $F(m)$ be the first height at which a cap has $2m$ points. At a prime power, Skotnica [1, Theorem 4] shows that this height is a period. A smaller period would give the maximum earlier. Thus $L(m)=F(m)$ for prime powers. The equality can fail at other widths.')
@@ -824,5 +825,86 @@ sub('Beyond 729')
 para('If the smaller exponent works, adding two input digits at a time gives $h(6+2t)≤14+5t$ for all $t≥0$. The larger exponent would continue the pattern $h(a)=⌊5a/2⌋$ through six. Neither outcome by itself settles all powers of three or the interaction of different primes.')
 para('At widths with several prime factors the difficulty is different. For example $L(2)L(29)=1,682$ whereas $L(58)=26,912$. Any general rule must explain the extra factor of sixteen.',11.4,16)
 review_sources(['docs/notes/ternary-extension.md      ·      docs/notes/bundle-means.md      ·      docs/literature.md','proofs/Lifts/TorusFiveArborOrbitPeriod.lean      ·      TorusReview.lean      ·      docs/verification.md'])
+done()
+
+page(38,'Period tests    /    All widths','35   One bit at each height')
+para('Fix $m>1$ and write $f(n)=τ(m,n)$. Replace each maximum by the answer to one question. Does the maximum increase when we multiply the height by each prime factor of the width, tried separately? Set $J(n)=1$ if every comparison succeeds and $J(n)=0$ otherwise.')
+block('PERIOD EQUIVALENCE     /     n, T POSITIVE',[
+    'J(n)=1   ⇔   f(n)<f(nq)   for every prime q ∣ m.',
+    'J(n+T)=J(n)   for all n   ⇔   T is a period of f.'])
+para('Take a period $U$ supported on the prime divisors of $m$, for example $P(m)$ on page 1. Let $R$ be the product of those distinct primes. The finite formula uses only heights dividing $U$.')
+eq('L(m) = R · lcm { d ∣ U/R   with   J(d)=1 }.')
+sub('Why the comparisons suffice')
+para('For $q^{a} ∥ m$ put $r=m/q^{a}$. The projection bound on page 2 gives $f(n)≤q^{a}τ^{*}(r,n)$. Call a height saturated when at least one such bound is an equality. The saturation sequence itself has the same periods as $f$. In the reverse direction, one first passes to each smaller coprime width factor and recovers its periods by induction.')
+para('Every unsaturated height $d$ supported on the primes of $m$ satisfies $dR ∣ U$. Among its unsaturated supported multiples choose a maximal one, $e$. Each $e · q$ is saturated. All projection bounds there are at least their old values and all old bounds strictly exceed $f(e)$. Thus $J(e)=1$. Conversely, saturation persists when multiplying by the witnessing prime, so $J=1$ implies absence of saturation.')
+para('A period $T$ of $J$ must have strictly more factors of $q$ than $e$ does for each prime $q ∣ m$. Otherwise some $e+kT$ would be divisible by an arbitrarily high power of $q$, forcing saturation. Thus $eR ∣ T$. The converse uses the finite test below.')
+para('Suppose $dR ∣ T$ for each such unsaturated $d$. For an unsaturated $n$ take $d=gcd(n,U)$. Then $gcd(n+T,U)=d$, since any extra prime $q$ would force $dq ∣ n$. The same argument applies to a backward shift among positive heights. Thus $T$ preserves saturation and is a period of $f$.',11.4,16)
+sub('Width three')
+para('With $U=9$ and $R=3$, the heights $1,3,9$ have maxima $2,4,6$. Both strict comparisons hold, giving $3 · lcm(1,3)=9$. At larger widths even evaluating a single bit can require difficult packing problems.',11.4,16)
+review_sources(['docs/notes/orbit-ray-signal.md      ·      checks/numerical.txt      ·      proofs/Orbit','TorusFiveArborOrbitRaySignalReturns.lean      ·      TorusFiveArborOrbitRaySignalFront.lean'])
+done()
+
+page(39,'Mixed widths    /    Two candidate values','36   A test for a factor of two')
+para('For the width $2qp$, take primes $q≥17$ and $p$. For nonnegative integers $a,b$ write $K=2^{a+1}$, $B=q^{b}$, $t=p+1$, $X=qt-K$ and $g=B-t$. Throughout the next two paragraphs assume')
+eq('X>0,     g≥0,     10B≤11t,     p≥129(X+8q)+257.')
+block('TWO POSSIBILITIES     /     C IS THE SMALLER ONE',[
+    'C=p^{2}Kq^{b+2},                    L(2qp) ∈ { C, 2C }.'])
+sub('A sufficient test for the smaller value')
+para('For $q≥2^{100}$ the following inequality guarantees $L(2qp)=C$.')
+eq('X ≤ (q-1)g + γ ⌊g/(q-1)⌋,         γ = 2(⌊(log_{2} q)/20⌋-1).')
+para('No single fixed nonnegative integer $c$ can replace $γ$ to make the inequality necessary for $C$. Given $c$ and a positive integer $N$, one can choose a prime $q>N$, common powers $K,B$ and $N$ distinct primes $p>N$ satisfying the hypotheses. For every one of them $L(2qp)=C$ even though $X$ exceeds the right side with $c$ by more than $N$.')
+para('The lower construction and the obstruction for the opposite value still leave a gap. The stronger proposal of order $log q · log log q$ in the research notes includes handwritten steps. Lean checks finite parts of that argument and the logarithmic theorem above.')
+sub('Separate examples with three prime factors')
+para('Here the width is $6p$ with a prime $p$. These examples use different hypotheses from the preceding test. At $p=19,709$ the general construction gives a period six times the least one.')
+eq('L(118,254) = 2^{16} · 3^{11} · 19,709^{2} = 4,509,650,773,941,092,352.')
+para('A larger example uses $p=4,783,279$. The proof establishes that the displayed value works for every height and divides every other period.')
+eq('L(28,699,674) = 2^{24} · 3^{16} · 4,783,279^{2}.')
+para('The table in the source guide records the full integers for fourteen exact results and the two candidate values at each of two further widths. The calculators reproduce the statements directly.',11.4,16)
+review_sources(['docs/notes/orbit-ray-review.md      ·      docs/examples.md      ·      proofs/Orbit','TorusFiveArborOrbitRayEmberLimit.lean      ·      TorusFiveArborOrbitRayEmberUnbounded.lean'])
+done()
+
+page(40,'Width 729    /    Necessary conditions','37   Where the first change can occur')
+para('Suppose the smaller candidate on page 37 works. In a feasible graph write the output as $3z(x)$ for $0≤x<729$. Read the base-three digits of $z(x)$ starting at the units place. A trit is one such digit. A group of $3^{j}$ inputs is a residue class modulo $3^{6-j}$.')
+block('EXCLUSION     /     AT HEIGHT EXPONENT 14',[
+    'The first five trits cannot all be constant across the 729 inputs.'])
+para('If five trits agreed, color each input by its sixth trit. The counting argument first forces a group of three of one color. Restrictions on the projected lines through this group exhaust the possibilities. In the last case the required count is at least $3(3·11+6)+19=136$, while the capacity is only 135. The source guide gives the intermediate bounds.')
+sub('Four common trits')
+para('Now color by the fifth trit. One group of 27 must have a single color. Some fifth-trit value occurs at least 315 times. Additional assumptions sharpen this count, as the diagram shows.')
+def minimum_bar(label, n):
+    global y
+    text(X,y-10,label,'Sans',10.7,ink)
+    start=X+240
+    length=185
+    c.setFillColor(pale)
+    c.rect(start,y-13,length,10,stroke=0,fill=1)
+    c.setFillColor(sea)
+    c.rect(start,y-13,length*n/729,10,stroke=0,fill=1)
+    text(W-X,y-10,str(n)+' / 729','SansB',10.6,sea,'right')
+    y-=23
+minimum_bar('Four common trits',315)
+minimum_bar('Also one group of 243 entirely of color A',675)
+minimum_bar('Also a final trio constant at trit six inside it',711)
+y-=5
+para('The second and third counts concern color $A$. Each row adds a hypothesis. If a whole group of 243 has color $A$, then two exterior inputs of color $A$ differ at trit six. In each of its three groups of 81, the count of each sixth-trit value is at most 54 or at least 75.')
+sub('A change at the very first trit')
+para('In this different case, take two distinct rows of 243 sharing their first output trit. At least one of the two rows has a common four-trit prefix outside a single group of 27. That gives at least 216 matching entries. The proof uses the fact that simultaneous variation in two groups of 81 in each row would overfill one direction.')
+para('These conditions still leave the first variation possible at positions one through five. Neither candidate period has been ruled out.',11.4,16)
+review_sources(['docs/notes/branch-ray-frostline.md      ·      docs/notes/branch-ray-gate.md      ·      docs/notes/anchor-pair.md','docs/notes/branch-ray-harbor.md      ·      docs/notes/branch-ray-inlet.md      ·      docs/notes/branch-ray-isle.md'])
+done()
+
+page(41,'Implications    /    Review','38   Consequences of either answer')
+para('At a prime power, the first height with all $2m$ points determines the period. At width 729 it would be enough to construct a suitable graph at height $3^{14}$, or prove that none exists. The answer would determine infinitely many other periods.')
+block('TRANSFER     /     FOR EVERY PRIME q > 1458',[
+    'L(729q) = L(729) · 3^{⌈log₃(q+1)⌉-1} · q^{2}.'])
+para('For example $q=1459$ gives width 1,063,611. The two possible periods there are 7,422,251,705,505,081 and 22,266,755,116,515,243. In each case the same choice at 729 determines the answer.')
+sub('If the smaller value works')
+para('It would extend the pattern $L(m)=9m^{2}$ from 81 and 243 to 729. For every $k≥0$, adjoining pairs of input digits would give a period $3^{14+5k}$ at width $3^{6+2k}$. This is an upper bound on the least period at those larger widths.')
+sub('If the larger value is necessary')
+para('Every graph attaining the minimum exponent 12 at width 243 would have to use all its final directions. A missing direction would already allow the smaller construction at 729. In addition, at any width $n$ divisible by $3^{6}$ but not $3^{7}$, every period $M$ would satisfy $27n^{2} ∣ 2M$.')
+sub('A restriction for other primes')
+para('For prime $p≥5$ and $a≥2$, suppose a feasible graph at width $p^{a}$ and height $p^{2a+1}$ has a common prefix of $a-1$ base-$p$ digits in its output after the factor $p$ is removed. Then digit $a$ takes at least three values. This result leaves the common prefix as an assumption.')
+sub('How to check this version')
+para('Start with TorusReview.lean and the theorem index. The verification guide describes the isolated source build, the kernel replay and the audit of axiom dependencies. The notes flag handwritten extensions. A simple formula based only on the arithmetic of the width remains open.',11.4,16)
+review_sources(['docs/notes/why-729.md      ·      docs/theorems.md      ·      docs/verification.md      ·      proofs/Depth','TorusFiveArborDeltaSixMixed.lean      ·      TorusFiveArborDeltaSixFork.lean      ·      TorusFiveArborHorizonAll.lean'])
 done()
 c.save()

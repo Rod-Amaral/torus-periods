@@ -1,0 +1,25 @@
+import TorusFiveArborBarrierRate
+
+#print axioms Torus.Pencil.Arbor.Depth.outer_sum
+#print axioms Torus.Pencil.Arbor.Depth.close_child
+#print axioms Torus.Pencil.Arbor.Depth.Shut.equal
+#print axioms Torus.Pencil.Arbor.Depth.Shut.pass
+#print axioms Torus.Pencil.Arbor.Depth.OpenLevels.step
+#print axioms Torus.Pencil.Arbor.Depth.OpenLevels.lock
+#print axioms Torus.Pencil.Arbor.Depth.Locked.out
+#print axioms Torus.Pencil.Arbor.Depth.Locked.step
+#print axioms Torus.Pencil.Arbor.Depth.Survives.step
+#print axioms Torus.Pencil.Arbor.Depth.finish_levels
+#print axioms Torus.Pencil.Arbor.Depth.Survives.pair
+#print axioms Torus.Pencil.Arbor.Depth.price_pair
+#print axioms Torus.Pencil.Arbor.Depth.Moving.down
+#print axioms Torus.Pencil.Arbor.Depth.reserve_descend
+#print axioms Torus.Pencil.Arbor.Depth.reserve_zero
+#print axioms Torus.Pencil.Arbor.Depth.reserve_silent
+#print axioms Torus.Pencil.Arbor.Depth.reserve_bound
+#print axioms Torus.Pencil.Arbor.Depth.charge_splits
+#print axioms Torus.Pencil.Arbor.Depth.moving_share
+#print axioms Torus.Pencil.Arbor.Depth.moving_cost
+#print axioms Torus.Pencil.Arbor.Depth.moving_power
+#print axioms Torus.Pencil.Arbor.Depth.tight_share
+#print axioms Torus.Pencil.Arbor.Depth.three_share

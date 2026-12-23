@@ -1,3 +1,13 @@
+import TorusFiveArborBranchRayIrisCombine
+import TorusFiveArborDeltaSixLarge
+import TorusFiveArborFrondWidth
+import TorusFiveArborLedgerLast
+import TorusFiveArborOrbitRayBandMany
+import TorusFiveArborOrbitRayDellDegree
+import TorusFiveArborPrismMatch
+import TorusFiveArborReserveCases
+import TorusFiveArborTangentCheap
+import TorusFiveArborTangentTree
 import Torus
 import TorusFiveArborBellReview
 import TorusFiveArborBranchReview
@@ -54,6 +64,22 @@ import TorusResults
 #check Torus.Compression.Repair.Chord.realization
 #check Torus.Pencil.Fuse.Arbor.periods729
 #check Torus.Compression.Repair.Prune.Switch.View.Mean.Last.width729
+#check Torus.Indicator.indicator_iff
+#check Torus.Indicator.indicator_least
+#check Torus.Duplex.Partial.width118254
+#check Torus.Duplex.Partial.width28699674
+#check Torus.Duplex.Dusk.unbounded
+#check Torus.Pencil.Arbor.Depth.Horizon.three
+#check Torus.Pencil.Arbor.Depth.BranchRay.Frostline.no_five
+#check Torus.Pencil.Arbor.Depth.BranchRay.Gate.high729
+#check Torus.Pencil.Arbor.Depth.BranchRay.Harbor.mass675
+#check Torus.Pencil.Arbor.Depth.BranchRay.Horizon.varies
+#check Torus.Pencil.Arbor.Depth.BranchRay.Inlet.gap729
+#check Torus.Pencil.Arbor.Depth.BranchRay.Isle.exceptional
+#check Torus.Pencil.Arbor.Depth.AnchorPair.twoHundredSixteen
+#check Torus.Pencil.Arbor.Depth.DeltaSix.mixed
+#check Torus.Pencil.Arbor.Depth.DeltaSix.low
+#check Torus.Pencil.Arbor.Depth.DeltaSix.upper
 
 #print axioms Torus.closed_all_widths
 #print axioms Torus.Bridge.product_least
@@ -68,3 +94,19 @@ import TorusResults
 #print axioms Torus.Compression.Repair.Chord.realization
 #print axioms Torus.Pencil.Fuse.Arbor.periods729
 #print axioms Torus.Compression.Repair.Prune.Switch.View.Mean.Last.width729
+#print axioms Torus.Indicator.indicator_iff
+#print axioms Torus.Indicator.indicator_least
+#print axioms Torus.Duplex.Partial.width118254
+#print axioms Torus.Duplex.Partial.width28699674
+#print axioms Torus.Duplex.Dusk.unbounded
+#print axioms Torus.Pencil.Arbor.Depth.Horizon.three
+#print axioms Torus.Pencil.Arbor.Depth.BranchRay.Frostline.no_five
+#print axioms Torus.Pencil.Arbor.Depth.BranchRay.Gate.high729
+#print axioms Torus.Pencil.Arbor.Depth.BranchRay.Harbor.mass675
+#print axioms Torus.Pencil.Arbor.Depth.BranchRay.Horizon.varies
+#print axioms Torus.Pencil.Arbor.Depth.BranchRay.Inlet.gap729
+#print axioms Torus.Pencil.Arbor.Depth.BranchRay.Isle.exceptional
+#print axioms Torus.Pencil.Arbor.Depth.AnchorPair.twoHundredSixteen
+#print axioms Torus.Pencil.Arbor.Depth.DeltaSix.mixed
+#print axioms Torus.Pencil.Arbor.Depth.DeltaSix.low
+#print axioms Torus.Pencil.Arbor.Depth.DeltaSix.upper

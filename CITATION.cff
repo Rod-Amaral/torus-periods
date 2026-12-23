@@ -8,10 +8,9 @@ contact:
   - family-names: "Amaral"
     given-names: "Rodrigo"
     website: "https://github.com/Rod-Amaral"
-version: "1.5.0"
-date-released: 2026-12-23
+version: "1.6.0"
 repository-code: "https://github.com/Rod-Amaral/torus-periods"
-url: "https://github.com/Rod-Amaral/torus-periods/releases/tag/v1.5.0"
+url: "https://github.com/Rod-Amaral/torus-periods"
 license: MIT
 keywords:
   - combinatorics

@@ -1,5 +1,7 @@
 # Guide to the research notes
 
+See the [v1.6 notes](note-index.md) for the one-bit period test, additional mixed widths and the latest restrictions at 729.
+
 Browse 160 supporting notes. Start with the [main results](results.md) and [literature comparison](literature.md). Each note links to source files for its arguments. The notes preserve intermediate bounds and the order in which the proofs developed. Later statements in the results guide take precedence over earlier lists of open cases. See [verification](verification.md) for the checks covering this release.
 
 The [earlier essays](../graph-work/all-widths.md) cover the starting proof, with a [separate comparison through v1.4.0](../graph-work/literature-comparison.md).

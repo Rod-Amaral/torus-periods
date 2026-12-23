@@ -79,7 +79,7 @@ def main():
     args = parser.parse_args()
     with (ROOT / "checks/period-cases.csv").open(newline="", encoding="utf8") as f:
         rows = [tuple(map(int, row)) for row in list(csv.reader(f))[1:]]
-    require(len(rows) == len(set(m for m, _, _ in rows)) == 52, "case inventory")
+    require(len(rows) == len(set(m for m, _, _ in rows)) == 68, "case inventory")
     for m, low, high in rows:
         parts = cap.split(m)
         period = prod(v.height for v in parts)
@@ -88,8 +88,8 @@ def main():
         output = "\n".join(cap.report(m)) + "\n"
         expected = f"Least period = {low}." if low == high else f"Proved divisibilities: {low} | least period | {high}"
         require(expected in output.splitlines(), (m, output))
-    require([m for m, d, h in rows if d != h] == [625, 729], "unresolved intervals")
-    print("50 exact values and two intervals matched the saved cases.")
+    require([m for m, d, h in rows if d != h] == [625, 729, 2874, 2994], "unresolved intervals")
+    print("64 exact values and four intervals matched the saved cases.")
     for m, period in ((2, 2), (3, 9), (4, 8)):
         check_small(m, period)
 

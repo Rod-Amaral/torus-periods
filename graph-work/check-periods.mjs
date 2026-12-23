@@ -28,7 +28,7 @@ for (const row of rows) {
     bounds.add(m)
   }
 }
-assert.equal(exact.size, 50)
-assert.deepEqual(bounds, new Set([625n, 729n]))
+assert.equal(exact.size, 64)
+assert.deepEqual(bounds, new Set([625n, 729n, 2874n, 2994n]))
 console.log(exact.size, 'known least periods matched.')
-console.log('Widths 625 and 729 were reported as bounds.')
+console.log('Widths 625, 729, 2874 and 2994 were reported as bounds.')

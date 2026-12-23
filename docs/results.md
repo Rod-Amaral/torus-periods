@@ -1,5 +1,7 @@
 # What the proofs establish
 
+See the [v1.6 results](changes.md) for two binary tests, new mixed-width theorems and restrictions on the remaining cases at width 729. The earlier theorems below remain in force.
+
 [Read the paper](../output/pdf/Torus-periods.pdf) · [Review the claims](review.md) · [Compare earlier publications](literature.md) · [Browse the proofs](../TorusReview.lean) · [All notes](index.md)
 
 Let $\tau(m,n)$ be the largest size of a set of distinct points of $\mathbb Z/m\times\mathbb Z/n$ meeting every image of an integer lattice line in at most two points. Such a set is a **cap**. Throughout, $m>1$ and $n\ge1$. Write $L(m)$ for the smallest positive shift of $n$ that preserves $\tau(m,n)$ at every height. Write $F(m)$ for the first height attaining $2m$ points. A column can hold at most two.

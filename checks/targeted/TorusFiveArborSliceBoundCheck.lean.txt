@@ -1,0 +1,22 @@
+import TorusFiveArborSliceBoundLevels
+
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.marked
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.same
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.shift
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.share
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.closed
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.price_at
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.estimate
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.local_bound
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.limit
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.starts
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.active
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.low
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.upper
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.three_low
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.three
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.fiveLevels729
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.multiples
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.chunk
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.tier
+#print axioms Torus.Pencil.Arbor.Depth.SliceBound.levels729

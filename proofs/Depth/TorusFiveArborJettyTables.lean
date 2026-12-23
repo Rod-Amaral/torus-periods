@@ -1,0 +1,78 @@
+import TorusFiveArborJettyPart4
+namespace Torus.Pencil.Arbor.Depth.Jetty
+open Finset Torus.Tree Torus.Square
+open scoped Classical
+variable {a n m t d k b D x y q c j u v:ℕ} {z : ℕ → ℤ}
+local notation "F" => ZMod 3
+variable {i l r A B:ZMod 3} {f g:ℕ→ZMod 3}
+open Torus.Chain.Divide Torus.Chain.Canopy.Energy
+open Torus.Chain.Canopy.Jump Torus.Compression.Pivot.Majority.Rays.Fan
+open Torus.Pencil.Trio.Reach.Fifth
+open Torus.Pencil.Arbor.Depth.Duet
+open Torus.Pencil.Arbor.Depth.Trine
+open Torus.Pencil.Arbor.Depth.Halves
+variable {p s : ℕ} [Fact p.Prime] {U : Finset ℕ}
+open Torus.Pencil.Arbor.Depth.Sector
+variable {w w' q' : ℕ}
+variable {e h h' o:ZMod 3}
+open Torus.Pencil.Arbor.Depth.Canopy
+open Torus.PrimeBudget
+variable {R : ℕ}
+variable {u₁ u₂ : ℕ}
+open Torus.Pencil.Arbor.Depth.Reserve
+open Torus.Pencil.Arbor.Depth.BranchRay.Scaled
+open Torus.Pencil.Arbor.Depth.BranchRay.Groups
+variable {I J L P R₀ S U₀ V W Y:ZMod 3}
+open Torus.Chain.Canopy.Last
+variable {u₀ v₀ c₀ t₀ b₀ p₀:ℤ}
+variable {E₀:F→F}
+variable {I₀ J₀ L₀:ℤ}
+open Torus.Pencil.Arbor.Depth.BranchRay.Pure
+variable {v₁:ℕ→ℤ}
+variable {α β κ ι:F}
+open Torus.Pencil.Arbor.Depth.BranchRay.Apex
+variable {M:F→F→ℕ} {a₁ a₂ b₁ b₂:F→F}
+variable {ρ I₁ L₁ α₁:ZMod p} {φ:ℕ→ZMod p}
+open Torus.Pencil.Arbor.Depth.BranchRay.Matrix
+variable {r' h₀ h₁ h₂ k₀ k₁ k₂ g₀ g₁ g₂ : F}
+open Torus.Pencil.Arbor.Depth.BranchRay.Tile
+variable {L₁' T₁ T₂ T₃ : F}
+open Torus.Pencil.Arbor.Depth.BranchRay.Mesh
+open Torus.Pencil.Arbor.Depth.BranchRay.Rim
+open Torus.Pencil.Arbor.Depth.BranchRay.Peak
+open Torus.Pencil.Arbor.Depth.BranchRay.Summit
+open Torus.Pencil.Arbor.Depth.BranchRay
+set_option maxHeartbeats 1300000
+set_option maxRecDepth 8192
+open Torus.Pencil.Arbor.Depth.Sheaf
+open Torus.Pencil.Arbor.Depth.Reciprocal
+open Torus.Pencil.Arbor.Depth.Survey
+open Torus.Pencil.Arbor.Depth.Screen
+open Torus.Pencil.Arbor.Depth.BranchRay.Vale
+open Torus.Pencil.Arbor.Depth.BranchRay.Prism
+open Zebra (pocket pocket_info pocket_size track)
+variable {C₀: F} {j₀ D₀ : ℕ}
+open Torus.Pencil.Arbor.Depth.Confluence
+variable {C₁:F} {k₁ k₂:ℕ}
+
+variable {E:F→ℕ}
+open Torus.Pencil.Arbor.Depth.Orchard
+theorem finite:∀a∈triples,test a:=by
+  suffices H:∀a∈([0,1,2,3]++[100,101,102,200]++[201,300,10000,10001]++[10002,10100,10101,10200]++[20000,20001,20100,30000]:List ℕ),test a by exact H
+  simp only [List.forall_mem_append]
+  exact ⟨⟨⟨⟨part0,part1⟩,part2⟩,part3⟩,part4⟩
+
+theorem tables (K:∀i:F,total (M i)≤3):Lift M ∧ Top M:=by
+  have E:Survey.sample (Zebra.code (M 0)) (Zebra.code (M 1)) (Zebra.code (M 2))=M:=by
+    funext j u
+    rcases Torus.Pencil.Trio.cases3 j with rfl|rfl|rfl <;>
+      simp [Survey.sample,decode3 _ (K _),show (2:F)≠0 by decide,show (2:F)≠1 by decide]
+  have C (i:F):Zebra.code (M i)∈triples:=by
+    have :=K i
+    unfold Orchard.total at this
+    exact small3 _ (List.mem_range.mpr (by omega:M i 0<4)) _
+      (List.mem_range.mpr (by omega:M i 1<4)) _ (List.mem_range.mpr (by omega:M i 2<4)) this
+  have W:=finite _ (C 0) _ (C 1) _ (C 2)
+  rwa [E] at W
+
+end Torus.Pencil.Arbor.Depth.Jetty

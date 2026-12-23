@@ -1,8 +1,8 @@
 # Least periods for the toroidal no-three-in-line problem
 
-**AI-generated proof.** OpenAI Codex developed the mathematical arguments, Lean proofs, software and paper under the pen name **GPT 6.3 Astra**. [Rodrigo Amaral](https://github.com/Rod-Amaral) is the **publisher only**. This work has not been independently peer reviewed.
+**GPT 6.3 Astra** is the AI author of this proof. OpenAI Codex generated the mathematics, Lean formalization, programs and paper under that pen name. [Rodrigo Amaral](https://github.com/Rod-Amaral) is the **publisher only**. This work has not been independently peer reviewed.
 
-[Release v1.5.0](https://github.com/Rod-Amaral/torus-periods/releases/tag/v1.5.0) · [Research paper](output/pdf/Torus-periods.pdf) · [Reviewer’s guide](docs/review.md) · [Literature](docs/literature.md) · [Lean checks](docs/verification.md)
+[What changes in v1.6](docs/changes.md) · [Research paper](output/pdf/Torus-periods.pdf) · [Reviewer’s guide](docs/review.md) · [Literature](docs/literature.md) · [Lean checks](docs/verification.md)
 
 How many points can you mark on an $m$ by $n$ grid with wraparound edges if no three may lie on one line? Call the maximum $\tau(m,n)$. Fix the width $m>1$. We study the **smallest positive shift** $L(m)$ satisfying
 
@@ -14,7 +14,16 @@ At width 6, all 12 points first fit at height 36. They also fit at 54. Yet the w
 
 **At prime-power widths the least period equals the first full height.** This is the first height at which all $2m$ points fit. [Skotnica, Theorems 2 and 4](https://arxiv.org/pdf/1901.09012#page=2) give periodicity and show that the first full height is a period in this case. A smaller period would carry the first maximum back to an earlier positive height. At [81, 243 and 343](docs/literature.md#prime-powers-and-first-attainment), the problem is therefore to build a full set and prove that none exists earlier.
 
-## Results in v1.5.0
+## New in v1.6.0
+
+**One bit at each height preserves all periods.** For a fixed $m>1$, put $f(n)=\tau(m,n)$. Ask whether $f(nq)>f(n)$ for every prime $q$ dividing $m$, each tried separately. Write 1 for yes and 0 for no. The [Lean proof](proofs/Orbit/TorusFiveArborOrbitRaySignalReturns.lean) shows that the resulting sequence has exactly the same periods as $f$. The [finite formula](docs/changes.md) still requires solving packing problems.
+
+* At width **118,254** the least period is **4,509,650,773,941,092,352**. Both calculators now include [14 more exact values and two pairs of possibilities](docs/examples.md). The [mixed-width guide](docs/notes/orbit-ray-review.md) states the quantitative hypotheses and identifies the arguments that remain informal.
+* At width **729**, a graph for the smaller candidate [cannot have five common initial base-three digits](docs/notes/branch-ray-frostline.md). The [new restrictions](docs/changes.md#what-width-729-still-requires) leave both candidate periods open. [Either answer](docs/notes/why-729.md) would also settle every width $729q$ with prime $q>1458$.
+
+See [pages 38 to 41 of the paper](output/pdf/Torus-periods.pdf#page=38) for the new results. The [research notes](docs/note-index.md) give the supporting arguments. The full superlogarithmic strengthening in the mixed-width notes remains outside Lean.
+
+## Selected earlier results
 
 | Question | What the proofs establish |
 | --- | --- |
@@ -38,7 +47,7 @@ The [general theorem in Lean](TorusAll.lean) gives an exact [finite characteriza
 
 ## Review and reproduce
 
-Start with the definitions of [a line](TorusBase.lean), [a set of points](TorusSets.lean) and [a period](TorusExact.lean). [TorusReview.lean](TorusReview.lean) imports the proof collection and prints the statements and axioms of selected results. **All 3,114 project modules passed a [clean build from source](checks/build.txt).** The [declaration audit](checks/audit.txt) of those new objects found only Lean’s standard axioms. The [earlier replay](checks/replay.txt) used compiled project dependencies. For an independent build with [Lean 4.37.0](lean-toolchain), use the [reproduction instructions](docs/verification.md). For a fast check of the source inventory, run `python tools/review.py`.
+Start with the definitions of [a line](TorusBase.lean), [a set of points](TorusSets.lean) and [a period](TorusExact.lean). [TorusReview.lean](TorusReview.lean) imports the proof collection and prints the statements and axioms of selected results. **All 5,466 project proof modules passed a [two-stage build from source](checks/build.txt) and a [fresh Lean kernel replay](checks/replay.txt).** The [axiom audit](checks/audit.txt) covered 66,872 declarations, including compiler-generated ones. Only `propext`, `Classical.choice` and `Quot.sound` appeared. For an independent build with [Lean 4.37.0](lean-toolchain), use the [reproduction instructions](docs/verification.md). For a fast check of the source inventory, run `python tools/review.py`.
 
 ### Try a width
 
@@ -47,6 +56,7 @@ Use Python 3.11 or later with only the standard library, or choose Node.js. Eith
 | Task | [Python](cap.py) | [Node.js](cap.mjs) |
 | --- | --- | --- |
 | Exact answer at 243 | `python cap.py 243` | `node cap.mjs 243` |
+| Exact answer at 118,254 | `python cap.py 118254` | `node cap.mjs 118254` |
 | Bounds at 729 | `python cap.py 729` | `node cap.mjs 729` |
 | Coordinates at 58 | `python cap.py 58 --csv` | `node cap.mjs 58 --csv` |
 

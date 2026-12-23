@@ -1,0 +1,4 @@
+'Torus.Pencil.Fuse.Arbor.finishLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.afterLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.priceLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Fuse.Arbor.lastRow' depends on axioms: [propext, Classical.choice, Quot.sound]

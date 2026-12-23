@@ -1,0 +1,33 @@
+import TorusFiveArborConcordSparse
+
+#print axioms Torus.Pencil.Arbor.Depth.Match.paint
+#print axioms Torus.Pencil.Arbor.Depth.Paint.flip
+#print axioms Torus.Pencil.Arbor.Depth.Paint.tint
+#print axioms Torus.Pencil.Arbor.Depth.Paint.raise
+#print axioms Torus.Pencil.Arbor.Depth.Paint.count
+#print axioms Torus.Pencil.Arbor.Depth.Paint.cutoff
+#print axioms Torus.Pencil.Arbor.Depth.Paint.space
+#print axioms Torus.Pencil.Arbor.Depth.Paint.empty
+#print axioms Torus.Pencil.Arbor.Depth.Paint.conflict
+#print axioms Torus.Pencil.Arbor.Depth.no_pocket
+#print axioms Torus.Pencil.Arbor.Depth.Paint.fixed
+#print axioms Torus.Pencil.Arbor.Depth.Match.advance
+#print axioms Torus.Pencil.Arbor.Depth.Match.next
+#print axioms Torus.Pencil.Arbor.Depth.Match.tower
+#print axioms Torus.Pencil.Arbor.Depth.match_one
+#print axioms Torus.Pencil.Arbor.Depth.repeated
+#print axioms Torus.Pencil.Arbor.Depth.Match.internal
+#print axioms Torus.Pencil.Arbor.Depth.Match.nextGraph_prefix
+#print axioms Torus.Pencil.Arbor.Depth.equal_prefix
+#print axioms Torus.Pencil.Arbor.Depth.length_limit
+#print axioms Torus.Pencil.Arbor.Depth.repeated_three
+#print axioms Torus.Pencil.Arbor.Depth.width729_repeated
+#print axioms Torus.Pencil.Arbor.Depth.no_first_change
+#print axioms Torus.Pencil.Arbor.Depth.Silent.decide_more
+#print axioms Torus.Pencil.Arbor.Depth.Match.deep_tower
+#print axioms Torus.Pencil.Arbor.Depth.Silent.long
+#print axioms Torus.Pencil.Arbor.Depth.deep_limit
+#print axioms Torus.Pencil.Arbor.Depth.entry_silent
+#print axioms Torus.Pencil.Arbor.Depth.two_rows_limit
+#print axioms Torus.Pencil.Arbor.Depth.eight_of_nine
+#print axioms Torus.Pencil.Arbor.Depth.sparse_square

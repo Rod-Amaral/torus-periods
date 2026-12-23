@@ -1,0 +1,23 @@
+import TorusFiveArborClusterHeight
+
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.direction
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.distinct
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.advance
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.pairOf
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.first
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.press
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.climbs
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.solid_put
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.whole
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.base
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.singles_step
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.blocks_step
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.deep_step
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.upper_singles
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.multiple
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.compare
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.propagate
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.sparse
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.gain
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.varied
+#print axioms Torus.Pencil.Arbor.Depth.Cluster.few

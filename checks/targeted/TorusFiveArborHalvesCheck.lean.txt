@@ -1,0 +1,31 @@
+import TorusFiveArborHalvesBridge
+
+#print axioms Torus.Pencil.Arbor.Depth.Halves.Balanced.count
+#print axioms Torus.Pencil.Arbor.Depth.Halves.Balanced.down
+#print axioms Torus.Pencil.Arbor.Depth.Halves.Balanced.bound
+#print axioms Torus.Pencil.Arbor.Depth.Halves.Balanced.major
+#print axioms Torus.Pencil.Arbor.Depth.Halves.Heavy.full
+#print axioms Torus.Pencil.Arbor.Depth.Halves.Limit.down
+#print axioms Torus.Pencil.Arbor.Depth.Halves.Limit.opened
+#print axioms Torus.Pencil.Arbor.Depth.Halves.Balanced.varies
+#print axioms Torus.Pencil.Arbor.Depth.Halves.slope
+#print axioms Torus.Pencil.Arbor.Depth.Halves.mass_cost
+#print axioms Torus.Pencil.Arbor.Depth.Halves.match_major
+#print axioms Torus.Pencil.Arbor.Depth.Halves.reunite
+#print axioms Torus.Pencil.Arbor.Depth.Halves.finish
+#print axioms Torus.Pencil.Arbor.Depth.Halves.base_child
+#print axioms Torus.Pencil.Arbor.Depth.Halves.aligned
+#print axioms Torus.Pencil.Arbor.Depth.Halves.difference
+#print axioms Torus.Pencil.Arbor.Depth.Halves.climb
+#print axioms Torus.Pencil.Arbor.Depth.Halves.pressure
+#print axioms Torus.Pencil.Arbor.Depth.Halves.Balanced.flip
+#print axioms Torus.Pencil.Arbor.Depth.Halves.pressure_heavy
+#print axioms Torus.Pencil.Arbor.Depth.Halves.height
+#print axioms Torus.Pencil.Arbor.Depth.Halves.excludes729
+#print axioms Torus.Pencil.Arbor.Depth.Halves.parity_pairs
+#print axioms Torus.Pencil.Arbor.Depth.Halves.parity_count
+#print axioms Torus.Pencil.Arbor.Depth.Halves.parity_balanced
+#print axioms Torus.Pencil.Arbor.Depth.Halves.alternating_height
+#print axioms Torus.Pencil.Arbor.Depth.Halves.parity729
+#print axioms Torus.Pencil.Arbor.Depth.Halves.code_pattern
+#print axioms Torus.Pencil.Arbor.Depth.Halves.no_shortening

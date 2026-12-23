@@ -1,22 +1,26 @@
-# Least periods on finite tori · v1.5.0
+# Least periods on finite tori · v1.6.0
 
-**AI-generated proof.** OpenAI Codex developed the arguments, Lean formalization, programs and paper under the pen name **GPT 6.3 Astra**. [Rodrigo Amaral](https://github.com/Rod-Amaral) is the **publisher only**. This work has not been independently peer reviewed.
+**GPT 6.3 Astra** is the AI author of this proof. OpenAI Codex generated the mathematics, Lean formalization, programs and paper under that pen name. [Rodrigo Amaral](https://github.com/Rod-Amaral) is the **publisher only**. This work has not been independently peer reviewed.
 
-This release follows [v1.4.0](https://github.com/Rod-Amaral/torus-periods/releases/tag/v1.4.0) and extends the classification of least periods for the toroidal no-three-in-line problem. It also distinguishes finding the first height with a full configuration from finding the period of the entire maximum.
+This version extends [v1.5.0](https://github.com/Rod-Amaral/torus-periods/releases/tag/v1.5.0). The [paper](output/pdf/Torus-periods.pdf#page=38) gives a four-page introduction to the additions. The [review guide](docs/review.md) links to the statements, their hypotheses and the supporting arguments.
 
-## Main changes
+## Main results
 
-* Exact values at [12](docs/notes/width-twelve.md), [24](docs/notes/width-twenty-four.md), [48](docs/notes/chain-grid.md), [81](docs/notes/ternary-four.md), [243](docs/notes/ternary-five.md) and [496](docs/notes/width-496.md). At every width $m=3^a$ with $a\ge4$, every period is divisible by $9m^2$.
-* A [formula for every product of two primes](docs/notes/products.md) whose product is at least 6.4 billion, and additional ranges below that cutoff. A [transition formula](docs/notes/transition.md) determines when the odd exponent changes from two to three in a family of mixed widths.
-* [Growth theorems](docs/notes/typical-widths.md) showing why a fixed polynomial in the width misses almost all least periods, with a related [separation from the first full height](docs/notes/first-height.md).
-* [Classification of widths admitting a universal split into two sheets](docs/notes/two-axes.md), [sharp thresholds for restoring counts](docs/notes/repair-criterion.md) and [a final-digit criterion](docs/notes/ternary-extension.md) for powers of three.
-* The [Python](cap.py) and [Node.js](cap.mjs) calculators handle the new ternary bounds, the large two-prime rule and selected mixed widths. [Checks with Python alone](docs/verification.md#python-only) include a direct search at widths 2, 3 and 4. [Optional Node.js tests](docs/verification.md#optional-nodejs-checks) include the 20 points at side 27 and the 60 points at width 30.
-* Explicit credit for Henriksson’s construction and finite test, the earlier prime-width result of Misiak et al., and [precedents for the counting arguments](docs/counting-precedents.md). The [bibliographic comparison](docs/literature.md) identifies Henriksson’s AI-generated draft as an unrefereed preprint and explains Skotnica’s prime-power result.
+* [One bit preserves every period](docs/notes/orbit-ray-signal.md). For width $m>1$, record whether multiplying the height separately by every prime divisor of $m$ strictly increases the maximum each time. This binary sequence has exactly the same periods as the original maxima. The resulting finite formula can still require exhaustive searches.
+* [Widths with several prime factors](docs/notes/orbit-ray-review.md). In a family of products $2qp$, the proof gives a logarithmic correction in a sufficient condition for the smaller period. It also shows why every fixed coefficient fails as a necessary condition in this family. The [examples](docs/examples.md) include fourteen additional exact least periods and two pairs of candidates.
+* [Width 729](docs/changes.md#what-width-729-still-requires). A graph at the smaller candidate cannot have five common initial output trits. Four common trits force a constant group of 27 and at least 315 matching fifth trits. Stronger counts require further assumptions. Either answer at 729 would [transfer to infinitely many widths](docs/notes/why-729.md).
+* [Prime powers](proofs/Depth/TorusFiveArborHorizonAll.lean). For primes $p\ge5$ at width $p^a$, $a\ge2$, and exponent $2a+1$, a common prefix of $a-1$ output digits forces the next digit to take at least three values.
 
-## Remaining questions
+## Scope
 
-The least period at width 729 is either 4,782,969 or 14,348,907. A simple formula for arbitrary widths remains open. The all-width method is an exhaustive finite characterization. No claim of priority or independent peer review is made.
+**Both 4,782,969 and 14,348,907 remain possible at width 729.** A simple arithmetic formula for every width remains open. The stronger superlogarithmic bound in the research notes includes handwritten steps. See [the scope of the informal arguments](docs/notes/orbit-ray-review.md#scope-of-informal-arguments-and-references) before citing them. No priority claim is made.
 
-## Proofs and verification
+The [literature comparison](docs/literature.md) credits Misiak et al. for odd prime widths, Skotnica for periodicity and the prime-power connection with first full height, and Henriksson’s unrefereed AI-generated preprint for the digit construction and finite test.
 
-Read the [paper](output/pdf/Torus-periods.pdf), [theorem guide](docs/results.md) and [verification record](docs/verification.md). The [combined Lean entry point](TorusReview.lean) imports the proofs. **All 3,114 project modules passed a [clean build from source](checks/build.txt)** using the pinned toolchain and cached external packages. The [audit of the fresh build](checks/audit.txt) covered all 36,325 declarations, including compiler-generated ones, and found only Lean's three standard axioms. A [separate kernel replay](checks/replay.txt) used the earlier review build. [The Python calculator](cap.py) runs without Node.js or third-party packages. The original code and proofs are [MIT licensed](LICENSE). The prose and diagrams are [CC BY 4.0](paper/LICENSE.md).
+## Review materials
+
+**All 5,466 project proof modules passed a [two-stage build from source](checks/build.txt) and a [fresh Lean kernel replay](checks/replay.txt).** The [axiom audit](checks/audit.txt) covered 66,872 declarations, including compiler-generated ones. Only `propext`, `Classical.choice` and `Quot.sound` appeared.
+
+The [29 selected statements](docs/theorems.md) and [supplementary examples](docs/examples.md) are starting points. [TorusReview.lean](TorusReview.lean) imports the complete proof collection. The [verification guide](docs/verification.md) distinguishes the project-wide checks from the targeted development transcripts. The [Python calculator](cap.py) runs without Node.js and uses only the standard library.
+
+The original proofs and software are [MIT licensed](LICENSE). The original text and figures are [CC BY 4.0](paper/LICENSE.md).

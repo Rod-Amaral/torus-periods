@@ -1,0 +1,8 @@
+'Torus.Pencil.Arbor.Depth.BranchRay.Grotto.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Grotto.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Grotto.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Grotto.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Grotto.solid27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Grotto.left153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Grotto.peer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Pencil.Arbor.Depth.BranchRay.Grotto.total567' depends on axioms: [propext, Classical.choice, Quot.sound]

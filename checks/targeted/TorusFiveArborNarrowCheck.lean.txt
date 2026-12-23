@@ -1,0 +1,24 @@
+import TorusFiveArborNarrowIsolate
+
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.inside
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.size
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.need
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.scale
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.Need.down
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.floor
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.rowLaw
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.mustSplit
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.grid
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.clear
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.no_constant
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.fullGroup
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.topArc
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.allLast
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.sameDigit
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.guard
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.Guard.outer
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.Guard.empty
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.Guard.down
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.Guard.isolate
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.isolated
+#print axioms Torus.Pencil.Arbor.Depth.Narrow.few_single

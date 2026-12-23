@@ -1,0 +1,33 @@
+import TorusFiveArborOrbitRayWeighCross
+namespace Torus.Duplex.Ridge.Weighted
+open Digits Ovals Finset Extension Near Tall Palette Torus.High
+variable {a b d m n k p q t j r l:ℕ}
+variable {x y h g z K M N:ℕ}
+
+theorem window_sizes (W:Window q d K M)
+    (H:d*(cadence q*N)≤K):
+    N≤(q*M-K)/cadence q ∧ K≤d*(cadence q*((q*M-K)/cadence q+1)) ∧
+    2*((q*M-K)/cadence q)≤M ∧ M≤K:=by
+  have P:=W.big
+  have Q:=W.level
+  have E:0<cadence q:=by unfold cadence;omega
+  have U:=W.lower
+  have B:=W.close.2
+  have G:=W.close.1
+  have S:=Nat.mul_le_mul_right M P
+  have T:2048*(q*M-K)≤M:=by
+    apply Nat.le_of_mul_le_mul_left _ (show 0<q by omega)
+    rw [mul_left_comm q 2048,←mul_assoc]
+    have :=W.gap
+    omega
+  refine ⟨?_,?_,?_,by omega⟩
+  · rw [Nat.le_div_iff_mul_le E,mul_comm]
+    exact Nat.le_of_mul_le_mul_left (H.trans U) (by omega)
+  · apply U.trans
+    apply Nat.mul_le_mul_left
+    rw [mul_comm (cadence q)]
+    exact (Nat.div_lt_iff_lt_mul E).mp (Nat.lt_succ_self _) |>.le
+  have A:=Nat.div_le_self (q*M-K) (cadence q)
+  omega
+
+end Torus.Duplex.Ridge.Weighted

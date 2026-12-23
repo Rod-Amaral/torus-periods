@@ -1,0 +1,34 @@
+import TorusFiveArborLensLimit
+
+#print axioms Torus.Pencil.Arbor.Depth.Lens.adjacent
+#print axioms Torus.Pencil.Arbor.Depth.Lens.Wide.down
+#print axioms Torus.Pencil.Arbor.Depth.Lens.anchor_wide
+#print axioms Torus.Pencil.Arbor.Depth.Lens.many
+#print axioms Torus.Pencil.Arbor.Depth.Lens.SpreadAll.down
+#print axioms Torus.Pencil.Arbor.Depth.Lens.same_input
+#print axioms Torus.Pencil.Arbor.Depth.Lens.through
+#print axioms Torus.Pencil.Arbor.Depth.Lens.Woven.down
+#print axioms Torus.Pencil.Arbor.Depth.Lens.Woven.flip
+#print axioms Torus.Pencil.Arbor.Depth.Lens.Woven.large
+#print axioms Torus.Pencil.Arbor.Depth.Lens.Woven.find
+#print axioms Torus.Pencil.Arbor.Depth.Lens.Woven.reach
+#print axioms Torus.Pencil.Arbor.Depth.Lens.row_gain
+#print axioms Torus.Pencil.Arbor.Depth.Lens.twins
+#print axioms Torus.Pencil.Arbor.Depth.Lens.correction
+#print axioms Torus.Pencil.Arbor.Depth.Lens.advance
+#print axioms Torus.Pencil.Arbor.Depth.Lens.base_unit
+#print axioms Torus.Pencil.Arbor.Depth.Lens.options
+#print axioms Torus.Pencil.Arbor.Depth.Lens.shadow
+#print axioms Torus.Pencil.Arbor.Depth.Lens.forbidden
+#print axioms Torus.Pencil.Arbor.Depth.Lens.clash
+#print axioms Torus.Pencil.Arbor.Depth.Lens.lift_to
+#print axioms Torus.Pencil.Arbor.Depth.Lens.match_twin
+#print axioms Torus.Pencil.Arbor.Depth.Lens.join_rows
+#print axioms Torus.Pencil.Arbor.Depth.Lens.root
+#print axioms Torus.Pencil.Arbor.Depth.Lens.Safe.down
+#print axioms Torus.Pencil.Arbor.Depth.Lens.Woven.gain
+#print axioms Torus.Pencil.Arbor.Depth.Lens.different3
+#print axioms Torus.Pencil.Arbor.Depth.Lens.Woven.binary
+#print axioms Torus.Pencil.Arbor.Depth.Lens.woven_gain
+#print axioms Torus.Pencil.Arbor.Depth.Lens.woven_limit
+#print axioms Torus.Pencil.Arbor.Depth.Lens.no729

@@ -1,0 +1,27 @@
+import TorusFiveArborKeelOriginal
+
+#print axioms Torus.Pencil.Arbor.Depth.Keel.down
+#print axioms Torus.Pencil.Arbor.Depth.Keel.tied
+#print axioms Torus.Pencil.Arbor.Depth.Keel.lipFill
+#print axioms Torus.Pencil.Arbor.Depth.Keel.far
+#print axioms Torus.Pencil.Arbor.Depth.Keel.different
+#print axioms Torus.Pencil.Arbor.Depth.Keel.oneSide
+#print axioms Torus.Pencil.Arbor.Depth.Keel.own
+#print axioms Torus.Pencil.Arbor.Depth.Keel.inserted
+#print axioms Torus.Pencil.Arbor.Depth.Keel.stays
+#print axioms Torus.Pencil.Arbor.Depth.Keel.finish
+#print axioms Torus.Pencil.Arbor.Depth.Keel.jump
+#print axioms Torus.Pencil.Arbor.Depth.Keel.noPair
+#print axioms Torus.Pencil.Arbor.Depth.Keel.gain.divide
+#print axioms Torus.Pencil.Arbor.Depth.Keel.localLip
+#print axioms Torus.Pencil.Arbor.Depth.Keel.prepare
+#print axioms Torus.Pencil.Arbor.Depth.Keel.twoRows
+#print axioms Torus.Pencil.Arbor.Depth.Keel.inGrid
+#print axioms Torus.Pencil.Arbor.Depth.Keel.exception
+#print axioms Torus.Pencil.Arbor.Depth.Keel.rigid.all
+#print axioms Torus.Pencil.Arbor.Depth.Keel.agree
+#print axioms Torus.Pencil.Arbor.Depth.Keel.digit
+#print axioms Torus.Pencil.Arbor.Depth.Keel.excludePair
+#print axioms Torus.Pencil.Arbor.Depth.Keel.remove
+#print axioms Torus.Pencil.Arbor.Depth.Keel.separate
+#print axioms Torus.Pencil.Arbor.Depth.Keel.shiftFour
