@@ -2,7 +2,19 @@
 
 [Overview](../README.md) · [Results and ranges](results.md) · [Literature](literature.md) · [Build guide](verification.md) · [Release notes](../RELEASE_NOTES.md)
 
-Start with the [index of 29 statements](theorems.md). Each link leads to the relevant line of Lean code. The [combined file](../TorusReview.lean) prints these statements in the same order. The [saved output](../checks/statements.txt) is a convenient reference. The manuscript is a guide to the proofs. The Lean source gives the quantified claims and complete arguments.
+## Read one argument at a time
+
+| Review question | Main text | Reproducible supplement |
+| --- | --- | --- |
+| Why does $m^2$ divide twice every period? | [Paper I, Sections 1–4](../output/pdf/Torus-families.pdf) | The [17-module argument](divisibility.md) is the core. The [basic theorem](../TorusAll.lean#L64) requires 39 project modules. |
+| Why do odd squares have period $p^5$? | [Sections 5–8](../output/pdf/Torus-families.pdf#page=6) | [Square obstruction](../TorusSquares.lean#L51) and [descent](../TorusTreeDescent.lean) |
+| What happens at the exceptional cube 125? | [Full appendix](../output/pdf/Torus-125.pdf) and [source with links](../paper/prime-cubes/appendix-125.md) | [Python checks](../paper/prime-cubes/check125.py) |
+| What excludes earlier heights at 81 and 243? | [Paper II](../output/pdf/Torus-ternary.pdf) and [source with links](../paper/ternary/paper.md) | [C++ enumeration](../paper/ternary/check.cpp) and [expected trace](../paper/ternary/expected.txt) |
+| When do two primes suffice for an arithmetic rule? | [Paper I, Sections 12–17](../output/pdf/Torus-families.pdf#page=13) | [Binary certificates](../graph-work/twice-prime.md) and [three range results](notes/products.md) |
+
+The two supplements give separate computations. Lean proves the period statements without executing these programs. For the finite inputs and the range lemmas cited in Sections 16–17, consult the linked formal proofs and notes. The original [41-page survey](../output/pdf/Torus-periods.pdf) provides context for results outside the shorter papers. Its summaries of the three exceptional-width arguments have been superseded.
+
+Use the [topic table](theorems.md#start-with-one-theorem) for the number of modules required and the [descriptive aliases](../tools/NamedResults.lean) for the exact statements. Each alias is a name for a previously checked result. The original proof names and their source hashes are unchanged. The [combined file](../TorusReview.lean) and [saved output](../checks/statements.txt) give the 29 original reference statements.
 
 ## First check the model
 
@@ -18,8 +30,8 @@ Each track can be read independently. The final column names the inference where
 | Track | Start with | What to check |
 | --- | --- | --- |
 | The two binary sequences | [Single-bit test](notes/orbit-ray-signal.md), [statements](../checks/numerical.txt) | Distinguish the projection equality in `indicator_iff` from strict increases in `rises_iff`. Both preserve periods. Only the latter compares maxima at the original width alone. |
-| Mixed widths | [Statement guide](notes/orbit-ray-review.md), [sixteen examples](examples.md) | Check the hypotheses on the primes and the powers. The superlogarithmic strengthening still has handwritten steps. |
-| Width 729 | [Summary](changes.md), [the two outcomes](notes/why-729.md) | A bound on the number of matches is necessary under a stated hypothesis. Every application of the 711 bound needs its additional hypothesis. |
+| Mixed widths | [Statement guide](notes/orbit-ray-review.md), [sixteen examples](examples.md) | Check the hypotheses on the primes and the powers. Use only the formal implications stated in the guide. |
+| Width 729, conditional | [Summary](changes.md), [the two outcomes](notes/why-729.md) | All restrictions on a smaller-height graph could be vacuous. Every application of the 711 bound needs its additional hypothesis. |
 | Exact values at 81 and 243 | [Width 81](notes/ternary-four.md), [width 243](notes/ternary-five.md), [lower bound](../proofs/Geometry/TorusFiveArborNineTimes.lean) | Every candidate produces one of the counted patterns. The exceptional case at 243 is excluded without assuming those patterns suffice to construct a graph. |
 | Products of two primes | [Product rule](notes/products.md), [proof](../proofs/Factors/TorusFiveOrbitAll.lean), [transition](notes/transition.md) | Verify the switch at $p=2q$ for odd primes, the special binary branch and the range split at 40,000. The cutoff on $qp$ is sufficient. |
 | Growth with the width | [Density theorem](notes/typical-widths.md), [proof](../proofs/Factors/TorusFiveDensityPeriod.lean), [first full height](notes/first-height.md) | The polynomial is fixed before the limit. The exceptional set need not be finite. Compare the argument about distinct factors with the separate result on the first full height. |

@@ -1,0 +1,75 @@
+Torus.Readers.width_square_divides_twice_period {m M : ℕ} (hm : 1 < m) (h : Torus.SetPeriod m M) : m ^ 2 ∣ 2 * M
+'Torus.Readers.width_square_divides_twice_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.repeated_odd_primes_strengthen_square_bound {m M : ℕ} (hm : 1 < m) (h : Torus.SetPeriod m M) :
+  m ^ 2 * ∏ p ∈ Torus.repeatedOddPrimes m, p ∣ 2 * M
+'Torus.Readers.repeated_odd_primes_strengthen_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.binary_power_least_period (a : ℕ) (ha : 0 < a) : IsLeast {M | Torus.SetPeriod (2 ^ a) M} (2 ^ (2 * a - 1))
+'Torus.Readers.binary_power_least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.odd_prime_square_period_iff {p M : ℕ} (hp : Nat.Prime p) (ho : 2 < p) :
+  Torus.SetPeriod (p ^ 2) M ↔ 0 < M ∧ p ^ 5 ∣ M
+'Torus.Readers.odd_prime_square_period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.prime_cube_period_iff {p M : ℕ} (hp : Nat.Prime p) :
+  Torus.SetPeriod (p ^ 3) M ↔ 0 < M ∧ p ^ Torus.cubeExponent p ∣ M
+'Torus.Readers.prime_cube_period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.twice_prime_period_iff {p M : ℕ} (hp : Nat.Prime p) :
+  Torus.SetPeriod (2 * p) M ↔ 0 < M ∧ Torus.twicePeriod p ∣ M
+'Torus.Readers.twice_prime_period_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.separated_primes_least_period (q p : ℕ) (hq : Nat.Prime q) (hp : Nat.Prime p)
+  (range : q = 2 ∧ 29 ≤ p ∨ 2 < q ∧ 8 * q ^ 3 < p) :
+  Torus.exactFormula (q * p) = q ^ (Nat.clog q (p + 1) + if q = 2 then 0 else 1) * p ^ 2
+'Torus.Readers.separated_primes_least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.large_semiprime_least_period {q p : ℕ} (hq : Nat.Prime q) (hp : Nat.Prime p) (le : q ≤ p)
+  (large : 6400000000 ≤ q * p) :
+  IsLeast {M | Torus.SetPeriod (q * p) M} (Torus.Bridge.productRule q p) ∧
+    ∀ (M : ℕ), Torus.SetPeriod (q * p) M → Torus.Bridge.productRule q p ∣ M
+'Torus.Readers.large_semiprime_least_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.least_period_81 : IsLeast {M | Torus.SetPeriod 81 M} 59049 ∧ ∀ (M : ℕ), Torus.SetPeriod 81 M → 59049 ∣ M
+'Torus.Readers.least_period_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.least_period_243 :
+  IsLeast {M | Torus.SetPeriod 243 M} 531441 ∧ ∀ (M : ℕ), Torus.SetPeriod 243 M → 531441 ∣ M
+'Torus.Readers.least_period_243' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.ternary_exponent_lower_bound {A : ℕ} (a : 4 ≤ A) : 2 * A + 2 ≤ Torus.Pencil.heightIndex 3 A
+'Torus.Readers.ternary_exponent_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.least_period_729_two_candidates : Torus.exactFormula 729 = 4782969 ∨ Torus.exactFormula 729 = 14348907
+'Torus.Readers.least_period_729_two_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.smaller_period_729_iff_prefix_exists :
+  Torus.exactFormula 729 = 4782969 ↔ ∃ z, Torus.Compression.Repair.Prune.Switch.View.Mean.Last.Prefix 5 7 z
+'Torus.Readers.smaller_period_729_iff_prefix_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.conditional_729_no_five_common_trits {z : ℕ → ℤ} (H : Torus.Pencil.Feasible 3 6 14 z)
+  (P : Torus.Pencil.Prefix 3 6 5 z) : False
+'Torus.Readers.conditional_729_no_five_common_trits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.conditional_729_four_trits_force_315 {z : ℕ → ℤ} {f : ℕ → ZMod 3} (H : Torus.Pencil.Feasible 3 6 14 z)
+  (T : Torus.Pencil.Tint 3 6 4 z f) : ∃ A, 315 ≤ Torus.Pencil.groupSize 3 6 f A
+'Torus.Readers.conditional_729_four_trits_force_315' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.conditional_729_constant_group_forces_675 {z : ℕ → ℤ} {i A : ZMod 3} {f : ℕ → ZMod 3}
+  (H : Torus.Pencil.Feasible 3 6 14 z) (T : Torus.Pencil.Tint 3 6 4 z f)
+  (S : Torus.Pencil.Solid 3 5 (f ∘ Torus.Tree.put i) A) : 675 ≤ Torus.Pencil.groupSize 3 6 f A
+'Torus.Readers.conditional_729_constant_group_forces_675' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.conditional_729_sixth_trit_varies {z : ℕ → ℤ} {i A : ZMod 3} {f : ℕ → ZMod 3}
+  (H : Torus.Pencil.Feasible 3 6 14 z) (T : Torus.Pencil.Tint 3 6 4 z f)
+  (S : Torus.Pencil.Solid 3 5 (f ∘ Torus.Tree.put i) A) : Torus.Pencil.Arbor.Depth.Passage.Vary z f i A
+'Torus.Readers.conditional_729_sixth_trit_varies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.conditional_729_sixth_trit_gap {z : ℕ → ℤ} {i A : ZMod 3} {f g : ℕ → ZMod 3}
+  (H : Torus.Pencil.Feasible 3 6 14 z) (T : Torus.Pencil.Tint 3 6 4 z f)
+  (S : Torus.Pencil.Solid 3 5 (f ∘ Torus.Tree.put i) A) (Q : Torus.Pencil.Tint 3 5 4 (Torus.Tree.child z i) g)
+  (l u : ZMod 3) :
+  Torus.Pencil.Arbor.Depth.BranchRay.Matrix.matrix g 4 l u ≤ 54 ∨
+    75 ≤ Torus.Pencil.Arbor.Depth.BranchRay.Matrix.matrix g 4 l u
+'Torus.Readers.conditional_729_sixth_trit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.conditional_729_terminal_trio_forces_711 {z : ℕ → ℤ} {i A : ZMod 3} {f g : ℕ → ZMod 3}
+  (H : Torus.Pencil.Feasible 3 6 14 z) (T : Torus.Pencil.Tint 3 6 4 z f)
+  (S : Torus.Pencil.Solid 3 5 (f ∘ Torus.Tree.put i) A) (Q : Torus.Pencil.Tint 3 5 4 (Torus.Tree.child z i) g)
+  (L : ¬Torus.Pencil.Arbor.Depth.BranchRay.Fern.OpenTips 4 g) :
+  711 ≤ Torus.Pencil.groupSize 3 6 f A ∧
+    ∀ (l B : ZMod 3), i ≠ l → A ≠ B → Torus.Pencil.Arbor.Depth.BranchRay.Matrix.matrix f 5 l B ≤ 9
+'Torus.Readers.conditional_729_terminal_trio_forces_711' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.conditional_729_row_pair_forces_216 {z : ℕ → ℤ} {i l : ZMod 3} (H : Torus.Pencil.Feasible 3 6 14 z)
+  (M : Torus.Tree.Active (Torus.Tree.root 3 z)) (N : l ≠ i) (E : Torus.Tree.root 3 z l = Torus.Tree.root 3 z i) :
+  Torus.Pencil.Arbor.Depth.AnchorPair.Nearly z i ∨ Torus.Pencil.Arbor.Depth.AnchorPair.Nearly z l
+'Torus.Readers.conditional_729_row_pair_forces_216' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.binary_indicator_has_same_periods {m T : ℕ} (hm : 1 < m) :
+  Torus.Indicator.Repeats m T ↔ Torus.SetPeriod m T
+'Torus.Readers.binary_indicator_has_same_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torus.Readers.exhaustive_finite_test_least_period (m : ℕ) (hm : 1 < m) :
+  IsLeast {M | Torus.SetPeriod m M} (Torus.detFormula m) ∧ ∀ (M : ℕ), Torus.SetPeriod m M → Torus.detFormula m ∣ M
+'Torus.Readers.exhaustive_finite_test_least_period' depends on axioms: [propext, Classical.choice, Quot.sound]

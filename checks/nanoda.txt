@@ -1,0 +1,138 @@
+2026-12-24T01:19:06+00:00 Start
+proofs.sha256 9e22a89929e058ade6b12288f7600cfd47c4f84057ef7ed34677c5f0a3178ff9
+status.txt df383291eff07cadd42eaa95542e71d8f75eee35e5ca3f1ac7c3ddf628d8ac62
+audit.txt f39ce01e7a32a32ea8906cbddb18faa2232f2a0cea14d7fb31fc0b6a5d7bdf92
+export_project.lean 4f395bc06adf7124f036f1058cc65cfa8146228c6d382e819b81e16d3a907366
+second_host.py f5b9873905a4d3e8054aff7e2253ecf195425a60a5496af66404f3e7bf4d1d90
+nanoda_bin 0.4.31
+Checker binary SHA256 ac14def6f26ff4d8a3e3ddae79f638bb8e92037658b73d68c1a6239db6c0c6e8
+{"export_file_path": "proof.ndjson", "nat_extension": true, "num_threads": 2, "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"], "pp_to_stdout": true, "print_success_message": true, "stack_size_bytes": 268435456, "string_extension": true, "unpermitted_axiom_hard_error": true}
+Compiler helper TorusDigits Torus.Digits.encode._unsafe_rec
+Compiler helper TorusPivot Torus.Pivot.pivot._unsafe_rec
+Compiler helper TorusKernel Torus.Pivot.kernel._unsafe_rec
+Compiler helper TorusSieve Torus.Sieve.alternating._unsafe_rec
+Compiler helper TorusSevenLift Torus.Seven.pack._unsafe_rec
+Compiler helper TorusCubeLift Torus.Cube.pack._unsafe_rec
+Compiler helper TorusSmallLift Torus.Short.pack._unsafe_rec
+Compiler helper TorusFiveDigitWalk Torus.BinaryCases.Rigid.walk._unsafe_rec
+Compiler helper TorusFiveFallHeight Torus.Pencil.branch._unsafe_rec
+Compiler helper TorusFiveHoleLag Torus.Pencil.Lag._unsafe_rec
+Compiler helper TorusFiveArborWeftBits Torus.Pencil.Stagger.bits._unsafe_rec
+Compiler helper TorusFiveWingRulebook Torus.Pencil.Fuse.Wing.ruleId._unsafe_rec
+Compiler helper TorusFiveShadeTree Torus.Pencil.Trio.Deeper.sparseTree._unsafe_rec
+Compiler helper TorusFivePinTree Torus.Pencil.Trio.Deeper.narrowTree._unsafe_rec
+Compiler helper TorusFiveArborWindowTest Torus.Branch.Test._unsafe_rec
+Compiler helper TorusFiveStackChain Torus.Stack.Ordered._unsafe_rec
+Compiler helper TorusFiveStackChain Torus.Stack.Spaced._unsafe_rec
+Compiler helper TorusFiveInterleaveOdd Torus.Interleave.writeBit._unsafe_rec
+Compiler helper TorusFiveInterleaveWord Torus.Interleave.expand._unsafe_rec
+Compiler helper TorusFiveChordGradient Torus.Chord.traceAt._unsafe_rec
+Compiler helper TorusFiveArborPackBound Torus.Compression.Packing.threshold._unsafe_rec
+Compiler helper TorusFiveArborTrailWeight Torus.Compression.Pivot.Majority.Rays.Fan.bill._unsafe_rec
+Compiler helper TorusFiveArborWordOrder Torus.Compression.Sums.number._unsafe_rec
+Compiler helper TorusFiveArborJumpTrials Torus.Chain.Canopy.Jump.trials._unsafe_rec
+Compiler helper TorusFiveArborSectorUniform Torus.Pencil.Arbor.Depth.Sector.Uniform._unsafe_rec
+Compiler helper TorusFiveArborSectorLeaf Torus.Pencil.Arbor.Depth.Sector.Lit._unsafe_rec
+Compiler helper TorusFivePrimeCost Torus.PrimeBudget.cost._unsafe_rec
+Compiler helper TorusFiveArborCanopyTree Torus.Pencil.Arbor.Depth.Canopy.Gain._unsafe_rec
+Compiler helper TorusFiveArborCanopyBlocks Torus.Pencil.Arbor.Depth.Canopy.Blocks._unsafe_rec
+Compiler helper TorusFiveArborBranchRayCover Torus.Pencil.Arbor.Depth.BranchRay.Cover._unsafe_rec
+Compiler helper TorusFiveArborLensWoven Torus.Pencil.Arbor.Depth.Lens.Woven._unsafe_rec
+Compiler helper TorusFiveArborBranchRayLeaning Torus.Pencil.Arbor.Depth.BranchRay.Leaning._unsafe_rec
+Compiler helper TorusFiveArborBranchRayGrid Torus.Pencil.Arbor.Depth.BranchRay.Mixed._unsafe_rec
+Compiler helper TorusFiveArborBranchRayScaledWorld Torus.Pencil.Arbor.Depth.BranchRay.Scaled.Split._unsafe_rec
+Compiler helper TorusFiveArborBranchRayGroupUpper Torus.Pencil.Arbor.Depth.BranchRay.Groups.Cap._unsafe_rec
+Compiler helper TorusFiveArborTrailBest Torus.Pencil.Arbor.Depth.Trail.Path._unsafe_rec
+Compiler helper TorusFiveArborBranchRayThicketSame Torus.Pencil.Arbor.Depth.BranchRay.Thicket.Same._unsafe_rec
+Compiler helper TorusFiveArborBranchRayThicketTight Torus.Pencil.Arbor.Depth.BranchRay.Thicket.Tight._unsafe_rec
+Compiler helper TorusFiveArborBranchRayFrostGrove Torus.Pencil.Arbor.Depth.BranchRay.Frost.Limited._unsafe_rec
+Compiler helper TorusFiveArborBranchRayFloeCopse Torus.Pencil.Arbor.Depth.BranchRay.Floe.Smaller._unsafe_rec
+Compiler helper TorusFiveArborAheadDense Torus.Near.budget._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayDelta Torus.OrbitRay.delta._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayExtend Torus.OrbitRay.rolling._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayJetMany Torus.OrbitRay.Jet.fuel._unsafe_rec
+Compiler helper TorusFiveInkCheck Torus.Mirror.Spin.Ink.Cert.run._unsafe_rec
+Compiler helper TorusFiveInkCheck Torus.Mirror.Spin.Ink.Cert.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTwistNode Torus.Duplex.Twist.Out.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTwistNode Torus.Duplex.Twist.Site.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTwistNode Torus.Duplex.Twist.Tone.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTwistNode Torus.Duplex.Twist.Tag.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayLoomNode Torus.Duplex.Loom.Tag.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayLoomNode Torus.Duplex.Loom.Tone.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayLoomNode Torus.Duplex.Loom.Out.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayLoomNode Torus.Duplex.Loom.Site.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayDuet Torus.Duplex.Doubled.Tag.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayDuet Torus.Duplex.Doubled.Site.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayDuet Torus.Duplex.Doubled.Out.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayDuet Torus.Duplex.Doubled.Tone.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTriadNode Torus.Duplex.Triad.Tone.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTriadNode Torus.Duplex.Triad.Site.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTriadNode Torus.Duplex.Triad.Out.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTriadNode Torus.Duplex.Triad.Tag.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTrio Torus.Duplex.Trio.Tone.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTrio Torus.Duplex.Trio.Site.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTrio Torus.Duplex.Trio.Tag.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayTrio Torus.Duplex.Trio.Out.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayFillNode Torus.Duplex.Fill.Site.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayFillNode Torus.Duplex.Fill.Tag.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayFillNode Torus.Duplex.Fill.Tone.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayFillNode Torus.Duplex.Fill.Out.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayPack Torus.Duplex.Pack.Tone.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayPack Torus.Duplex.Pack.Site.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayPack Torus.Duplex.Pack.Tag.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayPack Torus.Duplex.Pack.Out.ctorIdx._impl
+Compiler helper TorusFiveArborOrbitRayForestWalk Torus.Duplex.Forest.chosen._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayForestChoice Torus.Duplex.Forest.branch._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayForestTree Torus.Duplex.Forest.chanceAt._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayForestTree Torus.Duplex.Forest.tree._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayGlade Torus.Duplex.Forest.path._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayGladeLift Torus.Duplex.Forest.Lift.total._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayDell Torus.Duplex.Dell.prod._unsafe_rec
+Compiler helper TorusFiveArborOrbitRayDellWords Torus.Duplex.Dell.words._unsafe_rec
+Compiler helper TorusFiveArborDoubleScan Torus.Projection.Box.Cycle.scan._unsafe_rec
+Compiler helper TorusFiveArborDoubleFork Torus.Projection.Box.Cycle.Pattern.write._unsafe_rec
+Compiler helper TorusFiveArborRadixStep Torus.Compression.Sums.Radix.limit._unsafe_rec
+Compiler helper TorusFiveArborRadixStep Torus.Compression.Sums.Radix.cost._unsafe_rec
+Compiler helper TorusFivePackRun Torus.Interleave.extent._unsafe_rec
+Compiler helper TorusFivePackRun Torus.Interleave.stream._unsafe_rec
+Compiler helper TorusFiveQuadGain Torus.Interleave.digits4._unsafe_rec
+Compiler helper TorusFiveQuadStream Torus.Interleave.prefix4._unsafe_rec
+Compiler helper TorusFiveBinaryMajority Torus.BinaryBudget.price._unsafe_rec
+Compiler helper TorusFiveArborDenseRead Torus.Interleave.Denser.extent._unsafe_rec
+Compiler helper TorusFiveArborDenseRead Torus.Interleave.Denser.stream._unsafe_rec
+Compiler helper TorusFiveArborDenseHybrid Torus.Interleave.Denser.prefix4._unsafe_rec
+Compiler helper TorusFiveArborMeanLaw Torus.Compression.Repair.Prune.Switch.View.Mean.span._unsafe_rec
+Compiler helper TorusFiveArborMeanLaw Torus.Compression.Repair.Prune.Switch.View.Mean.cost._unsafe_rec
+Compiler helper TorusFiveArborZipWrite Torus.Chain.Canopy.Interleave.write._unsafe_rec
+Compiler helper TorusFiveBinaryMasks Torus.BinaryThree.Test16.fail._unsafe_rec
+Compiler helper TorusFiveBinaryState Torus.BinaryThree.Test16.ordered._unsafe_rec
+Compiler helper TorusFiveBinaryPacked Torus.BinaryThree.Test16.quick._unsafe_rec
+Compiler helper TorusFiveHeavy Torus.PrimeBudget.extra._unsafe_rec
+Compiler helper TorusFiveForestTree Torus.Pencil.EvenSplit._unsafe_rec
+Compiler helper TorusFiveForestTree Torus.Pencil.Distributed._unsafe_rec
+Compiler helper TorusFiveJointBase Torus.PairCode.aux._unsafe_rec
+Compiler helper TorusFiveJointBase Torus.PairCode.main._unsafe_rec
+Compiler helper TorusFiveJointRun Torus.PairCode.shift._unsafe_rec
+Compiler helper TorusFiveJointRun Torus.PairCode.fast._unsafe_rec
+Compiler helper TorusFiveJointRun Torus.PairCode.width._unsafe_rec
+Compiler helper TorusFiveJointPrefix Torus.PairCode.sequence._unsafe_rec
+Compiler helper TorusFiveGlobalStream Torus.PairCode.carryBits._unsafe_rec
+Compiler helper TorusFiveSinglePath Torus.Pencil.OneClass._unsafe_rec
+Compiler helper TorusFiveRankPowers Torus.Distribution.Rank.packs._unsafe_rec
+Compiler helper TorusFiveChainGridSearch Torus.Chain.sweep._unsafe_rec
+Compiler helper TorusFiveChainGridSearch Torus.Chain.start._unsafe_rec
+Compiler helper TorusFiveChainGridSearch Torus.Chain.fail._unsafe_rec
+Modules 5466, safe constants 66757, theorem declarations 47318, helpers 115
+All 66757 safe project declarations visited, 144280 including dependencies
+2026-12-24T01:24:49+00:00 Export exit 0
+proof.ndjson 1584583668 bytes, SHA256 612430169de967a990aacf2235dfc512a3171a0836c6849e052ab7a987e609a5
+2026-12-24T01:24:50+00:00 NanoDa started
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 144280 declarations with no errors
+2026-12-24T02:18:55+00:00 NanoDa exit 0
+2026-12-24T02:18:55+00:00 Independent check passed

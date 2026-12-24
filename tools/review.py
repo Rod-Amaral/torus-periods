@@ -172,7 +172,7 @@ def clean_reports(graph):
     print(f"Build, replay and audit records cover {len(graph)} modules and {constants} declarations")
 
 
-def reports():
+def reports(graph):
     """Check that the saved text agrees with the review index and selected names."""
     source = Path("TorusReview.lean").read_text("utf8")
     selected = re.findall(r"^#check (\S+)$", source, re.M)
@@ -218,8 +218,34 @@ def reports():
                 r"^(?:theorem|lemma|def|structure|abbrev) " + re.escape(decl) + r"(?![\w.])", content[n-1])):
             fail(f"Inspect link to {decl} at {path} line {number}")
     rows = re.findall(r"^\| \[`(\w+)`\]", text, re.M)
-    if rows != [name.rsplit(".", 1)[-1] for name in selected]:
+    if sorted(rows) != sorted(name.rsplit(".", 1)[-1] for name in selected):
         fail("Theorem index is out of sync with TorusReview.lean")
+    routes = re.findall(r"^\| [^|\n]+ \| \[`\w+`\]\(\.\./([^)]*\.lean)#L\d+\) \| `(\w+)` \| (\d+) \|$", text, re.M)
+    if len(routes) != 15:
+        fail("Missing topic in the reading guide")
+    for path, module, count in routes:
+        if module != Path(path).stem or module not in graph or int(count) != len(dependencies(graph, module)):
+            fail(f"Build scope mismatch in the reading guide for {module}")
+    roadmap = Path("docs/divisibility.md").read_text("utf8")
+    topics = set(re.findall(r"\]\(\.\./(Torus\w*)\.lean\)", roadmap))
+    if topics != dependencies(graph, "TorusFloor") or len(topics) != 17:
+        fail("The divisibility guide no longer covers the TorusFloor imports")
+    if text.count("**Conditional on the smaller graph.**") != 7:
+        fail("Inspect the scope of the width-729 implications")
+    aliases = Path("tools/NamedResults.lean").read_text("utf8")
+    keys = re.findall(r"^alias (\w+) := Torus\.[\w.]+$", aliases, re.M)
+    named = Path("checks/names.txt").read_text("utf8")
+    targets = ["Torus.Readers." + k for k in keys]
+    if (len(set(keys)) != 22 or len(keys) != 22
+            or targets != re.findall(r"^#check (\S+)$", aliases, re.M)
+            or targets != re.findall(r"^#print axioms (\S+)$", aliases, re.M)
+            or targets != re.findall(r"^(Torus\.Readers\.\w+)\s", named, re.M)
+            or targets != [k for k, _ in re.findall(pattern, named)]):
+        fail("Inspect names and axiom lists in the reviewer aliases")
+    for name, axioms in re.findall(pattern, named):
+        if not {a.strip() for a in axioms.split(",")} <= standard:
+            fail(f"Inspect recorded axioms for {name}")
+    print("22 reader-facing aliases and 15 module counts matched the review materials")
     if len(selected) != 29:
         fail("Expected 29 selected statements")
     print(f"{len(selected)} statements and axiom lists matched the index")
@@ -313,8 +339,20 @@ def main():
     args = parser.parse_args()
     by_name, graph, order = inventory()
     links()
-    reports()
+    reports(graph)
     clean_reports(graph)
+    from second_host import validate_build, validate_check
+    fresh = Path("checks/uninterrupted.txt")
+    validate_build(graph, fresh)
+    check_log = Path("checks/nanoda.txt")
+    audit = Path("checks/audit.txt")
+    validate_check(check_log, audit)
+    recorded = check_log.read_text("utf8").splitlines()
+    for path in (fresh, audit, Path("tools/export_project.lean"), Path("tools/second_host.py")):
+        name = "status.txt" if path == fresh else path.name
+        if name + " " + checksum(path) not in recorded:
+            fail("Independent record does not match " + str(path))
+    print("Uninterrupted build and NanoDa transcripts matched the source manifest and audit")
     if args.build:
         build(args.build, by_name, graph, order)
     else:

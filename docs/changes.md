@@ -15,7 +15,7 @@ $$
 
 Put $J_m(n)=0$ otherwise. [The period equivalence](../proofs/Orbit/TorusFiveArborOrbitRaySignalReturns.lean) says that a positive shift preserves $J_m$ at every positive height exactly when it preserves $f$. An arbitrary yes-or-no question can lose a period. For example, recording only whether the maximum equals its largest possible value can discard changes below that maximum. The proof explains why this particular question works.
 
-Take any period $U$ whose prime divisors all divide $m$. Let $R$ be the product of the distinct primes dividing $m$. The [finite formula](../proofs/Orbit/TorusFiveArborOrbitRaySignalFront.lean) is
+Take any period $U$ whose prime divisors all divide $m$. Let $R$ be the product of the distinct primes dividing $m$. The [finite test](../proofs/Orbit/TorusFiveArborOrbitRaySignalFront.lean) is
 
 $$
 L(m) = R\cdot\operatorname{lcm}\{d : d\mid U/R,\ J_m(d)=1\}.
@@ -41,9 +41,11 @@ The [sixteen numerical cases](examples.md) give fourteen exact values and two pa
 
 For certain products $2qp$, the period is one of two explicit numbers $C,2C$. The [mixed-width guide](notes/orbit-ray-review.md) states the prime and size conditions and describes two complementary sufficient tests. In a particular inequality for the smaller value, no fixed nonnegative integer correction coefficient is necessary in every case. The [Lean theorem](../proofs/Orbit/TorusFiveArborOrbitRayEmberUnbounded.lean) gives arbitrarily large counterexamples for each fixed coefficient. A [logarithmic coefficient](../proofs/Orbit/TorusFiveArborOrbitRayEmberLimit.lean) gives a sufficient bound in the stated range.
 
-**Scope of this result.** The [proposed superlogarithmic extension](notes/orbit-ray-forest.md) includes an informal argument whose full application to periods remains outside Lean. The [status of the external inputs](notes/orbit-ray-review.md#scope-of-informal-arguments-and-references) is separate from the unconditional formal results. A gap between the sufficient tests remains.
+The sufficient tests leave a gap. The [scope notes](notes/orbit-ray-review.md#scope-of-informal-arguments-and-references) separate additional research from these verified implications.
 
 ## What width 729 still requires
+
+**All restrictions on a graph at the smaller height are conditional.** Such a graph may not exist. See the [theorem index](theorems.md#conditional-results-at-width-729) for the separate assumptions.
 
 At prime powers the first height with all $2m$ points equals the least period. The [two candidates](../proofs/Geometry/TorusFiveArborNineTimes.lean) at width 729 are **4,782,969** and **14,348,907**. The smaller value would require a feasible graph of the kind described in the [last-digit test](notes/ternary-extension.md). A graph here records the output $3z(x)$ for each input $x$ from 0 to 728. A trit is a base-three digit. We read the digits of $z(x)$ from the units place upwards. A group of $3^j$ inputs is a residue class modulo $3^{6-j}$.
 

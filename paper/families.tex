@@ -1,0 +1,417 @@
+\def\paperTitle{Least periods on discrete tori}
+\def\seriesTitle{I\quad Divisibility and exact families}
+\input{review-style.tex}
+\begin{document}
+\pdfbookmark[1]{Results}{front}
+\mast{Least periods for the no-three-in-line\\problem on discrete tori}
+How far must the height of a grid increase before the maximum number of marks with no three on a wraparound line repeats at \emph{every} height? Write $L(m)$ for this least shift at width $m>1$. The first useful constraint comes from counting directions through a single mark.
+
+\callout{\textbf{Theorem A.} Every positive period $M$ satisfies
+\[
+  m^2\!\!\prod_{\substack{p\ \mathrm{odd\ prime}\\p^2\mid m}}\!\!p\ \mid\ 2M .
+\]
+In particular $m^2\mid 2M$. Each repeated odd prime strengthens the lower divisor once. At width $225$ the divisor rises from $50\,625$ to $759\,375$.}
+\topic{Exact families}
+\textbf{Theorem B.} The following values are least periods. Each period is a positive multiple of the value given, and conversely. Here $a\ge1$ and $p$ is prime.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Width & Least period & Range\\ \midrule
+$2^a$ & $2^{2a-1}$ & all $a$\\
+$p^2$ & $p^5$ & $p$ odd\\
+$p^3$ & $p^7$ & $p=3$ or $p\ge7$\\
+$5^3$ & $5^8=390\,625$ & exceptional odd cube\\
+$2p$ & $2^{\lceil\log_2(p+1)\rceil}p^2$ & $p\ge17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining binary cases include $L(4)=8$, $L(6)=108$ and $L(26)=1\,352$. Sections 13--16 give the full rule and identify the finite checks. Section 17 states and derives the arithmetic rule for $qp\ge 6\,400\,000\,000$ from three precisely stated range results. Here $q\le p$ are primes.
+
+\topic{Scope and attribution}
+Skotnica proved periodicity and the prime-power first-attainment result [3]. Misiak et al.\ already imply the odd-prime answer [2]. The construction and the earlier finite test are due to Henriksson [4]. The finite test requires packing searches. We do not have a simple arithmetic rule at arbitrary widths.
+
+The separate width-125 appendix completes the exceptional cube proof. Paper II treats widths 81 and 243. Some two-prime results use formal lemmas and companion notes identified at the point of use. No priority claim is made.
+\source{Start with tools/NamedResults.lean. Each descriptive name there is an alias for an existing theorem. See Section 18 for the reading order.}
+
+\fontsize{12}{16.1}\selectfont
+\sheetstart{1}{The model and the role of divisibility}
+Put $T(m,n)=\Z/m\Z\times\Z/n\Z$. A line is a translate of a cyclic subgroup, for the purpose of testing triples. Any primitive integer direction gives such a coset. Conversely, divide an integer lift of a nonzero direction by its coordinate gcd. The resulting primitive line contains the original coset. A trivial coset causes no exception. This gives the usual wraparound convention [1,2].
+
+Write $\tau(m,n)$ for the maximum size of a \emph{set} with no three distinct members on a line. We call such a set a cap. There are at most two points above each first coordinate, so $\tau(m,n)\le 2m$. Call equality \emph{full}. A period is a positive integer $M$ satisfying
+\[
+ \tau(m,n+M)=\tau(m,n)\quad(n\ge 1).
+\]
+A least period divides every period. Indeed, subtracting a smaller period from a larger one gives another period if the difference is positive. Use division with remainder. Existence for $m>1$ will follow in Section 3.
+
+\topic{A convenient convention for projections}
+A list is admissible if no three distinct indices are collinear. At length at least three, a repeated entry would already violate this condition. Thus the maximum list length $\tau^*(r,s)$ is $\max(2,\tau(r,s))$, differing from $\tau$ only at $(1,1)$. In particular $\tau^*(r,1)=\tau^*(1,s)=2$. The star will be used only for auxiliary factors. At width one the true set maximum jumps from one to two, so no positive period works.
+
+In a product of two finite groups of coprime orders a triple is collinear exactly when its two projections are collinear. One implication uses projection. For the other, the product of two cyclic subgroups of coprime orders is cyclic. Thus a prime dividing the height alone can be removed in full. Its cyclic factor imposes no restriction, and the list convention permits coincident projections.
+
+\topic{Every period gives a gcd reduction}
+Write $f(n)=\tau(m,n)$ with $m>1$. If $n\mid u$, lift a cap by choosing representatives at height $u$. A line would project to a line, so $f(n)\le f(u)$. For any period $M$ put $g=\gcd(n,M)$. There is a positive multiple $u$ of $n$ congruent to $g$ modulo $M$, by the Chinese remainder theorem. Hence
+\[
+ f(g)\le f(n)\le f(u)=f(g).
+\]
+Conversely, $f(n)=f(\gcd(n,M))$ for every $n$ makes $M$ a period. This observation will let us deduce lower bounds from a single height.
+\source{TorusBase, TorusSets, TorusExact and TorusLeast. The definitions to check first are Line, HasSet, tau\_isGreatest and SetPeriod.}
+
+\sheetstart{2}{A digit construction with labels}
+Take $p$ prime, $a\ge1$, $b\ge0$, $p\nmid rs$. Put $t=\tau^*(r,s)$ and $D=\lceil\log_p t\rceil$. Use $\ell=2$ for $p=2$ and $\ell=3$ otherwise, and write $c=\ell a-2$.
+\callout{\textbf{Product lemma [4].} We have $\tau(rp^a,sp^b)\le p^a t$, with equality whenever $b\ge D+c$.}
+Indeed, use the product $T(p^a,p^b)\times T(r,s)$. In a fixed local first coordinate the complementary entries must be an admissible list. This gives the bound. Fix a maximum list $(Q_z)_{0\le z<t}$, and for $x=\sum_{i=0}^{a-1} d_i p^i$ use
+\[
+ g(d)=(d^2\bmod p)+pd,\quad F(x)=\sum_i g(d_i)p^{\ell i},\qquad
+ \big((x,z+p^D F(x)),Q_z\big).
+\]
+Use least residues. The coordinate $x$ and the low $D$ digits distinguish all indices. Three different labels cannot give a line in the complementary factor.
+
+\topic{A test for the remaining triples}
+Collinear residues admit integer lifts on a common line, by lifting the starting point and the generator. Thus the determinant of their lifted differences is zero. If all differences are divisible by $(p^j,p^h)$ coordinatewise, divide by these factors. For $j<a$, $h<b$ the resulting determinant must vanish modulo $p^{\min(a-j,b-h)}$.
+
+When just two labels agree, take that pair first. Its horizontal difference has order $k<a$ and its vertical difference has order at least $D+\ell k$. The outside vertical difference has order $h<D$. After dividing vertically by $p^h$ the determinant has order $k$, impossible since $b-h\ge a$.
+
+For a common label let $j$ be the first low digit at which the three inputs disagree. If all three digits differ, division by $(p^j,p^{D+3j})$ gives a parabola modulo $p$, with nonzero Vandermonde determinant. Otherwise the closer pair has horizontal order $k>j$. The outside vertical order is $h=D+\ell j+e$, where $e\le1$ and $e=0$ at two. Indeed $g$ separates digits modulo $p^2$. The closer vertical order is at least $D+\ell k$. After division by $(p^j,p^h)$ the determinant terms have orders $k-j$ and at least $\ell(k-j)-e>k-j$. But $b-h\ge a-j$ since $j\le a-2$. This gives the last contradiction.
+\source{TorusDigits, TorusCRT and TorusProduct. The construction follows Henriksson, Lemma 3. At two we use $g(d)=3d$.}
+
+\sheetstart{3}{Testing one prime at a time}
+For each $p^a\parallel m$ put $r=m/p^a$ and set
+\[
+ B_p(m)=\lceil\log_p(2r)\rceil+\ell a-2,\qquad
+ P(m)=\prod_{p^a\parallel m}p^{B_p(m)},\qquad P(1)=1.
+\]
+At height $sp^j$ with $p\nmid s$ and $j\ge B_p(m)$, Section 2 gives the value $p^a\tau^*(r,s)$. We can truncate to $B_p(m)$, then do this for the other primes. Removing unrelated primes gives $f(n)=f(\gcd(n,P(m)))$. Hence $P(m)$ is a period. Also $f(P(m))=2m$ by stripping the prime powers from both sides in turn. The remaining thresholds can only decrease.
+
+\callout{\textbf{Prime-by-prime criterion.} With $b\ge0$, one has
+\[
+ \vp(L(m))\le b\quad\Longleftrightarrow\quad
+ \tau(m,sp^b)=p^a\tau^*(r,s)\quad\text{for all }s\mid P(r).
+\]}
+For necessity take any period $M$ with $\vp(M)\le b$. At height $sp^j$ with $j\ge B_p(m)$ the upper bound is attained. Its gcd with $M$ divides $sp^b$. Section 1 and monotonicity give the same equality at the latter height.
+
+Conversely, if the equalities hold, replace any $s$ prime to $p$ by $\gcd(s,P(r))$. This does not change $\tau^*(r,s)$. Monotonicity and the upper bound therefore give equality at every level $j\ge b$ for all such $s$. We can truncate the exponent of $p$ to $b$, then reduce by the period $L=L(m)$. The resulting height divides both the original height $n$ and
+$M=Lp^b/p^{\vp(L)}$. Monotonicity gives $f(n)=f(\gcd(n,M))$, so $L\mid M$.
+
+\topic{The prime-power case}
+For $m=p^a$, write $L=p^e$, possible since $L\mid P(m)$. The only complementary height is one. Thus $\tau(p^a,p^b)=2p^a$ exactly when $b\ge e$. After removing unrelated primes the first full height is $L$, as also follows from [3]. In general the test above still calls for evaluating cap maxima. The determinant expansion in the formal development is exhaustive. Even the unsimplified count for six points on a six by six grid has $2^{480}$ terms.
+\source{TorusLeast, TorusFormula, TorusClosed and TorusAll. Henriksson [4, Theorem 4 and Corollary 6] already gives a period and a finite table test.}
+
+\sheetstart{4}{Why the square of the width divides twice the period}
+Let $M$ be any period. Take $d=p^a\parallel m$ and $b=\vp(M)$. Section 3 at complementary height one, then removal of the cyclic factor of order $m/d$, give a full cap of size $2d$ on $T(d,p^b)$. Counting second coordinates yields $b\ge a$. Write $b=a+h$.
+
+\topic{Matching a prescribed coordinate}
+Fix a cap point $A$. For every $t\bmod d$ each fiber of $x-t(y-y_A)$ is a line in direction $(t,1)$, hence contains exactly two points. Summing over $t$ at a target $x$ gives
+\[
+ 2d=\sum_B g_B\,\mathbf{1}_{g_B\mid x_B-x},\qquad
+ g_B=\gcd(y_B-y_A,d).
+\]
+If $x\equiv x_A\bmod p^j$, $j<a$, changing the target from $x_A$ to $x$ preserves terms with $g_B\le p^j$. The old term from $A$ forces some positive term with $g_B\ge p^{j+1}$ at the new target. Thus a point matches $(x,y_A)$ modulo $p^{j+1}$. Recenter at that point and repeat. We reach the exact $x$ while preserving the original $y_A$ modulo $p^{j+1}$.
+
+\topic{Counting the directions through one point}
+For each $0\le j<a$ we can therefore choose $p^{a-j}-p^{a-j-1}$ partners whose differences $(X,Y)$ satisfy $\vp(X)=j$, $\vp(Y)>j$. Count the following parameters, each of which can serve at most one partner.
+\[
+ (t,p^i)\quad(1\le i\le h,\ p\nmid t),\qquad
+ (1,p^h t)\quad(p\mid t),\qquad t\bmod d .
+\]
+If $p^{j+h+1}\mid Y$, solve $tX\equiv Y/p^h\bmod d$. All $p^j$ solutions are nonunits. Take $X$ steps. Otherwise put $i=\vp(Y)-j\in[1,h]$ and solve $t(Y/p^i)\equiv X\bmod d$. All $p^j$ solutions are units. Take $Y/p^i$ steps. Counting the disjoint layers gives
+\[
+ a(d-d/p)\le h(d-d/p)+d/p.
+\]
+Thus $h\ge a$ for odd $p$ and $h\ge a-1$ at two. This proves $m^2\mid 2M$ and, with $P(2^a)$, the binary formula. The attainment height at two appears in Skotnica's slides [3].
+\source{TorusFloor and TorusAll. Look for period\_square and binary\_least.}
+
+\sheetstart{5}{A graph inside every full configuration}
+We now prove the extra odd-prime factor in Theorem A. Suppose that $a\ge2$ and $\vp(M)\le2a$. Section 4 and monotonicity would give a full cap on $T(p^a,p^{2a})$. We will derive a contradiction for every odd $p$.
+
+\topic{A simultaneous choice of representatives}
+For any full cap on $T(p^a,p^b)$, $b\ge a$, arrange the inputs in a tree of prefixes, reading digits from the units place. Choose one cap point at the root. At a node of depth $j$ its representative has the prescribed $j$ digits. For each of its $p$ children apply Section 4 to a target with that child's digits. The child's representative agrees vertically with the parent's through $j+1$ low digits. Consequently the leaves below a depth-$j$ node have a common vertical residue modulo $p^{j+1}$ for $j<a$.
+
+Subtract the common first digit vertically. The resulting graph consists of one point $(x,pz_x)$ per input and satisfies
+\[
+  x\equiv y\pmod{p^j}\ \Longrightarrow\
+  z_x\equiv z_y\pmod{p^j}\qquad (0\le j\le a).
+\]
+Call this compatibility. We need only the necessary direction here and in the appendix. For constructions, either of two translates with vertical shifts $0,1$ has the same cap property as the graph. Their union is a cap whenever the graph is. Indeed in a mixed triple the same-shift pair of horizontal order $j$ has vertical order at least $j+1$, while the outside vertical difference is a unit. The determinant of lifted differences has order $j$.
+
+\topic{The obstruction on a prime square}
+Take $a=2,b=4$ and a fixed graph point $A$. Its group fixes $z\bmod p$, its column fixes $x\bmod p$, and its cell fixes the column and $z\bmod p^2$. By compatibility the three sets are nested, of sizes $g,p,n$ respectively. Each group is a union of columns, so $p\mid g$.
+
+Count other points with the same value as $A$ in the two families
+\[
+ U_t=x-tz\pmod{p^2}\quad(p\nmid t),\qquad
+ V_t=z-ptx\pmod{p^3}\quad(\text{all }t),\qquad t\bmod p^2.
+\]
+Equality puts points on a common line of direction $(t,p)$ or $(1,p^2t)$ respectively. Each parameter thus has at most one partner through $A$.
+\source{TorusTreeSelect gives the simultaneous choice. TorusPencilReduction specializes the graph at $b=2a+1$, used in the width-125 appendix.}
+\sheetstart{6}{The parity contradiction on a square}
+Write $X$ and $Z$ for differences in $x$ and $z$. In the first family every point outside the group has $Z$ and $X$ units, giving one unit parameter. Each point in the column outside the cell has both differences of order one, giving $p$ unit parameters. In the second family a point of the group outside the column solves $tX\equiv Z/p\bmod p^2$ uniquely. Each other member of the cell gives $p$ solutions. Hence
+\[
+ p^2-g+p(p-n)\le p^2-p,\qquad
+ g-p+p(n-1)\le p^2.
+\]
+It follows that
+\[
+ p^2+p\le g+pn\le p^2+2p.
+\]
+Only the endpoints are possible. At the lower one every unit parameter of the first family is occupied. If every point were at that endpoint, the classes of $U_1$ would pair off $p^2$ points. Since $p$ is odd, at least one point attains the upper endpoint. Call such a point saturated. All its $V_t$ have partners.
+
+\topic{Propagation across columns}
+Project one digit less precisely, fixing $z-ptx\bmod p^2$. The class of $A$ includes its cell and no other point of its column. An outsider in the class is a partner for exactly one $V_s$ with $s\equiv t\bmod p$, as $X$ is a unit. An internal partner for one such $s$ works for all $p$ choices and excludes outsiders. Thus the class has at most $n+p$ members.
+
+If $A$ is saturated and the class contains an outsider, all $p$ partners must be outsiders. Its size is exactly $n_A+p$. Join $A$ to any member $D$ of its group in a different column by the unique $V_s$. The common projected class gives $n_A+p\le n_D+p$. The group size is the same at both ends, so $n_D=n_A$ and $D$ is saturated as well.
+
+\topic{An odd column cannot be paired}
+At a saturated point $g\le p^2$ gives $n\ge2$, and $n\le p$ gives $g\ge2p$. Join two members of its cell by a $V_s$. The projected class is the cell alone. All its points are saturated, since $g,n$ are constant there. This $V_s$ therefore pairs the whole cell. Every saturated cell has even size. A second column in the group exists and consists entirely of saturated cells, contradicting its size $p$. This proves the square obstruction, and $P(p^2)=p^5$ gives the odd square formula.
+\source{TorusSqLines and TorusSquares. The equivalent statement for arbitrary positive shifts is odd\_square\_iff.}
+
+\sheetstart{7}{The capacity of a direction class}
+Suppose a compatible graph exists for $b=2a$, $a\ge2$, at odd $p$. Set $H=p^{a-1}$. Through one point give each partner weight $p^j$, where $j=\vp(X)<a$. Each order contributes $(p-1)H$. Assign a partner to $(d,r)$ by
+\[
+ Z\equiv p^d rX\pmod{p^{j+1+d}},\quad
+ 0\le d<a,\qquad r\in\F_p^\times\ \text{or}\ (d,r)=(a-1,0).
+\]
+Compatibility gives a unique assignment by taking $d=\min(\vp(Z)-j,a-1)$, with $\vp(0)=\infty$. A partner in this class uses $p^j$ parameters $t\bmod p^a$ in
+\[
+ Z\equiv p^d tX\pmod{p^{a+d}},\qquad t\equiv r\pmod p.
+\]
+For a unit $t$ all such partners lie on direction $(t^{-1},p^{d+1})$ through the anchor, with step $Z/p^d$. At $d=a-1$ direction $(1,p^at)$ works for all $t$. Thus each class holds at most $H$. There are $a(p-1)+1$ classes with total spare capacity $H$. In particular the $p-1$ classes $(0,r)$ together carry at least $(p-2)H$. If equality holds every other class is full.
+
+\topic{The active vertices}
+In the prefix tree the next input digit $i$ fixes the next digit $f(i)$ of $z$. Call a vertex active if $f$ varies. For a point in child $i$ each sibling $k$ with a different output uses a full class $(0,r)$, where $r=(f(k)-f(i))/(k-i)$. Indeed $p^{a-j-1}$ partners have weight $p^j$ at depth $j$. These slopes cannot repeat anywhere along one path. Every path uses $p-2$ or $p-1$ of them.
+
+Take an active vertex with no active descendants. The set $S$ of nonzero slopes unused above it is the same for all children. Each fiber has size $p-|S|$ or $p-|S|+1$. The smaller size occurs, since a common larger size would be a proper divisor of $p$ greater than one. At each $x$ of a smaller fiber $G$ all slopes in $S$ occur. Their product has constant nonzero numerator. Hence $\prod_{y\notin G}(x-y)$ is constant nonzero on $G$ and zero elsewhere. If $|G|\ge2$ this polynomial has degree below $p-1$, so its sum over the field vanishes, a contradiction. Thus $|S|=p-1$.
+\source{TorusTreeWeight, TorusTreeRays, TorusTreeBudget, TorusTreeField and TorusTreeUnit.}
+
+\sheetstart{8}{The first digit must vary}
+Every path has activity, since $p-2>0$. No terminal active vertex has an active ancestor, by Section 7. Hence exactly one vertex on each path is active. At such a vertex the $p$ pairs $(i,f(i))$ form an arc. Nonzero slopes cannot repeat through a point, and fibers have size one or two. In each finite direction at most $p-1$ points are paired, by parity. All $p(p-1)$ ordered pairs together force equality in each of the $p$ directions. Horizontally this gives one singleton and $(p-1)/2$ doubles.
+
+\topic{Suppose a deepest active vertex has a parent}
+Let its parent have depth $h$. Every child of that parent must be active. Within the parent split into $p^2$ blocks by the next two digits $(i,j)$. Output digit $h$ is constant and digit $h+1$ is $f_i(j)$. Project to the $p$ values of $f_i(j)-i$. For a chosen block let $l$ count blocks on its projected line and $k=1$ or $2$ count those with its $i$ on that line.
+
+Measure the charge of class $(1,1)$ in units of $p^{a-2}$. Contributions from outside the parent are a common integer $e$. Indeed for a split at depth $u<h$ the test uses only $u+1$ input and $u+2$ output digits, fixed on our side. Each outside block of depth $u+2$ contributes zero or one unit. Other children of the parent contribute $l-k$. Inside the same child, a split at $u$ contributes zero or $p$ units per partner branch. Inactivity one level below fixes the next output digit, and at the final split the branch is a single point. For $k=2$ only $p-2$ nonzero slopes were used, forcing this class full. Thus
+\[
+ l+e\le p+k,\qquad k=2\ \Longrightarrow\ l+e\in\{2,p+2\}.
+\]
+Average line size $p$ and the presence of a singleton imply $e\le1$. For $e=0$ a line of size $p+2$ could contain only doubles, impossible by parity. The $p(p-1)/2\ge p$ doubles then need a line each, leaving none for singletons. For $e=1$ every double lies on a line of size $p+1$ made of doubles, forcing $p+1\mid p(p-1)$, impossible.
+
+Only the root is active. In one child $\vp(Z)>\vp(X)$ for each pair. Translate, divide $x$ by $p$ and the original ordinate $pz$ by $p^2$. This gives a compatible graph at $(a-1,2a-2)$ since lines lift under the reverse map. Descent to Section 6 proves Theorem A.
+\source{TorusTreePlane, TorusTreeParent, TorusTreeDescent and TorusOddPowers.}
+
+\sheetstart{9}{Two conics for prime cubes}
+For an odd prime the lower and upper bounds at $p^3$ leave only $p^7$ and $p^8$. We first construct the smaller height when $p\ge7$. The goal is to encode two base-$p$ digits in four digits and then append the last input digit.
+
+\topic{A choice of ordinate at each input}
+Choose a nonsquare $d$ in $\F_p$. Let $A(x)=1$ when $x^2-d$ is square and $A(x)=0$ otherwise. Use $e=1$ on the first class and $e=d$ on the second. In the corresponding class take points satisfying
+\[
+ Q(x,y)=y^2-ex^2=-ed.
+\]
+There are exactly two opposite nonzero ordinates for each input in its class. No other input occurs on that conic. For each nonempty conic choose a point $O$. Retain $O$ and exactly the other points $P$ for which $Q(P-O)$ is nonsquare.
+
+\topic{Why the choices fit together}
+For three distinct points $P,R,S$ on the same conic put $U=R-P$, $V=S-P$. Then
+\[
+ Q(U)Q(V)Q(V-U)=d\,(2e\det(U,V))^2.
+\]
+Indeed, for the bilinear form $B((x,y),(a,b))=yb-exa$ we have $2B(P,U)=-Q(U)$ and the analogous identity for $V$. Put $u=Q(U)$, $v=Q(V)$ and $w=B(U,V)$. The Gram determinant of $P,U,V$ is zero, giving
+\[
+ 4Q(P)(uv-w^2)=uv(u+v-2w).
+\]
+Use $uv-w^2=-e\det(U,V)^2$ to obtain the identity. No nontrivial chord has zero norm, since $Q(U)=B(P,U)=0$ would imply $\det(P,U)=0$ and then $U=0$. Thus the points are noncollinear and the product is nonsquare.
+
+A vertical chord has square norm. Applying the identity to the vertical pair and $O$ selects exactly one of the pair, also true when $O$ is a member. By the same identity any two retained points have nonsquare chord norm. In particular every slope in
+\[
+ M_e=\{r\in\F_p:r^2-e\text{ is a square, including zero}\}
+\]
+is missing among secants of the retained points of the class. We next arrange three missing slopes in each class.
+\source{TorusPrimeCubes and its conic and digit imports. The construction is over the prime field and uses no search for a suitable cap.}
+
+\sheetstart{10}{Aligning the two classes}
+The change $y\mapsto(y-vx)/k$, $k\ne0$, sends a slope $r$ to $(r-v)/k$. On class $A=0$, take distinct $v,b,h$ in $M_d$. Such a triple exists since $(u+d/u)/2$, $u\ne0$, has at most two preimages and its square minus $d$ equals $((u-d/u)/2)^2$. Take
+\[
+ k=b-h,\qquad c=(b-v)/k.
+\]
+This gives missing slopes $0,c,c-1$. We have $c\ne0,1$. If $c=2$, exchange $b,h$ to replace $c$ by $1-c=-1$. Thus $c\notin\{0,1,2\}$.
+
+On class $A=1$ put $t=c-1$, $\lambda=(t-1)/t\ne0,1$. Solve $X^2-1=\lambda(Y^2-1)\ne0$ by taking $u=-1$ unless $\lambda=-1$, in which case take $u=2$. Set
+\[
+ w=\frac{2(\lambda u-1)}{1-\lambda u^2},\qquad X=1+w,\qquad Y=1+uw.
+\]
+The denominator is $1-\lambda$ or $5$. In the first case $w$ and $w+2$ are nonzero since $\lambda\ne-1,0$. In the second $w=-6/5$ and $w+2=4/5$. Substitution gives the equation. Choose $v=1$, $k=2/((X^2-1)t)$. Then $1,1+kt,1+k(t-1)$ belong to $M_1$. For the last two, subtracting one from their squares gives $(ktX)^2$ and $(k(t-1)Y)^2$.
+
+Write $B(x)$ for the changed ordinate. Within a class the points form an arc with distinct ordinates. For $x\ne y$ in one class and every $z$ we have
+\[
+  \frac{B(y)-B(x)}{y-x}\ne c-A(x)-A(z)\ne0.
+\]
+\topic{Encoding a pair}
+Use $[i]$ for the least representative, $\sigma_i=1$ if $[i]\le[-i]$ and $-1$ otherwise, $\delta_i=-2i$ for $i\ne0$ and $\delta_0=1$. Define
+\begin{gather*}
+ G_i(x)=\begin{cases} A(x)&\sigma_i=1,\\ c-A(x)&\sigma_i=-1,\end{cases}
+ \quad J_i(x)=\sigma_i B(x)/\delta_i ,\\
+ E([i]+p[x])=[i^2]+p^2[G_i(x)]+p^3[J_i(x)].
+\end{gather*}
+For distinct inputs of difference order $j$ the output difference has order in $[j,j+2]$. Opposite nonzero columns have disjoint $G$ values, within a column equal $G$ values force different $J$ values, and all other column pairs have different squares.
+\source{TorusPrimeCubes uses the two classes separately. No global condition on secants between classes is required.}
+
+\sheetstart{11}{Assembling the three digits}
+For the table $E$, three distinct inputs admit no collinear integer lifts modulo $(p^2,p^4)$. With three first digits $i$ this follows modulo $p$ from the parabola. In one column divide horizontally by $p$ and vertically by $p^2$. Collinearity modulo $p$ forces all three $G$ values equal, since two agree. Divide vertically by one more $p$ to contradict the arc property of $J$ in that class.
+
+For two columns write the inputs $(i,x),(i,y),(j,z)$ with $i\ne j$. In the determinant based at the first, the terms of order one force $j^2=i^2$, hence $j=-i$. Order two forces $G_i(x)=G_i(y)$. At order three we get
+\[
+ (y-x)(G_j(z)-G_i(x))=(J_i(y)-J_i(x))(j-i).
+\]
+Since $j-i=\delta_i$, cancellation of $\sigma_i$ contradicts the missing slope in Section 10.
+
+\topic{The ternary table and the final digit}
+For $p=3$ take, in order from zero through eight,
+\[
+ E=(0,36,18,75,9,57,21,24,3).
+\]
+Here is a reproducible finite test. For each $u<v$ check $0\le\vp(E(v)-E(u))-\vp(v-u)\le2$. For each $u<v<w$, put $X_s=s-u$, $Y_s=E(s)-E(u)$ and $d=\gcd(81,Y_v,Y_w)$. Check $X_vY_w-X_wY_v\not\equiv0\bmod 9d$ and $9d\mid81X_s$ for $s=v,w$. All 36 pairs and 84 triples pass. Changing the lifts changes the determinant by a multiple of $9d$. Paper II includes the loop.
+
+For either table set $x=u+p^2k$, $0\le u<p^2$, $0\le k<p$, and
+\[
+ z_x=E(u)+p^5(k^2\bmod p).
+\]
+This is compatible. For three different $u$ the lift property rules out a line after dividing vertically by $p$ in $(x,pz_x)$. If two $u$ agree, their horizontal order is two and their $z$ difference has order at least five. The outside orders are $j\le1$ and at most $j+2$. Thus the two determinant terms have orders at most $j+4$ and at least $j+5$. When all $u$ agree divide differences in $(x,z)$ by $(p^2,p^5)$ to get a parabola. Section 5 now gives a full cap at height $p^7$.
+
+At five the separate appendix excludes every compatible graph at height $5^7$. Sections 3 and 5 then give $L(125)=5^8$. This completes the cubes.
+\source{TorusShortCubes, TorusPrimeCubes, TorusFiveExact and TorusFivePrimeCubes.}
+\sheetstart{12}{How much of an oval can an arc share?}
+In the plane over $\F_p$ for odd $p$, an arc is a set with no collinear triple. The $p+1$ directions through a point give at most $p+2$ points. Equality would pair an odd number of points in each fixed direction. The bound $p+1$ is attained on $x^2-dy^2=1$ for nonsquare $d$. Substituting lines through $(1,0)$ gives a second intersection for each nontangent direction and no line has three points. Call a maximum arc an oval.
+
+\callout{\textbf{Intersection lemma.} Let $A$ be an oval and $B$ an arc with at least three points, $|B|=p+2-d$. If $B$ has a point outside $A$, then $|A\cap B|\le 2d+2$. In particular two distinct ovals share at most four points.}
+We give the tangent and interpolation argument used for the formal proof. The literature comparison gives related results on arcs. The bound is used without a priority claim.
+
+\topic{A normalized tangent product}
+For an arc $S$ of size $p+2-d$ there are $d$ tangents at each $x\in S$. Scale the product of their linear equations to obtain, for $y\ne x$ in $S$,
+\[
+ F_x(y)=\left(\prod_{z\in S\setminus\{x,y\}}\det(z-x,y-x)\right)^{-1}
+       =(-1)^{d+1} F_y(x).
+\]
+To see the normalization, write $y-x=(a,b)$. Use $b-ma$ for finite slopes $m$ and $-a$ for the vertical. Multiplying over all directions except the direction of $y-x$ gives $c_{xy}=a$ if $a\ne0$, since the nonzero field elements have product $-1$. Otherwise it gives $c_{xy}=b^p=b$. The equation for the secant to $z$ times $c_{xz}$ is the determinant in the product. Divide the tangent product by $\prod_{z\ne x}c_{xz}$ to get the first equality. Swapping the two points gives the sign. This is the tangent identity of Segre in these coordinates.
+
+\topic{Putting the oval in coordinates}
+Use $S=A$, so $d=1$ and the forms are symmetric. Choose $O\in A\setminus B$, possible by cardinality. Put $W=F_O$ and let $X$ be a secant equation through $O$. Then $W,X,1$ span the affine forms. Write $F_x=a_x W+b_x X+W(x)$ by symmetry at $O$.
+\source{TorusOverlap and the preceding tangent and oval lemmas. The point $O$ will be sent to infinity in the coordinates on the next page.}
+
+\sheetstart{13}{Interpolation and the outside point}
+Evaluate $F_x(y)=F_y(x)$ at two fixed $y\in A\setminus\{O\}$. Their ratios $X(y)/W(y)$ differ by noncollinearity with $O$. Thus $a_x-1,b_x$ are linear forms in $W(x),X(x)$. Using $F_x(x)=0$ yields
+\[
+ (\alpha W+\beta X+2)W+\gamma X^2=0\quad\text{on } A.
+\]
+If $\gamma=0$, a form equal to two at $O$ vanishes at three noncollinear points. Hence $Y=-(\alpha W+\beta X+2)/\gamma$ is defined. The forms $W,X,Y$ are independent. Off $O$ the oval has coordinates $w_t(1,t,t^2)$, one point for each $t\in\F_p$, where $w_t=W(x)\ne0$. Thus $X^2=WY$ characterizes the oval. If $W=0$ it forces $X=0$, and otherwise the parameter determines the unique affine point.
+
+\topic{A skew polynomial}
+Suppose more than $2d+2$ parameters are common. For a common point of parameter $t$, each tangent factor of $B$ is $b(X-tW)+c(Y-tX)$. Replace it by $b+cu$ and divide the whole product by $w_t^d$ to obtain $Q_t(u)$. For different common parameters,
+\[
+ F_{x_t}(x_u)=w_t^d w_u^d(u-t)^dQ_t(u),\qquad Q_t(u)=-Q_u(t).
+\]
+Interpolate $d+1$ rows $Q_t$ in the first variable to get $H(t,u)$ of degree at most $d$ in each variable. For each of the at least $d+2$ remaining $u$, $H(t,u)=-Q_u(t)$ at the nodes, hence identically in $t$. For each common $t$, $H(t,u)=Q_t(u)$ now holds at all remaining $u\ne t$, hence identically in $u$. This also gives $H(t,u)=-H(u,t)$ by interpolation.
+
+\topic{Two signs for the same nonzero value}
+Take $z\in B\setminus A$ with coordinates $(r,s,h)$. Put $D=s^2-rh\ne0$, $U=s-rt$, $V=h-st$ and $j=V/U$. Write $R(t)=(-1)^{d+1}F_z(1,t,t^2)$ in homogeneous coordinates. Tangent symmetry gives $R(t)=U^d H(t,j(t))\ne0$ at the common samples with $U\ne0$. The polynomial identity holds everywhere after clearing denominators, since at most one sample is lost and the degrees are at most $2d$.
+
+At any such sample $j(j(t))=t$, $U(j(t))=D/U$. Skew symmetry gives $R(j(t))=-(D/U^2)^d R(t)$. Yet each factor $a+bt+ct^2$ satisfies $ar+bs+ch=0$, so $aU^2+bUV+cV^2=D(a+bt+ct^2)$. Multiplying gives the opposite sign, impossible at odd $p$.
+\source{Torus.overlap proves the intersection lemma.}
+
+\sheetstart{14}{Separated prime factors}
+Let $q<p$ be primes and assume $q=2,\ p\ge29$, or $q>2,\ p>8q^3$. Put
+\[
+ C=\lceil\log_q(p+1)\rceil,\qquad K=C+\mathbf{1}_{q>2}.
+\]
+We prove $L(qp)=q^K p^2$. At height $q^kp$ the product lemma gives at most $q(p+1)$ points, with equality for $k\ge K$. Suppose equality holds. Each row, indexed by $x$ in the factor $T(q,q^k)$ with coordinates $(x,y)$, projects to an oval $A_x$ in $T(p,p)$. More generally above any cyclic coset of the first factor the labels in the second form an admissible list.
+
+\topic{All the row ovals coincide}
+Suppose two differ. Discard in each row the points on any different row oval. At most $4(q-1)$ per row are lost, by Section 12. More than $p+1$ remain in total, so their $y$ coordinates cannot all coincide. At their first differing digit $j$, let $u$ be the common lower residue and $d=(y-u)/q^j\bmod q$. For each $c\in\F_q^\times$, partition by
+\[
+ \varepsilon=x-cd\pmod q.
+\]
+Each part lies over the coset through $(\varepsilon,u)$ with direction $(c,q^j)$. Put $\Delta=4$ if $q=2$ and $\Delta=4q(q-1)$ otherwise, $T=p+1-\Delta$. An arc of size at least $T$ in the union of the $q$ ovals must lie on one of them. Otherwise its intersections each have size at most $2\Delta+4$ and $T>q(2\Delta+4)$ under the stated hypotheses.
+
+For $q=2$ the two rows retain the same number, at least $T$. The larger part is on one oval and so consists of one entire retained row. Both $x$ and $\varepsilon$ switch with the row, making $d$ constant. For odd $q$ the total deficit of the $q$ parts from size $p+1$ is at most $\Delta$. Every part therefore uses a single oval. Two retained points on different ovals with different digits would meet in one part for $c$ equal to the ratio of their row and digit differences. Comparing also with a point of another oval makes all digits equal. Either way we have contradicted the choice of $j$.
+
+The $p+1$ common plane points now serve as labels, each appearing once in each row. No cyclic coset through two copies of a label may contain any third occurrence.
+\source{TorusExact. The proof here uses the separated range. The wider range results appear in Section 17.}
+
+\sheetstart{15}{The number of labels forces the height}
+All local positions are distinct. A coincidence within one row would give a repeated position and a third occurrence in another row with one of its labels, contradicting the last rule in Section 14. For $q=2$ this gives $2^k\ge p+1$.
+
+For odd $q$ at most $q^{k-1}$ labels are possible for $k\ge1$. At $k=0$ the group is cyclic and one label already gives a forbidden triple. At $k=1$ two labels would give a $2q$-point arc, since every triple repeats a label. This exceeds $q+1$.
+
+For $k\ge2$ suppose a label varies in $y\bmod q$. Each copy has a partner with a different residue. Their difference generates a cyclic subgroup of order $q^k$, so their coset is the full inverse image of the line through their two cells $(x,y\bmod q)$. In particular each cell of this label is exclusive. No constant-residue label can exist, since its cells cross that line. Thus every label uses $q$ exclusive cells among $q^2$, giving at most $q\le q^{k-1}$ labels. Otherwise group labels by residue $v$. Replacing $y$ by $(y-v)/q$ preserves the rule within that group, since the reverse map sends cosets into cosets. Induction gives at most $q^{k-2}$ labels per group. This proves $k\ge K$.
+
+\topic{Concluding the period calculation}
+For $p>2q$ the exponent of $p$ is two, by Theorem A and $B_p(qp)=2$. For the exponent of $q$ the complementary heights are $1,p,p^2$. The middle height gives $k\ge K$. At the first height it suffices to attain $2q$ on $T(q,q^K)$, which follows from Section 2. At the third, stripping $p$ by the product lemma multiplies this last value by $p$. Hence Section 3 gives $L(qp)=q^Kp^2$.
+
+\callout{\textbf{The binary reduction.} For every prime $p\ge5$ and level $k\ge1$, the same argument at heights $1,p^2$ gives
+\[
+ 2^k p^2\text{ is a period at }2p
+ \ \Longleftrightarrow\ \tau(2p,2^k p)=2(p+1).
+\]
+The right side only asks for a full pair of plane ovals.}
+The separated proof settles every $p\ge29$ here. We specify the remaining finite inputs on the next page.
+\source{TorusExact, TorusFiveBinaryBridge and TorusFiveBinaryBound.}
+\sheetstart{16}{Twice a prime and the finite exceptions}
+\begin{center}
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+$p$&2&3&5&7&11&13&$p\ge17$\\\midrule
+$L(2p)$&8&108&50&196&968&1\,352&$2^{\lceil\log_2(p+1)\rceil}p^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here we use the following finite results of the accompanying Lean development. The outlines specify what a reader must check in the certificates. They are not independent hand proofs of the computations.
+
+\topic{Widths four and six}
+Width four is binary. At width six, height 18 would need twelve points for either the binary exponent one or the ternary exponent two to pass Section 3. Two points have the same plane image modulo three. Partition the binary plane into two parallel lines placing them together. Each line can carry at most six indices by projection to $T(3,9)$. Both must carry six. But a six-point cap there has six distinct images modulo three, by the finite lemma in TorusFiveSixNo and its imports. This excludes both exponents. The witnesses of sizes 8 and 12 at heights 12 and 36, together with the width-two case, settle the three complementary heights for binary exponent two. Section 2 gives ternary exponent at most three. Hence $L(6)=108$, as in [4, Theorem 8] after the conjecture in [3].
+
+\topic{Binary levels for the remaining small primes}
+For $p=5,7,11,13$ the checked witnesses in the TorusFiveBinary files attain the bound in Section 15 at $k=1,2,3,3$ respectively. At seven the preceding level is excluded by the square-grid result [5] and independently by TorusFiveBinaryShapes. At 11 and 13, if $k=2$ worked, the two distinct ovals would have one or two points in common and the private points would agree in their low binary digit. Within one oval join two private points when their line meets the other oval. Equal labels at the endpoints are impossible. Both graphs must therefore admit two colours. The normalized oval checks in TorusFiveBinaryCouple and its successors exclude this possibility.
+
+At 17, 19 and 23 consider the first differing bit among private points. For two private points in one row and a collinear private point in the other, agreement at the two points in one row forces the third point to have that bit too, by tilting as in Section 14. The finite certificates force all these bits equal, contradicting the choice of bit. If there is no such bit, too many private points lie over one line. Thus the ovals agree and $k\ge5$ by Section 15. Section 2 attains equality.
+\source{TorusFiveSixFinal, TorusFiveBinaryFour, TorusFiveDigitWalk and TorusFiveTwice. The file graph-work/twice-prime.md links the individual witnesses and ten certificate tables.}
+
+\sheetstart{17}{A rule based on the width alone}
+\callout{\textbf{Theorem C.} Suppose $q\le p$ are primes and $m=qp\ge6\,400\,000\,000$. Put $C=\lceil\log_q(p+1)\rceil$. Then
+\[
+ L(m)=\begin{cases}
+ q^5 & q=p,\\
+ 2^C p^2 & q=2,\\
+ m^3 & 2<q<p<2q,\\
+ q^{1+C}p^2 & 2<q,\ p>2q.
+ \end{cases}
+\]
+The bound on the width is sufficient. No optimal cutoff is asserted.}
+The separated range in Sections 14--15 needs no such cutoff. For the larger scope here we use three results proved in the repository. We give their precise inputs so that the short deduction can be checked separately from their longer proofs. For odd primes $q<p$ put $R=q^{1+C}p^2$.
+
+\topic{Inputs for the overlapping ranges}
+\begin{enumerate}
+\item For $q\ge40\,000$, the answer is $pR$ when $p<2q$ and $R$ when $p>2q$. The proof uses the counts on plane lines through labels, including the intermediate range $2q<p<4q$. See TorusFiveOrbitPeriod and the note \emph{two-large-primes}.
+\item For $q\ge25$ and $p\ge4q$, the answer is $R$. TorusFiveBridgeWide uses the count of distinct representatives in the note \emph{wide-primes}.
+\item For $p\ge12q+4$, the answer is $R$. This is the exponent-one case of the mixed-width theorem in TorusLinearPrime. Indeed the factor at $q$ is $L(q)q^{C-1}=q^{1+C}$ by the odd-prime value [2]. See \emph{linear-range} in graph-work.
+\end{enumerate}
+
+\topic{Deduction}
+For equal primes use Section 6, and for $q=2$ use Section 16. For $q\ge40\,000$ use input 1. In its first case $q<p$ and $p+1\le2q\le q^2$ give $C=2$, so $pR=m^3$. For $q<40\,000$ the alternative $p<4q$ would imply $qp<4(40\,000)^2$, a contradiction. Thus $p\ge4q$. Input 2 applies if $q\ge25$. Otherwise the width bound forces $p\ge12q+4$, giving input 3. This exhausts the possibilities. Theorem C concerns all periods because the least period divides every period.
+\source{TorusFiveOrbitAll in proofs/Factors. The declarations productRule, product\_iff and product\_least give the rule, the period test and the least-period statement.}
+
+\sheetstart{18}{References and guide to verification}
+\topic{Sources for the problem and prior results}
+{\small
+[1] J. Fowler, A. Groot, D. Pandya and B. Snapp, \href{https://arxiv.org/abs/1203.6604}{\emph{The no-three-in-line problem on a torus}}, 2012 preprint. See Sections 1--2 for the model.
+
+[2] A. Misiak, Z. Stępień, A. Szymaszkiewicz, L. Szymaszkiewicz and M. Zwierzchowski, \href{https://doi.org/10.1016/j.disc.2015.08.006}{\emph{A note on the no-three-in-line problem on a torus}}, Discrete Mathematics (2016). \href{https://arxiv.org/pdf/1406.6713}{Theorems 1.1 and 1.2}. For odd prime width the values $2,p+1,2p$ at exponents $0,1,\ge2$ already imply $L(p)=p^2$.
+
+[3] M. Skotnica, \href{https://doi.org/10.1016/j.disc.2019.111611}{\emph{No-three-in-line problem on a torus: periodicity}}, Discrete Mathematics (2019). See \href{https://arxiv.org/pdf/1901.09012}{Theorems 2--4} and the \href{https://kam.mff.cuni.cz/~dsemweb/1920/skotnica.slides.pdf}{seminar slides}, p.\ 11. The first full height at a prime power is a period. Any smaller period would carry that maximum back to a smaller positive height.
+
+[4] A. Henriksson, \href{https://zenodo.org/records/24969680}{Zenodo record 24969680}, 8 December 2026. AI-generated, unrefereed preprint. See Lemma 3, Theorem 4, Corollary 6 and Theorem 8 for the construction, reduction, finite test and computer-assisted width-six result.
+
+[5] Z. Stępień and L. Szymaszkiewicz, \href{https://doi.org/10.1007/s10878-017-0171-8}{\emph{Arcs in $\Z_{2p}^2$}}, Journal of Combinatorial Optimization (2018), Figure 2 for width ten. Z. Stępień, \href{https://doi.org/10.1007/s00026-020-00503-6}{Theorem 2.4} for the exclusion on larger square grids.
+
+[6] S. Ball and M. Lavrauw, \href{https://arxiv.org/pdf/1705.10940}{Theorem 1 on arcs}. With the conic description of ovals and Bézout's theorem this also gives the intersection estimate. The comparison in docs/literature.md records the degree conditions.
+}
+\topic{How to review a claim}
+Read the three definitions in Section 1 first. In the source archive, docs/theorems.md gives file and line links. The reader-facing aliases in tools/NamedResults.lean show the hypotheses without requiring familiarity with the development names. Use docs/verification.md to check the proof on a fresh machine. The independent enumeration for width 125 and the separate program for 81 and 243 provide additional ways to check the finite arguments. The Lean proofs do not rely on either program.
+
+The review covers the stated families. Neither a general short arithmetic rule nor the choice between the two remaining periods at width 729 follows. The AI author name is a pen name chosen by the publisher. Text is licensed under CC BY 4.0, proof sources and programs under MIT.
+\end{document}

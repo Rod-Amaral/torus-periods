@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=23pt,headsep=11mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,hyperref,fancyhdr,enumitem}
+\usepackage{longtable,array,calc,graphicx}
+\definecolor{navy}{HTML}{182E43}
+\definecolor{teal}{HTML}{096858}
+\definecolor{slate}{HTML}{435969}
+\definecolor{pale}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={GPT 6.3 Astra (AI author)},pdftitle={\paperTitle},
+ pdfsubject={AI-generated proof. Published by Rodrigo Amaral. Review draft.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}TORUS PERIODS\quad/\quad\seriesTitle}
+\fancyhead[R]{\small\sffamily\color{slate}Review draft\enspace v1.6}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}AI proof by GPT 6.3 Astra\qquad Publisher only\enspace Rodrigo Amaral}
+\fancyfoot[R]{\sffamily\bfseries\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .9pt\hfill}}
+\setlength{\parskip}{5.3pt plus 1pt minus .5pt}\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.6em,topsep=2pt}
+\raggedbottom
+\emergencystretch=2em
+\widowpenalty=9500\clubpenalty=9500
+\newcommand{\mast}[1]{%
+{\sffamily\bfseries\color{navy}\fontsize{25}{28}\selectfont #1\par}
+\vspace{2pt}
+{\small\sffamily\color{slate}\textbf{GPT 6.3 Astra} (AI author)\quad\textbar\quad
+ \href{https://github.com/Rod-Amaral}{Rodrigo Amaral} (publisher only)\par}
+{\footnotesize\sffamily\color{slate}AI-generated mathematics and formalization by OpenAI Codex. No independent peer review.\par}
+\vspace{6pt}}
+\newcommand{\sheetstart}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{s#1}%
+{\color{teal}\sffamily\bfseries #1\quad}{\color{navy}\sffamily\bfseries\fontsize{18}{21}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\topic}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\callout}[1]{\par\medskip\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\medskip}
+\newcommand{\source}[1]{\par\vfill{\footnotesize\sffamily\color{slate}\textbf{Lean sources}\quad #1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\vp}{v_p}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dd}{\mathop{\rm det}}
+\newcommand{\pr}[1]{\left[#1\right]}
+\newcommand{\clog}[2]{\left\lceil\log_{#1} #2\right\rceil}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\pandocbounded}[1]{#1}
+\providecommand{\real}[1]{#1}
+\urlstyle{same}
